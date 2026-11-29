@@ -95,7 +95,13 @@ DECISIONS = {
   "GalaxyRow": {
     "<init>(ILorg/json/JSONObject;)V": ("patch", "d6102427f348"),
   },
+  # Nov 29 sync: Galaxy's Simple / Advanced hides advanced settings (GalaxyMirror.visible)
+  "GalaxyRow$Companion": {
+    "visible(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;": ("patch", "7b42eaf182a7"),
+  },
   "GalaxySettingsView": {
+    # Nov 29 sync: the mode chip on the root page and its page links filtered the same way (hybMode, hubRows)
+    "drawRoot(Ljava/lang/String;)V": ("patch", "8be852cd67a7"),
     "sliderRow(Lcom/starpilot/starview/GalaxyRow;)V": ("patch", "add69477ed90"),
     # Nov 18 (2) sync: the wiki guide link after the back bar (hybGuide)
     "draw(Lorg/json/JSONObject;)V": ("patch", "ffbd7674e8c5"),

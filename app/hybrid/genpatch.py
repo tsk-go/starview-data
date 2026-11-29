@@ -447,6 +447,20 @@ m = M("GalaxySettingsView", "draw(Lorg/json/JSONObject;)V")
 m.insert_after("invoke-direct/range {p0 .. p0}, Lcom/starpilot/starview/GalaxySettingsView;->backBar()V",
                ["invoke-virtual {v9, v8}, Lcom/starpilot/starview/GalaxySettingsView;->hybGuide(Ljava/lang/String;)V"])
 
+# Nov 29 sync: Galaxy's Simple / Advanced - what GalaxyRow.visible gives goes through GalaxyMirror.visible (v4 = the
+# list it returns; p1 = the page is above v15 with .locals 16, so v0 takes it first: nothing reads v0 after)
+m = M("GalaxyRow$Companion", "visible(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;")
+i = m.find("return-object v4")
+m.add(i, i, ["    move-object/from16 v0, p1\n\n",
+             f"    invoke-static {{v0, v4}}, {GMIR}->visible(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;\n\n",
+             "    move-result-object v4\n\n"])
+# the root page: the mode chip right after the screen is cleared (v9 = this), and its page links through
+# GalaxyMirror.hubRows (v0 = parse's list or the empty one, both arrive at :cond_c)
+m = M("GalaxySettingsView", "drawRoot(Ljava/lang/String;)V")
+m.insert_after("invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V",
+               ["invoke-virtual {v9}, Lcom/starpilot/starview/GalaxySettingsView;->hybMode()V"])
+m.insert_after(":cond_c", [f"invoke-static {{v0}}, {GMIR}->hubRows(Ljava/util/List;)Ljava/util/List;", "move-result-object v0"])
+
 # ---------------------------------------------------------------- Nov 20 sync: the update's AGNOS step and its percent
 # right before from70 stores progressPercent (v1 = the percent, v6 = the updater's "fast" progress, never reassigned)
 FU = "Lcom/starpilot/starview/FastUpdate;"

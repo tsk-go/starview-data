@@ -429,7 +429,7 @@ public final class GalaxyRow {
                     destination$iv$iv.add(element$iv$iv);
                 }
             }
-            return (List) destination$iv$iv;
+            return GalaxyMirror.visible(page, (List) destination$iv$iv);   // Nov 29: Galaxy's Simple / Advanced (hybrid patch)
         }
 
         public final List<GalaxyRow> parse(JSONObject page) {

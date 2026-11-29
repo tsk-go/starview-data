@@ -219,6 +219,16 @@ PATCHES = {
     ('    invoke-direct/range {p0 .. p0}, Lcom/starpilot/starview/GalaxySettingsView;->backBar()V\n',
      '    invoke-direct/range {p0 .. p0}, Lcom/starpilot/starview/GalaxySettingsView;->backBar()V\n    invoke-virtual {v9, v8}, Lcom/starpilot/starview/GalaxySettingsView;->hybGuide(Ljava/lang/String;)V\n'),
   ],
+  ('GalaxyRow$Companion', 'visible(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;'): [
+    ('    .end local v3    # "$i$f$filter":I\n',
+     '    .end local v3    # "$i$f$filter":I\n    move-object/from16 v0, p1\n\n    invoke-static {v0, v4}, Lcom/starpilot/starview/GalaxyMirror;->visible(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;\n\n    move-result-object v4\n\n'),
+  ],
+  ('GalaxySettingsView', 'drawRoot(Ljava/lang/String;)V'): [
+    ('    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V\n',
+     '    invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V\n    invoke-virtual {v9}, Lcom/starpilot/starview/GalaxySettingsView;->hybMode()V\n'),
+    ('    :cond_c\n',
+     '    :cond_c\n    invoke-static {v0}, Lcom/starpilot/starview/GalaxyMirror;->hubRows(Ljava/util/List;)Ljava/util/List;\n    move-result-object v0\n'),
+  ],
   ('FastUpdate', 'from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;'): [
     ('    :goto_a\n',
      '    :goto_a\n    invoke-static {v6, v1}, Lcom/starpilot/starview/FastUpdate;->hybPct(Lorg/json/JSONObject;I)I\n    move-result v1\n'),

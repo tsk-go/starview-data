@@ -29,12 +29,22 @@ import java.util.WeakHashMap
  * status rows that carry links are readouts). Galaxy's other new row fields - acceptedFindingValue,
  * and since the Nov 22 sync coordinateLocked / learningEligible (its "Manual override" / "Change confirmed" chip) -
  * only mark the FLM page's manual coordinates, which StarView doesn't draw.
+ *
+ *  - level / levels (Nov 29 sync): Galaxy's Simple / Advanced. One switch for the whole comma (its SettingsAdvanced,
+ *    saved through Galaxy's /api/settings/mode, the page answers say which it is in settingsMode); in Simple the
+ *    settings marked advanced are hidden, and a page link whose pages hold none for Simple too (settings-levels.js
+ *    settingVisible). [visible] filters like GalaxyRow.visible does (the rows keep their own index: Galaxy saves by
+ *    it), [hubRows] the root's page links, [modeBar] is Galaxy's mode chip at the top of every settings page. Galaxy
+ *    also marks an advanced row with a small amber dot; StarView doesn't (its icons are matched on the labels). The
+ *    row's other new field, id, is its key, which StarView doesn't need.
  */
 object GalaxyMirror {
   private const val PROFILE_DEFAULT = "StarPilot Default"
   private const val PROFILE_SHOWN = "Normal"
   private val learnedOf = WeakHashMap<GalaxyRow, String>()
   private val linksOf = WeakHashMap<GalaxyRow, List<Pair<String, String>>>()
+  /** "advanced" / "simple" for a setting, the List of a page link's levels */
+  private val levelOf = WeakHashMap<GalaxyRow, Any>()
 
   /** the row's JSON as Galaxy presents it (a copy when it changes anything); remembers [r]'s learned value */
   @JvmStatic
@@ -44,6 +54,10 @@ object GalaxyMirror {
       synchronized(learnedOf) { if (learned.isNotEmpty() && learned != "null") learnedOf[r] = learned else learnedOf.remove(r) }
       val links = linksIn(o)
       synchronized(linksOf) { if (links.isNotEmpty()) linksOf[r] = links else linksOf.remove(r) }
+      val levels = o.optJSONArray("levels")
+      val level: Any? = if (levels != null) (0 until levels.length()).map { levels.optString(it, "") }
+        else o.optString("level", "").takeIf { it.isNotEmpty() && it != "null" }
+      synchronized(levelOf) { if (level != null) levelOf[r] = level else levelOf.remove(r) }
       val status = o.optBoolean("status", false) && !o.optBoolean("available", false)
       if (o.optString("displayScale", "") != "selected-profile") {
         return if (status) JSONObject(o.toString()).put("available", true) else o
@@ -122,6 +136,76 @@ object GalaxyMirror {
       header.addView(tv, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     } catch (e: Exception) {
     }
+  }
+
+  // ------------------------------------------------------------------ Nov 29: Galaxy's Simple / Advanced
+  /** "simple" / "advanced" as the comma said last (a page's settingsMode); null: a comma without it - everything
+   *  shows and there's no switch */
+  @Volatile @JvmField var mode: String? = null
+  private val hiddenOn = HashMap<String, Int>()
+
+  /** takes the mode from a page's answer (null or without it: nothing changes) */
+  @JvmStatic
+  fun noteMode(page: JSONObject?) {
+    val m = page?.optString("settingsMode", "") ?: return
+    if (m == "simple" || m == "advanced") mode = m
+  }
+
+  /** Galaxy's settingVisible: a page link shows when its pages hold a setting for Simple (or in Advanced); a setting
+   *  when it isn't marked advanced (or in Advanced) */
+  fun shown(r: GalaxyRow, advanced: Boolean): Boolean {
+    return when (val l = synchronized(levelOf) { levelOf[r] }) {
+      is List<*> -> l.any { it == "simple" || advanced }
+      "advanced" -> advanced
+      else -> true
+    }
+  }
+
+  /** [rows] as GalaxyRow.visible gave them, less what Galaxy hides in Simple; a heading with nothing left under it goes
+   *  too (hybrid patch at the end of GalaxyRow.Companion.visible) */
+  @JvmStatic
+  fun visible(page: String?, rows: List<GalaxyRow>): List<GalaxyRow> {
+    return try {
+      val advanced = mode != "simple"
+      val kept = rows.filter { it.heading || shown(it, advanced) }
+      val out = kept.filterIndexed { i, r -> !r.heading || kept.getOrNull(i + 1)?.let { !it.heading } == true }
+      synchronized(hiddenOn) { hiddenOn[page ?: ""] = rows.count { !it.heading } - out.count { !it.heading } }
+      if (out.size == rows.size) rows else out
+    } catch (e: Exception) {
+      rows
+    }
+  }
+
+  /** the root's page links, the same way (hybrid patch in GalaxySettingsView.drawRoot) */
+  @JvmStatic
+  fun hubRows(rows: List<GalaxyRow>): List<GalaxyRow> = visible("hub", rows)
+
+  /** Galaxy's mode chip: the mode, tap to switch ([switch] gets the other one); what Simple hides on this page; and the
+   *  page's guide link ([guidePage], GalaxySettingsView.hybGuide) at the right */
+  fun modeBar(col: LinearLayout, page: String?, guidePage: String?, switch: (String) -> Unit) {
+    val m = mode
+    if (m == null) { if (guidePage != null) guide(col, guidePage); return }
+    val c = col.context
+    val ui = CarUi(c, false)
+    val line = LinearLayout(c).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+    val advanced = m == "advanced"
+    line.addView(ui.button(if (advanced) "▴  Advanced" else "▾  Simple", false) { switch(if (advanced) "simple" else "advanced") })
+    val hidden = synchronized(hiddenOn) { hiddenOn[page ?: ""] } ?: 0
+    val note = TextView(c).apply {
+      text = when {
+        advanced -> "Every setting · tap for Simple"
+        hidden == 1 -> "1 advanced setting hidden"
+        hidden > 1 -> "$hidden advanced settings hidden"
+        else -> "Tap for the advanced settings too"
+      }
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+      setTextColor(CarUi.Companion.getDIM())
+      setPadding(ui.dp(10), 0, ui.dp(6), 0)
+      maxLines = 2
+    }
+    line.addView(note, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+    if (guidePage != null) guide(line, guidePage)
+    col.addView(line, ui.lp(0, ui.gap))
   }
 
   // ------------------------------------------------------------------ Nov 18 (2): the wiki guide of a settings page

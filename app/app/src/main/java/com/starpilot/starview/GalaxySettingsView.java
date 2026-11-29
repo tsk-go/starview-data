@@ -467,12 +467,58 @@ public final class GalaxySettingsView extends FrameLayout {
         this.col.addView(this.ui.note(text), CarUi.lp$default(this.ui, 0, 0, 3, null));
     }
 
-    /** Nov 18 (2) sync: Galaxy's settings pages have a wiki guide link in their header; the same here (GalaxyMirror) */
+    /** Nov 18 (2) sync: Galaxy's settings pages have a wiki guide link in their header; the same here (GalaxyMirror).
+     *  Nov 29 sync: and Galaxy's Simple / Advanced chip beside it (GalaxyMirror.modeBar). */
     final void hybGuide(String page) {
         try {
-            GalaxyMirror.INSTANCE.guide(this.col, page);
+            GalaxyMirror.noteMode(this.data);
+            if (this.data != null && page != null) {
+                GalaxyRow.Companion.visible(page, GalaxyRow.Companion.parse(this.data));   // what Simple hides here, for the bar
+            }
+            GalaxyMirror.INSTANCE.modeBar(this.col, page, page, mode -> { hybSetMode(mode); return Unit.INSTANCE; });
         } catch (Throwable e) {
         }
+    }
+
+    /** Nov 29 sync: Galaxy's Simple / Advanced chip on the root page too (hybrid patch in drawRoot) */
+    final void hybMode() {
+        try {
+            GalaxyMirror.noteMode(this.hub);
+            if (this.hub != null) {
+                GalaxyMirror.hubRows(GalaxyRow.Companion.parse(this.hub));   // what Simple hides here, for the bar
+            }
+            GalaxyMirror.INSTANCE.modeBar(this.col, "hub", null, mode -> { hybSetMode(mode); return Unit.INSTANCE; });
+        } catch (Throwable e) {
+        }
+    }
+
+    /** saves Galaxy's settings mode for the whole comma (Galaxy's own /api/settings/mode) and draws the page again */
+    final void hybSetMode(String mode) {
+        Galaxy7 gx = this.g;
+        if (gx == null || this.busy) {
+            return;
+        }
+        JSONObject put;
+        try {
+            put = new JSONObject().put("mode", mode);
+        } catch (Exception e) {
+            return;
+        }
+        this.busy = true;
+        gx.post("/api/settings/mode", put, (o, err) -> {
+            this.busy = false;
+            String saved = o != null ? o.optString("mode", "") : "";
+            if (saved.equals("simple") || saved.equals("advanced")) {
+                GalaxyMirror.mode = saved;
+                this.data = null;
+                this.lastShown = "";
+                load(true);
+            } else {
+                android.widget.Toast.makeText(getContext(), err != null ? err : "Galaxy didn't save the settings mode",
+                    android.widget.Toast.LENGTH_LONG).show();
+            }
+            return Unit.INSTANCE;
+        });
     }
 
     private final void backBar() {
@@ -563,6 +609,7 @@ public final class GalaxySettingsView extends FrameLayout {
         }
         this.lastShown = sig;
         this.col.removeAllViews();
+        hybMode();
         Object obj = null;
         if (this.root.getNote() != null) {
             this.col.addView(this.ui.note(this.root.getNote()), CarUi.lp$default(this.ui, 0, 0, 3, null));
@@ -605,7 +652,7 @@ public final class GalaxySettingsView extends FrameLayout {
         if (it3 == null || (emptyList = GalaxyRow.Companion.parse(it3)) == null) {
             emptyList = CollectionsKt.emptyList();
         }
-        List hubRows = emptyList;
+        List hubRows = GalaxyMirror.hubRows(emptyList);
         for (GalaxyRow r : (Iterable<GalaxyRow>) hubRows) {
             if (r.getPage().length() > 0) {
                 this.titles.put(r.getPage(), r.getLabel());
