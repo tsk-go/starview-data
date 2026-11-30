@@ -521,6 +521,14 @@ public final class GalaxySettingsView extends FrameLayout {
         });
     }
 
+    /** Nov 30 sync: the page loaded again from the comma (SoundPacks: a pack removed or installed, so the Sound Pack
+     *  choice above offers what is on the comma now - Galaxy's refreshSoundChoices) */
+    public final void hybReload() {
+        this.data = null;
+        this.lastShown = "";
+        load(true);
+    }
+
     private final void backBar() {
         String parent;
         if (this.stack.size() <= (this.root.getPage() != null ? 1 : 0)) {

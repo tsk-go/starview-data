@@ -1134,14 +1134,13 @@ public final class SettingsActivity extends AppCompatActivity implements GxHost 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit galaxyPage$lambda$15(SettingsActivity this$0, LinearLayout col) {
         Intrinsics.checkNotNullParameter(col, "col");
-        GalaxyExtras galaxyExtras = GalaxyExtras.INSTANCE;
-        SettingsActivity settingsActivity = this$0;
         CarUi carUi = this$0.ui;
         if (carUi == null) {
             Intrinsics.throwUninitializedPropertyAccessException("ui");
             carUi = null;
         }
-        galaxyExtras.soundPacks(settingsActivity, carUi, col);
+        // Nov 30 sync: our sound pack list with Galaxy's new Remove (SoundPacks.kt) instead of GalaxyExtras.soundPacks
+        SoundPacks.addTo(this$0, carUi, col);
         return Unit.INSTANCE;
     }
 
