@@ -1170,10 +1170,215 @@ object LaneRibbon {
       }
       flush()
     }
+    road.paint = try { paint(b, st, sm, n, o, vanI, idx, farL, farR) } catch (e: Exception) { emptyList() }
     ways.add(road)
     val geo = Geo(DoubleArray(n) { sm[it].sx }, DoubleArray(n) { sm[it].sy }, DoubleArray(n) { sm[it].tx }, DoubleArray(n) { sm[it].ty },
       DoubleArray(n) { sm[it].nl }, DoubleArray(n) { sm[it].nr }, DoubleArray(n) { sm[it].no }, BooleanArray(n) { !sm[it].oneway }, van, vanD, laneD,
       DoubleArray(n) { sm[it].spl }, DoubleArray(n) { sm[it].spr })
     return LaneMap.Built(b.lat0, b.lon0, b.kx, b.cx, b.cy, ways, emptyMap(), now) to geo
+  }
+
+  // ---------------------------------------------------------------- 2.91.0: what is painted where streets meet ours
+  /**
+   * 2.91.0 (owner, Dec 1, with a photo of a crosswalk at a red light and the Scene showing none: "add to scene view
+   * arrows on the road, turning arrows, crosswalks, and a line"). Made like the rest of the road - from the map's facts,
+   * not traced: at every street crossing ours (a run of the thread's [Smp.gap] steps)
+   *  - crosswalks where the map has painted crossings ([LaneMap.MK_CROSSING]: across our road at the point mapped, across
+   *    a street that meets ours where its own crossing is). A junction with traffic lights and no crossings mapped at
+   *    all gets them on every side, just outside the junction (what the city paints at its lights). Bars along the road,
+   *    2 ft wide and 2 ft apart, 10 ft deep (the city's "high-visibility" crosswalk); a crossing mapped with lines, two
+   *    lines across;
+   *  - a stop line across our way's lanes 4 ft before the near crosswalk (or the junction), where there are lights or a
+   *    stop / yield sign on our way into it: no map has the stop lines themselves;
+   *  - a lane arrow in each of our lanes 20 ft before the stop line (and once more 100 ft back where there is room):
+   *    the map's turn arrows for those lanes (OSM turn:lanes), else straight - only where there is a stop line or the
+   *    map has turn lanes there.
+   * Map metres, filled like the lines ([LaneMap.MPoly]).
+   */
+  private fun paint(b: LaneMap.Built, st: State, sm: List<Smp>, n: Int, o: Int, vanI: Int, idx: HashMap<Long, Int>,
+                    farL: (Smp) -> Double, farR: (Smp) -> Double): List<LaneMap.MPoly> {
+    val out = ArrayList<LaneMap.MPoly>()
+    if (b.marks.isEmpty() && st.arms.isEmpty()) return out
+    // a point [sta] steps along the thread (with a fraction), [d] m right of it
+    fun at(sta: Double, d: Double): DoubleArray {
+      val i = sta.toInt().coerceIn(0, n - 2); val t = sta - i
+      val a = sm[i]; val z = sm[i + 1]
+      val x = a.sx + (z.sx - a.sx) * t; val y = a.sy + (z.sy - a.sy) * t
+      val tx = a.tx + (z.tx - a.tx) * t; val ty = a.ty + (z.ty - a.ty) * t
+      val l = hypot(tx, ty).coerceAtLeast(1e-6)
+      return doubleArrayOf(x + ty / l * d, y - tx / l * d)
+    }
+    /** a shape on our road between stations [s0] and [s1], [l] to [r] m right of the thread */
+    fun quad(s0: Double, s1: Double, l: Double, r: Double) {
+      if (s0 < 0 || s1 > n - 1) return
+      val p = listOf(at(s0, l), at(s0, r), at(s1, r), at(s1, l))
+      out.add(LaneMap.MPoly(FloatArray(4) { p[it][0].toFloat() }, FloatArray(4) { p[it][1].toFloat() }))
+    }
+    /** the same on a street: [cx], [cy] its middle, ([ux], [uy]) along it, [a0]..[a1] m along, [l]..[r] m right */
+    fun quadOn(cx: Double, cy: Double, ux: Double, uy: Double, a0: Double, a1: Double, l: Double, r: Double) {
+      fun p(a: Double, d: Double) = doubleArrayOf(cx + ux * a + uy * d, cy + uy * a - ux * d)
+      val q = listOf(p(a0, l), p(a0, r), p(a1, r), p(a1, l))
+      out.add(LaneMap.MPoly(FloatArray(4) { q[it][0].toFloat() }, FloatArray(4) { q[it][1].toFloat() }))
+    }
+    /** a crosswalk from [a0] to [a1] along the way ([unit]: of those per metre): bars along the way, 0.6 m wide and
+     *  0.6 m apart, across [l]..[r] m; or two lines 1 ft wide */
+    fun walk(style: Int, l: Double, r: Double, band: (Double, Double, Double, Double) -> Unit, a0: Double, a1: Double, unit: Double) {
+      if (style == LaneMap.P_LINES) { band(a0, a0 + 0.3 * unit, l, r); band(a1 - 0.3 * unit, a1, l, r); return }
+      val w = r - l
+      val bars = ((w + 0.6) / 1.2).toInt().coerceAtLeast(1)
+      val start = l + (w - (bars * 1.2 - 0.6)) / 2
+      for (k in 0 until bars) band(a0, a1, start + k * 1.2, start + k * 1.2 + 0.6)
+    }
+    /** where (x, y) is along the thread near steps [i0]..[i1]: (station, m right of the thread), null when beside none */
+    fun station(x: Double, y: Double, i0: Int, i1: Int): DoubleArray? {
+      var best: DoubleArray? = null
+      for (k in max(0, i0)..min(n - 1, i1)) {
+        val s = sm[k]
+        val f = (x - s.sx) * s.tx + (y - s.sy) * s.ty
+        if (abs(f) > STEP * 0.75) continue
+        if (best != null && abs(f) >= abs(best[2])) continue
+        best = doubleArrayOf(k + f / STEP, (x - s.sx) * s.ty - (y - s.sy) * s.tx, f)
+      }
+      return best
+    }
+    val DEPTH = 3.05                         // a crosswalk 10 ft deep
+    val PAST = 0.8                           // ... starting this far out from the street it crosses
+    val drawnArm = HashSet<Arm>()
+    var i = 0
+    var prevEnd = -1
+    while (i < n) {
+      if (!sm[i].gap) { i++; continue }
+      var j = i
+      while (j + 1 < n && sm[j + 1].gap) j++
+      val i0 = i; val j0 = j
+      i = j + 1
+      if (j0 < vanI - 12 || i0 > vanI + 110) { prevEnd = j0; continue }
+      // the street's own edges: the gap runs 2 m past them
+      val e0 = i0 + 2.0 / STEP; val e1 = j0 - 2.0 / STEP
+      val mid = (i0 + j0) / 2
+      val cx = sm[mid].sx; val cy = sm[mid].sy
+      var lights = false; var stopUs = false; var anyCross = false
+      val ours = ArrayList<DoubleArray>()      // crossings on our road: [station, paint]
+      val theirs = ArrayList<LaneMap.Mark>()   // crossings on the streets meeting ours
+      for (m in b.marks) {
+        val dc = hypot(m.x - cx, m.y - cy)
+        if (dc > 45) continue
+        when (m.kind) {
+          LaneMap.MK_SIGNALS -> if (dc < 32) lights = true
+          LaneMap.MK_STOP, LaneMap.MK_GIVE_WAY -> {
+            // on our way into it (before the junction, on our road), or on the junction itself (an all-way stop)
+            val q = station(m.x, m.y, i0 - 15, j0)
+            if (dc < 8 || (q != null && q[0] <= e0 + 1 && q[0] >= i0 - 12 && q[1] > farL(sm[q[0].toInt().coerceIn(0, n - 1)]) - 1)) stopUs = true
+          }
+          LaneMap.MK_CROSSING -> {
+            if (dc > 32) continue
+            anyCross = true
+            if (m.paint == LaneMap.P_NONE) continue
+            val q = station(m.x, m.y, i0 - 12, j0 + 12)
+            val s = q?.let { sm[it[0].toInt().coerceIn(0, n - 1)] }
+            if (q != null && s != null && q[1] > farL(s) - 1.0 && q[1] < farR(s) + 1.0 && (q[0] < e0 || q[0] > e1)) ours.add(doubleArrayOf(q[0], m.paint.toDouble()))
+            else theirs.add(m)
+          }
+        }
+      }
+      val auto = lights && !anyCross          // lights, no crossings mapped: the city's crosswalks on every side
+      // across our road: kerb to kerb, 10 ft deep, out from the street it crosses
+      val near = ArrayList<DoubleArray>(); val far = ArrayList<DoubleArray>()
+      for (q in ours) if (q[0] < e0) near.add(q) else far.add(q)
+      if (auto) { near.add(doubleArrayOf(e0 - PAST / STEP - DEPTH / 2 / STEP, 1.0)); far.add(doubleArrayOf(e1 + PAST / STEP + DEPTH / 2 / STEP, 1.0)) }
+      var nearStart = Double.NaN
+      for ((list, side) in listOf(near to -1, far to 1)) {
+        val q = list.minByOrNull { abs(it[0] - (if (side < 0) e0 else e1)) } ?: continue
+        var a0 = q[0] - DEPTH / 2 / STEP; var a1 = q[0] + DEPTH / 2 / STEP
+        // never into the junction (a crossing mapped a little off)
+        if (side < 0 && a1 > e0 - PAST / STEP) { a1 = e0 - PAST / STEP; a0 = a1 - DEPTH / STEP }
+        if (side > 0 && a0 < e1 + PAST / STEP) { a0 = e1 + PAST / STEP; a1 = a0 + DEPTH / STEP }
+        if (side < 0 && a0 <= prevEnd + 1) continue          // (two junctions that close: no room)
+        val s = sm[q[0].toInt().coerceIn(0, n - 1)]
+        walk(q[1].toInt(), farL(s) + 0.3, farR(s) - 0.3, { x0, x1, l, r -> quad(x0, x1, l, r) }, a0, a1, 1 / STEP)
+        if (side < 0) nearStart = a0
+      }
+      // across the streets meeting ours: where their crossings are mapped, else (lights, none mapped) just outside our road
+      for (arm in st.arms) {
+        val at = (arm.idx - st.first).toInt() - o
+        if (at < i0 - 2 || at > j0 + 2 || arm in drawnArm) continue
+        val wi = idx[arm.wayId] ?: continue
+        val u = b.ways[wi]
+        if (arm.v + arm.d !in u.px.indices) continue
+        val jx = u.px[arm.v]; val jy = u.py[arm.v]
+        var ux = u.px[arm.v + arm.d] - jx; var uy = u.py[arm.v + arm.d] - jy
+        val ul = hypot(ux, uy).coerceAtLeast(1e-6); ux /= ul; uy /= ul
+        val half = (u.width / 2).coerceIn(2.2, 12.0)
+        // how far out along it our kerb is
+        val s = sm[at.coerceIn(0, n - 1)]
+        val sn = abs(ux * s.ty - uy * s.tx).coerceAtLeast(0.35)
+        val right = ux * s.ty - uy * s.tx > 0
+        val kerb = (if (right) farR(s) else -farL(s)) / sn
+        var a = Double.NaN; var style = LaneMap.P_BARS
+        for (m in theirs) {
+          val al = (m.x - jx) * ux + (m.y - jy) * uy
+          val lat = (m.x - jx) * uy - (m.y - jy) * ux
+          if (al > kerb - 1 && al < kerb + 20 && abs(lat) < half + 1.5) { if (a.isNaN() || al < a) { a = al; style = m.paint } }
+        }
+        if (a.isNaN() && auto) a = kerb + PAST + DEPTH / 2
+        if (a.isNaN()) continue
+        val a0 = max(a - DEPTH / 2, kerb + 0.3)
+        drawnArm.add(arm)
+        walk(style, -half + 0.3, half - 0.3, { x0, x1, l, r -> quadOn(jx, jy, ux, uy, x0, x1, l, r) }, a0, a0 + DEPTH, 1.0)
+      }
+      // the stop line and the lane arrows: on our way into it
+      val nearStop = if (!nearStart.isNaN()) nearStart - 1.2 / STEP else e0 - (PAST + 0.4) / STEP
+      val k0 = nearStop.toInt().coerceIn(0, n - 1)
+      val sk = sm[k0]
+      val lanes = (sk.nl + sk.nr + 1).let { Math.round(it).toInt() }.coerceAtLeast(1)
+      val turns = turnsAt(b, idx, sk, lanes)
+      val turned = turns.any { it.contains("left") || it.contains("right") }
+      if (!(lights || stopUs || turned) || nearStop - 1 <= prevEnd || nearStop < 1) { prevEnd = j0; continue }
+      val ll = -(sk.nl + 0.5) * LW; val lr = (sk.nr + 0.5) * LW
+      if (lights || stopUs) quad(nearStop - 0.45 / STEP, nearStop, ll + 0.15, lr - 0.15)
+      for (back in doubleArrayOf(6.0, 36.0)) {
+        val sa = nearStop - back / STEP
+        if (sa - 1.6 <= prevEnd || sa < 1) break
+        if (back > 6.0 && !turned) break
+        for (k in 0 until lanes) arrowAt(out, at(sa, ll + (k + 0.5) * LW), at(sa + 1.0, ll + (k + 0.5) * LW), turns[k])
+      }
+      prevEnd = j0
+    }
+    return out
+  }
+
+  /** the turn arrows of our way's lanes at [s], left to right ("" where the map says nothing); all "" unless the map's
+   *  lanes our way are as many as we draw */
+  private fun turnsAt(b: LaneMap.Built, idx: HashMap<Long, Int>, s: Smp, lanes: Int): List<String> {
+    val none = List(lanes) { "" }
+    val w = b.ways.getOrNull(idx[s.wayId] ?: return none) ?: return none
+    // which way along the piece we go: the piece's direction where we are against the thread's
+    var bi = 0; var bd = Double.MAX_VALUE
+    for (v in w.px.indices) { val dd = hypot(w.px[v] - s.x, w.py[v] - s.y); if (dd < bd) { bd = dd; bi = v } }
+    val v1 = min(w.px.size - 1, bi + 1); val v0 = max(0, v1 - 1)
+    val dir = if ((w.px[v1] - w.px[v0]) * s.tx + (w.py[v1] - w.py[v0]) * s.ty >= 0) 1 else -1
+    val ls = lanesOf(w, dir, s.x, s.y)
+    if (ls.size != lanes) return none
+    return ls.map { (l, _) -> l.turn.takeIf { it != "none" } ?: "" }
+  }
+
+  /** a lane arrow at (x, y) pointing to ([tx], [ty]): [turn] the lane's turns (OSM: left, through, right...; "" straight) */
+  private fun arrowAt(out: ArrayList<LaneMap.MPoly>, p: DoubleArray, q: DoubleArray, turn: String) {
+    var ux = q[0] - p[0]; var uy = q[1] - p[1]
+    val l = hypot(ux, uy).coerceAtLeast(1e-6); ux /= l; uy /= l
+    fun poly(vararg pts: Double) {
+      // (across, along) pairs in m, along = the lane's direction
+      val m = pts.size / 2
+      out.add(LaneMap.MPoly(FloatArray(m) { (p[0] + ux * pts[2 * it + 1] + uy * pts[2 * it]).toFloat() },
+        FloatArray(m) { (p[1] + uy * pts[2 * it + 1] - ux * pts[2 * it]).toFloat() }))
+    }
+    val parts = turn.split(';').map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("merge") }
+    val through = parts.isEmpty() || parts.any { it == "through" || it == "none" }
+    val left = parts.any { it.contains("left") || it == "reverse" }
+    val right = parts.any { it.contains("right") }
+    poly(-0.16, -2.6, 0.16, -2.6, 0.16, 0.0, -0.16, 0.0)                                       // shaft
+    if (through || (!left && !right)) poly(-0.16, 0.0, 0.16, 0.0, 0.16, 0.6, 0.55, 0.6, 0.0, 2.0, -0.55, 0.6, -0.16, 0.6)
+    if (left) poly(-0.16, -0.3, -0.16, 0.05, -0.9, 0.05, -0.9, 0.45, -1.7, -0.12, -0.9, -0.7, -0.9, -0.3)
+    if (right) poly(0.16, -0.3, 0.16, 0.05, 0.9, 0.05, 0.9, 0.45, 1.7, -0.12, 0.9, -0.7, 0.9, -0.3)
   }
 }

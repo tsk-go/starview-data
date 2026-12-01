@@ -595,6 +595,27 @@ class LaneSceneView(ctx: Context) : View(ctx) {
     path.rewind()
     for (w in ways) for (a in w.arrows) arrow(a, pose)
     grad(c, ya, yb, pal.arrow and 0x00FFFFFF, pal.arrow)
+    // 2.91.0: crosswalks, stop lines and lane arrows where streets meet ours (LaneRibbon), painted like the lines
+    path.rewind()
+    var any = false
+    for (w in ways) for (pg in w.paint) any = paintPoly(pg, pose) || any
+    if (any) { pFill.color = pal.white; c.drawPath(path, pFill) }
+  }
+
+  /** one painted shape into [path]; false when part of it is behind the camera (then left out) */
+  private fun paintPoly(pg: LaneMap.MPoly, pose: LaneFit.Pose): Boolean {
+    val m = pg.x.size
+    if (m < 3) return false
+    for (k in 0 until m) {
+      val x = pg.x[k].toDouble(); val y = pg.y[k].toDouble()
+      val f = pose.fwd(x, y)
+      if (f > FMAX || !proj(pose.right(x, y), f)) { return false }
+      rs[k] = px.toDouble(); fs[k] = py.toDouble()
+    }
+    path.moveTo(rs[0].toFloat(), fs[0].toFloat())
+    for (k in 1 until m) path.lineTo(rs[k].toFloat(), fs[k].toFloat())
+    path.close()
+    return true
   }
 
   private var anchorDraw = false

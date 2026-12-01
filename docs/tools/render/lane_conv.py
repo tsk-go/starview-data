@@ -17,8 +17,13 @@ for f in sorted(glob.glob(OSM_DIR + "/*.osm")):
     if not all(r in nodes for r in refs): continue      # cut at the extract's edge: keep the complete copy if any
     g = [{"lat": nodes[r][0], "lon": nodes[r][1]} for r in refs]
     if len(g) >= 2: els[w.get("id")] = {"type": "way", "id": int(w.get("id")), "tags": t, "geometry": g}
+  # 2.91.0: crossings, traffic lights, stop and yield signs (LaneMap's marks: crosswalks, stop lines)
+  for n in root.iter("node"):
+    t = {x.get("k"): x.get("v") for x in n.iter("tag")}
+    if t.get("highway") in ("crossing", "traffic_signals", "stop", "give_way"):
+      els["n" + n.get("id")] = {"type": "node", "id": int(n.get("id")), "lat": float(n.get("lat")), "lon": float(n.get("lon")), "tags": t}
 json.dump({"elements": list(els.values())}, open("osm_all.json", "w"))
-print("ways", len(els))
+print("ways", sum(1 for e in els.values() if e["type"] == "way"), "marks", sum(1 for e in els.values() if e["type"] == "node"))
 d = json.load(gzip.open(EXPORT, "rt"))
 x_idx = d["x_idx"]
 for wn, w in d["windows"].items():

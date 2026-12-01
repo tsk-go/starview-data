@@ -78,6 +78,29 @@ object LaneMap {
   /** One OSM way as downloaded. */
   class OsmWay(val id: Long, val tags: Map<String, String>, val lat: DoubleArray, val lon: DoubleArray)
 
+  // 2.91.0 (owner, Dec 1: "add to scene view arrows on the road, turning arrows, crosswalks, and a line"): the map's
+  // points that say what is painted where streets meet - crossings (OSM highway=crossing, with crossing /
+  // crossing:markings saying whether and how it is painted), traffic lights and stop / yield signs (where the stop lines
+  // go: no map has the stop lines themselves). Downloaded per square next to its roads ([MARKS_Q], "<square>.marks.json").
+  const val MK_CROSSING = 1; const val MK_SIGNALS = 2; const val MK_STOP = 3; const val MK_GIVE_WAY = 4
+  /** how a crossing is painted: not at all, bars along the road (ladder / zebra / continental: what NYC paints), two lines */
+  const val P_NONE = 0; const val P_BARS = 1; const val P_LINES = 2
+  class OsmMark(val id: Long, val lat: Double, val lon: Double, val kind: Int, val paint: Int)
+  /** a mark in the map's metres; [key] = [nodeKey] (the point of the road it sits on, when it is one) */
+  class Mark(val x: Double, val y: Double, val kind: Int, val paint: Int, val key: Long)
+  private const val MARKS_Q = "node[\"highway\"~\"^(crossing|traffic_signals|stop|give_way)$\"]"
+
+  /** a crossing's paint from its tags: unmarked / none -> [P_NONE], lines or dashes -> [P_LINES], else bars */
+  internal fun paintOf(t: Map<String, String>): Int {
+    val mk = t["crossing:markings"] ?: ""
+    val cr = t["crossing"] ?: ""
+    return when {
+      mk == "no" || cr == "unmarked" || cr == "no" || cr == "informal" -> P_NONE
+      mk.startsWith("lines") || mk.startsWith("dashes") || mk == "dots" -> P_LINES
+      else -> P_BARS
+    }
+  }
+
   class MLine(val style: Int, val x: FloatArray, val y: FloatArray) {
     /** distance along the line at each point (dashes stay put on the road) */
     val s: FloatArray = FloatArray(x.size).also { for (i in 1 until x.size) it[i] = it[i - 1] + hypot(x[i] - x[i - 1], y[i] - y[i - 1]) }
@@ -85,6 +108,8 @@ object LaneMap {
   /** a lane's centre line, in its direction of travel */
   class MLane(val dir: Int, val turn: String, val x: FloatArray, val y: FloatArray)
   class MArrow(val x: Float, val y: Float, val heading: Float, val turn: String)
+  /** 2.91.0: a painted shape on the road (a crosswalk's bar, a stop line, a lane arrow), its outline in map metres */
+  class MPoly(val x: FloatArray, val y: FloatArray)
 
   class BWay(
     val id: Long, val hw: String, val name: String, val oneway: Boolean, val layer: Int, val width: Double,
@@ -100,6 +125,8 @@ object LaneMap {
     val median: Double = 0.0,
     /** 2.90.4: its lanes are painted ([Layout.marked]) */
     val marked: Boolean = true,
+    /** 2.91.0: what else is painted on it - crosswalks, stop lines, lane arrows - as filled outlines (LaneRibbon) */
+    var paint: List<MPoly> = emptyList(),
   ) {
     /** 2.89.2: the lines as built, before trim cut them at junctions: what LaneFit lines the camera's lines up with
      *  (the camera's lane lines carry on through a junction, so lines cut there made the fit worse just before one) */
@@ -119,7 +146,9 @@ object LaneMap {
 
   class Built(val lat0: Double, val lon0: Double, val kx: Double, val cx: Double, val cy: Double, val ways: List<BWay>,
               /** node key -> (way index shl 20) or vertex index, for every way through that point */
-              val at: Map<Long, IntArray>, val atMs: Long) {
+              val at: Map<Long, IntArray>, val atMs: Long,
+              /** 2.91.0: crossings, traffic lights, stop and yield signs around */
+              val marks: List<Mark> = emptyList()) {
     fun xy(lat: Double, lon: Double): DoubleArray = doubleArrayOf((lon - lon0) * kx, (lat - lat0) * KY)
   }
 
@@ -132,6 +161,9 @@ object LaneMap {
   private var dir: File? = null
   private var osmDir: File? = null
   private val raw = ConcurrentHashMap<Long, OsmWay>()
+  private val rawMarks = ConcurrentHashMap<Long, OsmMark>()
+  private val tileMarks = ConcurrentHashMap<String, LongArray>()
+  private val marksState = ConcurrentHashMap<String, Long>()     // square -> 0 loaded, else when it last failed (ms)
   private val tiles = ConcurrentHashMap<String, Int>()         // 0 loading, 1 loaded, 2 failed
   private val failedAt = ConcurrentHashMap<String, Long>()
   private val tileWays = ConcurrentHashMap<String, LongArray>()
@@ -205,7 +237,10 @@ object LaneMap {
   private fun want(ty: Int, tx: Int) {
     val k = "${ty}_$tx"
     when (tiles[k]) {
-      0, 1 -> return
+      0 -> return
+      // the roads are in; their marks failed before: asked again now and then (never ahead of the roads themselves)
+      1 -> { val f = marksState[k]; if (f == null || f == 0L || System.currentTimeMillis() - f < 3 * RETRY_MS) return
+             marksState[k] = 0L; fetchers.execute { loadMarks(ty, tx, k) }; return }
       2 -> if (System.currentTimeMillis() - (failedAt[k] ?: 0L) < RETRY_MS) return
     }
     tiles[k] = 0
@@ -283,7 +318,64 @@ object LaneMap {
       Log.w(TAG, "tile $k: $e")
       tiles[k] = 2; failedAt[k] = System.currentTimeMillis()
       status = "download failed: ${(e.message ?: e.toString()).take(40)}"
+      return
     }
+    loadMarks(ty, tx, k)
+  }
+
+  /** 2.91.0: the square's crossings, lights and signs (its own small download, kept like the roads; without them the
+   *  roads are drawn as before) */
+  private fun loadMarks(ty: Int, tx: Int, k: String) {
+    try {
+      val text = readMarks(ty, tx, k) ?: run { marksState[k] = System.currentTimeMillis(); return }
+      tileMarks[k] = parseMarks(text)
+      marksState[k] = 0L
+      dirty = true
+    } catch (e: Throwable) {
+      Log.w(TAG, "marks $k: $e")
+      marksState[k] = System.currentTimeMillis()
+    }
+  }
+
+  private fun readMarks(ty: Int, tx: Int, k: String): String? {
+    val d = dir ?: return null
+    val f = File(d, "$k.marks.json")
+    val have = f.isFile && f.length() > 20
+    if (have && (offline || System.currentTimeMillis() - f.lastModified() < REFRESH_MS)) return f.readText()
+    if (offline) return null
+    val s = ty * TILE; val w = tx * TILE
+    val bb = String.format(Locale.US, "%.4f,%.4f,%.4f,%.4f", s, w, s + TILE, w + TILE)
+    try {
+      val body = fetch("[out:json][timeout:25];$MARKS_Q($bb);out;")
+      val tmp = File(f.path + ".tmp"); tmp.writeText(body); tmp.renameTo(f)
+      return body
+    } catch (e: java.io.IOException) {
+      if (have) return f.readText()
+      throw e
+    }
+  }
+
+  /** Overpass JSON nodes -> [rawMarks]; returns the ids it held */
+  internal fun parseMarks(text: String): LongArray {
+    val els = JSONObject(text).optJSONArray("elements") ?: return LongArray(0)
+    val ids = ArrayList<Long>()
+    for (i in 0 until els.length()) {
+      val o = els.optJSONObject(i) ?: continue
+      if (o.optString("type") != "node") continue
+      markOf(o)?.let { rawMarks[it.id] = it; ids.add(it.id) }
+    }
+    return ids.toLongArray()
+  }
+
+  private fun markOf(o: JSONObject): OsmMark? {
+    val t = o.optJSONObject("tags") ?: return null
+    val kind = when (t.optString("highway")) { "crossing" -> MK_CROSSING; "traffic_signals" -> MK_SIGNALS; "stop" -> MK_STOP
+      "give_way" -> MK_GIVE_WAY; else -> return null }
+    val lat = o.optDouble("lat"); val lon = o.optDouble("lon")
+    if (lat.isNaN() || lon.isNaN()) return null
+    val tags = HashMap<String, String>()
+    for (key in t.keys()) tags[key] = t.optString(key)
+    return OsmMark(o.optLong("id"), lat, lon, kind, if (kind == MK_CROSSING) paintOf(tags) else P_NONE)
   }
 
   private fun readTile(ty: Int, tx: Int, k: String): String? {
@@ -364,6 +456,7 @@ object LaneMap {
     val ids = ArrayList<Long>()
     for (i in 0 until els.length()) {
       val o = els.optJSONObject(i) ?: continue
+      if (o.optString("type") == "node") { markOf(o)?.let { rawMarks[it.id] = it }; continue }
       if (o.optString("type") != "way") continue
       val t = o.optJSONObject("tags") ?: continue
       val hw = t.optString("highway")
@@ -399,11 +492,14 @@ object LaneMap {
     for ((k, ids) in tileWays) {
       val p = k.split('_')
       val cla = (p[0].toInt() + 0.5) * TILE; val clo = (p[1].toInt() + 0.5) * TILE
-      if (dist(lat, lon, cla, clo) > 4000) { tileWays.remove(k); tiles.remove(k); for (id in ids) raw.remove(id) }
+      if (dist(lat, lon, cla, clo) > 4000) {
+        tileWays.remove(k); tiles.remove(k); for (id in ids) raw.remove(id)
+        tileMarks.remove(k)?.let { for (id in it) rawMarks.remove(id) }; marksState.remove(k)
+      }
     }
     val old = built
     val (lat0, lon0) = if (old != null && dist(lat, lon, old.lat0, old.lon0) < 40_000) old.lat0 to old.lon0 else lat to lon
-    val b = build(raw.values, lat0, lon0, lat, lon, BUILD_R)
+    val b = build(raw.values, lat0, lon0, lat, lon, BUILD_R, rawMarks.values)
     built = b
     buildLat = lat; buildLon = lon
     status = "${tiles.count { it.value == 1 }} tiles, ${b.ways.size} roads built"
@@ -502,7 +598,8 @@ object LaneMap {
 
   private fun unit(dx: Double, dy: Double): DoubleArray { val l = hypot(dx, dy).takeIf { it > 0 } ?: 1.0; return doubleArrayOf(dx / l, dy / l) }
 
-  fun build(ways: Collection<OsmWay>, lat0: Double, lon0: Double, clat: Double, clon: Double, r: Double): Built {
+  fun build(ways: Collection<OsmWay>, lat0: Double, lon0: Double, clat: Double, clon: Double, r: Double,
+            marks: Collection<OsmMark> = emptyList()): Built {
     val kx = 111320.0 * cos(Math.toRadians(lat0))
     val cx = (clon - lon0) * kx; val cy = (clat - lat0) * KY
     val info = ArrayList<Info>()
@@ -599,7 +696,12 @@ object LaneMap {
       at[k] = if (prev == null) intArrayOf(code) else prev + code
     }
     trim(out, at)
-    return Built(lat0, lon0, kx, cx, cy, out, at, System.currentTimeMillis())
+    val mk = ArrayList<Mark>()
+    for (m in marks) {
+      val x = (m.lon - lon0) * kx; val y = (m.lat - lat0) * KY
+      if (hypot(x - cx, y - cy) < r) mk.add(Mark(x, y, m.kind, m.paint, nodeKey(m.lat, m.lon)))
+    }
+    return Built(lat0, lon0, kx, cx, cy, out, at, System.currentTimeMillis(), mk)
   }
 
   /** A ramp or side road is drawn up to its junction node, which OSM puts on the bigger road's centre line: its lines
