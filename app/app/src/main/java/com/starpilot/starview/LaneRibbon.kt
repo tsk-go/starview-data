@@ -1170,7 +1170,7 @@ object LaneRibbon {
       }
       flush()
     }
-    road.paint = try { paint(b, st, sm, n, o, vanI, idx, farL, farR) } catch (e: Exception) { emptyList() }
+    road.paint = try { paint(b, st, sm, n, o, vanI, idx, farL, farR, if (city) 4.6 else 0.0) } catch (e: Exception) { emptyList() }
     ways.add(road)
     val geo = Geo(DoubleArray(n) { sm[it].sx }, DoubleArray(n) { sm[it].sy }, DoubleArray(n) { sm[it].tx }, DoubleArray(n) { sm[it].ty },
       DoubleArray(n) { sm[it].nl }, DoubleArray(n) { sm[it].nr }, DoubleArray(n) { sm[it].no }, BooleanArray(n) { !sm[it].oneway }, van, vanD, laneD,
@@ -1196,7 +1196,9 @@ object LaneRibbon {
    * Map metres, filled like the lines ([LaneMap.MPoly]).
    */
   private fun paint(b: LaneMap.Built, st: State, sm: List<Smp>, n: Int, o: Int, vanI: Int, idx: HashMap<Long, Int>,
-                    farL: (Smp) -> Double, farR: (Smp) -> Double): List<LaneMap.MPoly> {
+                    farL: (Smp) -> Double, farR: (Smp) -> Double,
+                    /** the rounded corners' radius where streets meet ours (city streets; none on a highway) */
+                    corner: Double): List<LaneMap.MPoly> {
     val out = ArrayList<LaneMap.MPoly>()
     if (b.marks.isEmpty() && st.arms.isEmpty()) return out
     // a point [sta] steps along the thread (with a fraction), [d] m right of it
@@ -1298,7 +1300,15 @@ object LaneRibbon {
         walk(q[1].toInt(), farL(s) + 0.3, farR(s) - 0.3, { x0, x1, l, r -> quad(x0, x1, l, r) }, a0, a1, 1 / STEP)
         if (side < 0) nearStart = a0
       }
-      // across the streets meeting ours: where their crossings are mapped, else (lights, none mapped) just outside our road
+      // across the streets meeting ours: where their crossings are mapped, else (lights, none mapped) just outside our
+      // road. 2.91.0 (owner, on the first pictures: "why do the two crosswalks on the right side look crooked"): a street
+      // in two carriageways (one each way) got a crosswalk on each, each from its own junction point with our kerb
+      // measured from the map's middle line rather than from the road as drawn, so the two halves stood out of line and
+      // reached into the rounded corners. Now all the streets on one side share one line parallel to our road: its
+      // distance out from us is where their crossings are mapped (the farthest), and never inside the corners' curve
+      class Side(val arm: Arm, val jx: Double, val jy: Double, val ux: Double, val uy: Double, val half: Double,
+                 val sn: Double, val outJ: Double, val s: Smp)
+      val sides = arrayOf(ArrayList<Side>(), ArrayList<Side>())          // left, right
       for (arm in st.arms) {
         val at = (arm.idx - st.first).toInt() - o
         if (at < i0 - 2 || at > j0 + 2 || arm in drawnArm) continue
@@ -1308,23 +1318,34 @@ object LaneRibbon {
         val jx = u.px[arm.v]; val jy = u.py[arm.v]
         var ux = u.px[arm.v + arm.d] - jx; var uy = u.py[arm.v + arm.d] - jy
         val ul = hypot(ux, uy).coerceAtLeast(1e-6); ux /= ul; uy /= ul
-        val half = (u.width / 2).coerceIn(2.2, 12.0)
-        // how far out along it our kerb is
         val s = sm[at.coerceIn(0, n - 1)]
-        val sn = abs(ux * s.ty - uy * s.tx).coerceAtLeast(0.35)
-        val right = ux * s.ty - uy * s.tx > 0
-        val kerb = (if (right) farR(s) else -farL(s)) / sn
-        var a = Double.NaN; var style = LaneMap.P_BARS
-        for (m in theirs) {
-          val al = (m.x - jx) * ux + (m.y - jy) * uy
-          val lat = (m.x - jx) * uy - (m.y - jy) * ux
-          if (al > kerb - 1 && al < kerb + 20 && abs(lat) < half + 1.5) { if (a.isNaN() || al < a) { a = al; style = m.paint } }
-        }
-        if (a.isNaN() && auto) a = kerb + PAST + DEPTH / 2
-        if (a.isNaN()) continue
-        val a0 = max(a - DEPTH / 2, kerb + 0.3)
+        val cross = ux * s.ty - uy * s.tx                   // > 0: it goes off to our right
+        if (abs(cross) < 0.35) continue                     // (a road leaving at a slant: no crosswalk)
+        val right = cross > 0
+        val dJ = (jx - s.sx) * s.ty - (jy - s.sy) * s.tx       // its junction point, m right of the thread
+        sides[if (right) 1 else 0].add(Side(arm, jx, jy, ux, uy, (u.width / 2).coerceIn(2.2, 12.0), abs(cross), if (right) dJ else -dJ, s))
         drawnArm.add(arm)
-        walk(style, -half + 0.3, half - 0.3, { x0, x1, l, r -> quadOn(jx, jy, ux, uy, x0, x1, l, r) }, a0, a0 + DEPTH, 1.0)
+      }
+      for ((si, list) in sides.withIndex()) {
+        if (list.isEmpty()) continue
+        // how far out from us (m, from the thread) our kerb is, and the corners' curve past it
+        val kerbOut = list.maxOf { if (si == 1) farR(it.s) else -farL(it.s) }
+        val clear = kerbOut + corner + 0.3
+        var mapped = Double.NaN; var style = LaneMap.P_BARS
+        for (m in theirs) for (sd in list) {
+          val al = (m.x - sd.jx) * sd.ux + (m.y - sd.jy) * sd.uy
+          val lat = (m.x - sd.jx) * sd.uy - (m.y - sd.jy) * sd.ux
+          if (al < 0 || al > 30 || abs(lat) > sd.half + 1.5) continue
+          val out = (sd.outJ + al * sd.sn) - DEPTH / 2            // its near edge, m out from us
+          if (mapped.isNaN() || out > mapped) { mapped = out; style = m.paint }
+        }
+        if (mapped.isNaN() && !auto) continue
+        val near = if (mapped.isNaN()) clear + PAST else max(mapped, clear)
+        if (near > kerbOut + 25) continue
+        for (sd in list) {
+          val a0 = max(0.3, (near - sd.outJ) / sd.sn)
+          walk(style, -sd.half + 0.3, sd.half - 0.3, { x0, x1, l, r -> quadOn(sd.jx, sd.jy, sd.ux, sd.uy, x0, x1, l, r) }, a0, a0 + DEPTH, 1.0)
+        }
       }
       // the stop line and the lane arrows: on our way into it
       val nearStop = if (!nearStart.isNaN()) nearStart - 1.2 / STEP else e0 - (PAST + 0.4) / STEP
