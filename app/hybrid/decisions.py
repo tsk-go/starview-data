@@ -34,7 +34,7 @@ DECISIONS = {
     "wireControls$lambda$136(": "build",
   },
   "MainActivity$uiTick$1": {
-    "run()V": ("patch", "d9ec2894eadd"),
+    "run()V": ("patch", "31a71d26582e"),
   },
   "MapPane": {
     "<init>(Landroid/content/Context;Lcom/starpilot/starview/MapPane$Host;)V": ("patch", "048b5f0d357e"),

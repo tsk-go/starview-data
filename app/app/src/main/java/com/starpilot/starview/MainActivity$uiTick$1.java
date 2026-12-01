@@ -167,7 +167,7 @@ public final class MainActivity$uiTick$1 implements Runnable {
         if (var29 && var107 > 0) {
             this.this$0
                 .getStallBanner()
-                .setText("Comma video encoder stopped " + var107 + " s ago: no drive recording, no camera video.\nReboot the comma when parked.");
+                .setText(EncoderBanner.text(var58, var107, "Comma video encoder stopped " + var107 + " s ago: no drive recording, no camera video.\nReboot the comma when parked."));
             this.this$0.getStallBanner().setVisibility(0);
         } else if (this.this$0.getStallBanner().getVisibility() != 8) {
             this.this$0.getStallBanner().setVisibility(8);

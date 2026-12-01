@@ -68,6 +68,9 @@ PATCHES = {
      '    invoke-static {v2, v0}, Lcom/starpilot/starview/SpeedShown;->mps(Lcom/starpilot/starview/Telemetry;F)F\n    move-result v0\n    move/from16 v31, v0\n'),
     ('    :goto_6e\n',
      '    :goto_6e\n    move/from16 v4, v43\n    move/from16 v15, v99\n    invoke-static {v4, v15}, Lcom/starpilot/starview/ExitGuard;->side(II)I\n    move-result v4\n    move/from16 v99, v4\n'),
+    # 2.91.1: the stall banner says what the comma's encoder restart (patch 85) is doing
+    ('    check-cast v4, Ljava/lang/CharSequence;\n\n    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V\n\n    .line 1317\n',
+     '    invoke-static {v2, v10, v4}, Lcom/starpilot/starview/EncoderBanner;->text(Lcom/starpilot/starview/Telemetry;ILjava/lang/String;)Ljava/lang/String;\n    move-result-object v4\n    check-cast v4, Ljava/lang/CharSequence;\n\n    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V\n\n    .line 1317\n'),
     ('    :goto_7f\n    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setVisibility(I)V\n',
      '    :goto_7f\n    invoke-virtual {v0, v4}, Landroid/widget/TextView;->setVisibility(I)V\n    iget-object v0, v1, Lcom/starpilot/starview/MainActivity$uiTick$1;->this$0:Lcom/starpilot/starview/MainActivity;\n    invoke-virtual {v0}, Lcom/starpilot/starview/MainActivity;->hybWhereTick()V\n'),
   ],
