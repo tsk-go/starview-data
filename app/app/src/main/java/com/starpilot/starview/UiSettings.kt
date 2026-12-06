@@ -74,6 +74,7 @@ class UiSettings(ctx: Context) {
       Item("signal_flashes", "Turn-signal edge flashes", true, "Effects"),
       Item("blindspot_flashes", "Blind-spot edge flashes", true, "Effects"),
       Item("csc_glow", "Curve speed: border glow and the CURVE label", true, "Effects"),
+      Item("edge_anim", "New border animations (as the comma's own screen): a sweep around the border when the status changes, five red-to-yellow pulses when a curve slowdown starts, a green pulse while Extra Boost pushes", true, "Effects"),
       Item("scene_view", "Scene view", false, "Internal"),
       Item("map_open", "Map open", false, "Internal"),
       Item("battery_saver", "Battery saver", false, "Internal"),

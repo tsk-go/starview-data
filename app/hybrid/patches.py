@@ -246,4 +246,9 @@ PATCHES = {
     ('    invoke-virtual {v1, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V\n',
      '    invoke-virtual {v1, v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V\n    iget-object v1, p0, Lcom/starpilot/starview/GalaxySettingsView;->col:Landroid/widget/LinearLayout;\n    invoke-static {v1, p1}, Lcom/starpilot/starview/GalaxyMirror;->links(Landroid/widget/LinearLayout;Lcom/starpilot/starview/GalaxyRow;)V\n'),
   ],
+  # 2.92.0: the comma's new status border (StatusEdge); the old border when it says no. .locals 19: p0/p1 need /range
+  ('OverlayView', 'drawBorder(Landroid/graphics/Canvas;)V'): [
+    ('    .line 344\n    move-object/from16 v0, p0\n',
+     '    invoke-static/range {p0 .. p1}, Lcom/starpilot/starview/StatusEdge;->hybDraw(Lcom/starpilot/starview/OverlayView;Landroid/graphics/Canvas;)Z\n    move-result v0\n    if-eqz v0, :hyb_edge_old\n    return-void\n    :hyb_edge_old\n    .line 344\n    move-object/from16 v0, p0\n'),
+  ],
 }

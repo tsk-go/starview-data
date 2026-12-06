@@ -943,6 +943,9 @@ public final class OverlayView extends View {
     }
 
     private final void drawBorder(Canvas c) {
+        if (StatusEdge.hybDraw(this, c)) {
+            return;   // 2.92.0: the comma's new border (StatusEdge, smali patch in 2.84.1's code)
+        }
         int col = this.uiStatus.getColor();
         boolean cscOn = getT().s("csc_glow") && getT().getStarted() && (getT().getCscControlling() || getT().getCscTraining()) && getT().getCruiseEnabled();
         if (cscOn) {

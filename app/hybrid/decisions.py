@@ -12,7 +12,7 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 """
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
-                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate"}
+                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView"}
 
 DECISIONS = {
   "MainActivity": {
@@ -113,6 +113,9 @@ DECISIONS = {
   # Nov 20 sync: the update's AGNOS step shows its own percent (hybPct)
   "FastUpdate": {
     "from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": ("patch", "e392bb7d8a07"),
+  },
+  "OverlayView": {
+    "drawBorder(Landroid/graphics/Canvas;)V": ("patch", "5d522bdc6b61"),   # 2.92.0: StatusEdge.hybDraw first
   },
   "VoiceNote": {
     "start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": ("patch", "68e8f99ee3f0"),
