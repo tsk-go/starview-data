@@ -69,15 +69,53 @@ class StatusEdgeTest {
     assertEquals(EdgeMath.EXPERIMENTAL, e.sweep.role)            // End to End orange while it lasts
   }
 
-  @Test fun boostPulsesGreenForAsLongAsItPushes() {
+  @Test fun boostBreathesGreenOnceASecondForAsLongAsItShows() {
     val e = EdgeMath.Edge()
     e.frame(w, h, engaged, false, true, "", 0.0)
     var negative = 0
+    var peaks = 0
+    var last = 0.0
+    var rising = false
     var t = 5.0
-    while (t < 15.0) { if (e.frame(w, h, engaged, false, true, "boost", t) < 0) negative++; t += 0.05 }
-    assertTrue(negative > 100)                                    // still pulsing 10 s on
-    assertEquals(0.0, e.frame(w, h, engaged, false, true, "", 15.1), 0.0)
-    assertEquals(0.0, e.frame(w, h, engaged, false, false, "boost", 15.2), 0.0)   // only while openpilot drives the pedals
+    while (t < 15.0 - 1e-9) {
+      val p = -e.frame(w, h, engaged, false, true, "boost", t)
+      if (p > 0) negative++
+      if (p > last) rising = true else if (rising && p < last) { peaks++; rising = false }
+      last = p
+      t += 0.01
+    }
+    assertTrue(negative > 900)                                    // still breathing 10 s on
+    assertEquals(10, peaks)                                       // one breath a second
+    assertEquals(0.48, -e.frame(w, h, engaged, false, true, "boost", 15.5), 1e-6)   // the top of a breath
+  }
+
+  @Test fun whenBoostEndsTheBreathFinishesUnlessItIsntAllowed() {
+    val e = EdgeMath.Edge()
+    e.frame(w, h, engaged, false, true, "", 0.0)
+    e.frame(w, h, engaged, false, true, "boost", 5.0)
+    e.frame(w, h, engaged, false, true, "boost", 7.3)
+    assertTrue(e.frame(w, h, engaged, false, true, "", 7.5) < 0)  // the breath under way (7 - 8 s) goes on
+    assertTrue(e.frame(w, h, engaged, false, true, "", 7.9) < 0)
+    assertEquals(0.0, e.frame(w, h, engaged, false, true, "", 8.0), 0.0)
+    assertFalse(e.animating)
+    val f = EdgeMath.Edge()
+    f.frame(w, h, engaged, false, true, "", 0.0)
+    f.frame(w, h, engaged, false, true, "boost", 5.0)
+    f.frame(w, h, engaged, false, true, "boost", 7.3)
+    assertEquals(0.0, f.frame(w, h, engaged, false, true, "off", 7.4), 0.0)       // the driver's foot: at once
+    val g = EdgeMath.Edge()
+    g.frame(w, h, engaged, false, true, "", 0.0)
+    g.frame(w, h, engaged, false, true, "boost", 5.0)
+    assertEquals(0.0, g.frame(w, h, engaged, false, false, "boost", 5.4), 0.0)    // only while openpilot drives the pedals
+  }
+
+  @Test fun theCommaFourKeepsItGoingThroughNotices() {
+    // a comma from Dec 7 says "off" for every alert that stops the border; until one has, every alert stops it
+    assertTrue(StatusEdge.alertStops(true, "boost"))
+    assertTrue(StatusEdge.alertStops(true, "off"))
+    assertFalse(StatusEdge.alertStops(true, "boost"))             // a personality change while Boost shows
+    assertFalse(StatusEdge.alertStops(true, ""))
+    assertFalse(StatusEdge.alertStops(false, "off"))
   }
 
   @Test fun alertsStopThePulsesAndShowThePlainColor() {

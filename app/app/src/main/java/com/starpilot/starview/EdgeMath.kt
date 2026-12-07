@@ -2,6 +2,7 @@ package com.starpilot.starview
 
 import kotlin.math.PI
 import kotlin.math.cbrt
+import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.max
@@ -20,7 +21,8 @@ import kotlin.math.sin
  *   easing in at the end) painting the new gradient behind it. From End to End back to Chill: one lap, after 2 s.
  * - A curve slowdown (the comma's cue "curve"): the border turns End to End orange while openpilot drives the pedals,
  *   and a red-orange-yellow glow pulses inside it five times (0.5 s on, 1/6 s off). Extra Boost (cue "boost"): a green
- *   glow pulses the same way for as long as Boost pushes.
+ *   glow breathes once a second for as long as Boost shows (2.92.1, StarPilot Dec 6 - 7); when Boost ends the breath
+ *   under way finishes, unless the comma says Boost isn't allowed now (cue "off": the driver's foot, an alert...).
  */
 object EdgeMath {
   const val SAMPLES = 1024
@@ -112,6 +114,9 @@ object EdgeMath {
     return if (ph < 0.5) 0.48 * sin(2 * PI * ph).pow(2) else 0.0
   }
 
+  /** Boost's breath at `elapsed` s: 0.48 sin^2, one a second (upstream Dec 6 "one breath per second"). */
+  fun breath(elapsed: Double): Double = 0.48 * sin(PI * elapsed).pow(2)
+
   /** upstream's Sweep: the border's 1024 colors, and the Slingshot from the old ones to a new role. */
   class Sweep {
     var role: Int? = null
@@ -186,6 +191,7 @@ object EdgeMath {
     private var curveStarted: Double? = null
     private var curveLeft: Double? = null
     private var boostStarted: Double? = null
+    private var breathEnd = 0.0
     private var cruiseMode: Int? = null
     private var pendingSince: Double? = null
     private var established: Int? = null
@@ -196,7 +202,8 @@ object EdgeMath {
     var animating = false
       private set
 
-    private fun glow(role0: Int, warning: Boolean, curve: Boolean, longActive: Boolean, boost: Boolean, now: Double): Pair<Int, Double> {
+    private fun glow(role0: Int, warning: Boolean, curve: Boolean, longActive: Boolean, boost: Boolean, boostAllowed: Boolean,
+                     now: Double): Pair<Int, Double> {
       var role = role0
       if (warning || role !in setOf(CRUISE, EXPERIMENTAL, OFF, PINK)) {
         curveStarted = null; curveLeft = null; boostStarted = null
@@ -214,9 +221,11 @@ object EdgeMath {
         val cl = curveLeft
         if (cl == null) curveLeft = now else if (now - cl >= CRUISE_DWELL) { curveStarted = null; curveLeft = null }
       }
-      if (boost && longActive) {
+      if (longActive && boostAllowed && (boost || boostStarted != null)) {
         val bs = boostStarted ?: now.also { boostStarted = it }
-        return role to -pulseStrength(now - bs)
+        val elapsed = now - bs
+        if (boost) breathEnd = bs + ceil(elapsed)          // only finish a breath that has already been shown
+        if (boost || now < breathEnd) return role to -breath(elapsed)
       }
       boostStarted = null
       return role to 0.0
@@ -235,13 +244,14 @@ object EdgeMath {
     }
 
     /**
-     * One frame. tabletColor: the tablet's UiStatus color; cue: the comma's "edge" ("curve" / "boost" / "").
+     * One frame. tabletColor: the tablet's UiStatus color; cue: the comma's "edge" ("curve" / "boost" / "" / "off").
      * Returns the glow: > 0 the curve's warm pulse, < 0 Boost's green one, 0 none. `sweep.pixels` is the border.
      */
     fun frame(w: Float, h: Float, tabletColor: Int, warning: Boolean, longActive: Boolean, cue: String, now: Double): Double {
       val resized = size != Pair(w, h)
       if (resized) { size = Pair(w, h); diag = diagonal(w, h) }
-      var (role, pulse) = glow(roleOf(tabletColor), warning, cue == "curve" && !warning, longActive, cue == "boost" && !warning, now)
+      var (role, pulse) = glow(roleOf(tabletColor), warning, cue == "curve" && !warning, longActive, cue == "boost" && !warning,
+                               cue != "off", now)
       val (r2, single) = handoff(role, longActive && !warning, now)
       role = r2
       if (warning || (role !in COLORS && role != OFF)) {
@@ -260,7 +270,7 @@ object EdgeMath {
         sweep.advance(now)
       }
       animating = sweep.started != null || pulse != 0.0 || (cue == "curve" && curveStarted != null && now - curveStarted!! < CURVE_PULSES_S) ||
-                  (cue == "boost" && longActive)
+                  (cue == "boost" && longActive) || boostStarted != null
       return pulse
     }
   }

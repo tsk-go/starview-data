@@ -16,7 +16,9 @@ import kotlin.math.min
  * EdgeMath): the colors as a gradient around the screen, the "Slingshot" sweep when the status changes, five
  * red-to-yellow pulses when a curve slowdown starts and a green pulse while Extra Boost pushes (the comma says which:
  * starviewd's "edge" in the "i" block, border_cues.py). Settings › Effects › "New border animations" (edge_anim, on);
- * off, or before Android 13 (no RuntimeShader), the border is drawn as before.
+ * off, or before Android 13 (no RuntimeShader), the border is drawn as before. 2.92.1 (StarPilot Dec 6 - 7): Boost as
+ * the comma four shows it - one breath a second, the breath under way finished, the brighter green with its rim - and
+ * the border kept going through personality, drive-mode and bookmark notices.
  *
  * The comma's own fragment shader, in AGSL: the border's rounded rectangle and its 1024 colors around it, and the glow
  * inside it. One difference: the comma screen-blends the glow over a dark camera picture; the tablet's Scene view is
@@ -38,13 +40,25 @@ half4 main(float2 fc) {
   if (pulse != 0.0) {
     float u = 3.0 * clamp(1.0 - dot(uv, float2(0.74, 0.26)), 0.0, 1.0);
     bool warm = pulse > 0.0;
-    float3 a = warm ? float3(179, 45, 49) : float3(0, 117, 94);
-    float3 b = warm ? float3(245, 87, 38) : float3(30, 201, 105);
-    float3 c = warm ? float3(255, 164, 56) : float3(133, 246, 95);
-    float3 e = warm ? float3(255, 236, 153) : float3(224, 255, 166);
+    float3 a = warm ? float3(179, 45, 49) : float3(0, 160, 115);
+    float3 b = warm ? float3(245, 87, 38) : float3(38, 236, 125);
+    float3 c = warm ? float3(255, 164, 56) : float3(167, 255, 120);
+    float3 e = warm ? float3(255, 236, 153) : float3(226, 255, 183);
     float3 tint = u < 1.0 ? mix(a, b, u) : (u < 2.0 ? mix(b, c, u - 1.0) : mix(c, e, u - 2.0));
-    float delta = max(-d - geometry.w, 0.0) / (size.y / 48.0);
-    float k = clamp(abs(pulse) * 1.6 * exp(-0.5 * delta * delta) * clamp(-d, 0.0, 1.0), 0.0, 1.0);
+    float inner = -d - geometry.w;
+    float power = abs(pulse) * 1.6;
+    float rim = 0.0;
+    if (!warm) {
+      // the comma four's Boost (Dec 6): a rim a third of the stroke wide grows in as the breath brightens, the glow
+      // starts past it, 1.5x as strong, and twice over (1 - (1 - k)^2)
+      float rw = geometry.w / 3.0;
+      rim = (0.18 / 0.48) * power * clamp(0.5 + inner, 0.0, 1.0) * clamp(0.5 + rw - inner, 0.0, 1.0);
+      inner -= rw;
+      power *= 1.5;
+    }
+    float delta = max(inner, 0.0) / (size.y / 48.0);
+    float k = clamp((power * exp(-0.5 * delta * delta) + rim) * clamp(-d, 0.0, 1.0), 0.0, 1.0);
+    if (!warm) k *= 2.0 - k;
     return half4(half3(tint / 255.0 * k), half(k));
   }
   float bezel = clamp(0.5 - d, 0.0, 1.0);
@@ -90,8 +104,22 @@ half4 main(float2 fc) {
   private fun draw(v: OverlayView, c: Canvas, t: Telemetry) {
     val cue = if (t.started) (t.info["edge"] as? String ?: "") else ""
     render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, v.uiStatus.color,
-           t.alertSize != "none", t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
+           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
     if (edge.animating) v.postInvalidateOnAnimation()               // smooth sweeps and pulses between ui ticks
+  }
+
+  /** a comma that sends "off" (Dec 7 and later) once seen: it judges the alerts, see alertStops */
+  private var commaJudgesAlerts = false
+
+  /**
+   * Whether the comma's alert stops the border's animation. The comma four keeps it going through a personality or
+   * drive-mode change and a bookmark (Dec 6); the tablet doesn't keep the alert's type, but a comma from Dec 7 on says
+   * "off" for every other alert, so an alert while its cue isn't "off" is one of those notices. An older comma never
+   * says "off": every alert stops it, as in 2.92.0.
+   */
+  fun alertStops(alert: Boolean, cue: String): Boolean {
+    if (cue == "off") commaJudgesAlerts = true
+    return alert && !(commaJudgesAlerts && cue != "off")
   }
 
   /** One frame of the border on `c` (w x h px). Also used by the picture test. */
