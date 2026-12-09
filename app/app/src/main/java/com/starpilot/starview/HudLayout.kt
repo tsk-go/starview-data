@@ -59,8 +59,8 @@ class HudLayout(ctx: Context) {
     Item(R.id.devMetrics, "devMetrics", "Device metrics", Anchor(Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, 0, 34)),
     Item(R.id.personality, "personality", "Following distance", Anchor(Gravity.BOTTOM or Gravity.END, 130, 20)),
     Item(R.id.dm, "dm", "Driver monitoring", Anchor(Gravity.BOTTOM or Gravity.END, 24, 20)),
-    // 2.93.0: the comma four's confidence ball, the tablet's way (Ring / Card / Meter in its Edit tab): beside the
-    // following distance, as on the comma's side rail
+    // 2.93.0: the comma four's confidence ball, the tablet's way (a bar in a pill): beside the following distance, as
+    // on the comma's side rail
     Item(R.id.confidence, "confidence", "Model confidence", Anchor(Gravity.BOTTOM or Gravity.END, 236, 20)),
     Item(R.id.slcActions, "slcActions", "Speed limit buttons (Accept / Decline)", Anchor(Gravity.TOP or Gravity.START, 126, 132)),
     Item(R.id.curveLabel, "curveLabel", "Curve speed label", Anchor(Gravity.TOP or Gravity.END, 134, 26)),

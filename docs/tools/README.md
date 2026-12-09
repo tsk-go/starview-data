@@ -151,7 +151,7 @@ reading itself: `unit/ArrivalTest.kt`.
 
 ### The Model confidence widget (2.93.0)
 
-`render/ConfidencePicTest.kt`: each look (Ring, Card, Meter) in its five states (sure, unsure, very unsure, openpilot off, overriding) as transparent PNGs at 100 % (`OUT/conf_<look>_<state>.png`, to lay over a screen picture), and the screen editor with it picked in each look (`OUT/editor_confidence_<look>.png`). `unit/ConfidenceViewTest.kt`: the comma's colours, the sizes, drawn only while driving, the Edit tab's look chips, its place in the widget list.
+`render/ConfidencePicTest.kt`: the bar in its five states (sure, unsure, very unsure, openpilot off, overriding) as transparent PNGs at 100 % (`OUT/conf_<state>.png`, to lay over a screen picture), and the screen editor with it picked (`OUT/editor_confidence.png`). `unit/ConfidenceViewTest.kt`: the comma's colours and the marks, drawn only while driving, the bar filling with the value, the Edit tab, its place in the widget list.
 
 ## `unit/`: plain JVM tests of single pieces
 
