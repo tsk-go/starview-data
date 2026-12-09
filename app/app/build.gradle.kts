@@ -14,8 +14,8 @@ android {
     applicationId = "com.starpilot.starview"
     minSdk = 29
     targetSdk = 35
-    versionCode = 344
-    versionName = "2.92.1"
+    versionCode = 345
+    versionName = "2.92.2"
     // English only: the libraries' translations (appcompat, Play services) took ~300 KB of resources.arsc, which must be
     // stored uncompressed - the room 2.25.0 needed to stay under the 30 MiB send limit
     resourceConfigurations += listOf("en")

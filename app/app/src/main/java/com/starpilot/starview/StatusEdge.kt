@@ -18,11 +18,12 @@ import kotlin.math.min
  * starviewd's "edge" in the "i" block, border_cues.py). Settings › Effects › "New border animations" (edge_anim, on);
  * off, or before Android 13 (no RuntimeShader), the border is drawn as before. 2.92.1 (StarPilot Dec 6 - 7): Boost as
  * the comma four shows it - one breath a second, the breath under way finished, the brighter green with its rim - and
- * the border kept going through personality, drive-mode and bookmark notices.
+ * the border kept going through personality, drive-mode and bookmark notices. 2.92.2 (Dec 9, owner: "different on the
+ * device and the tablet"): the comma four's frame scaled to the tablet by height - its thickness (Galaxy's border width)
+ * and round corners - and its glow as the comma four's software renderer draws it since Dec 7 (alpha, no extra strength).
  *
  * The comma's own fragment shader, in AGSL: the border's rounded rectangle and its 1024 colors around it, and the glow
- * inside it. One difference: the comma screen-blends the glow over a dark camera picture; the tablet's Scene view is
- * light, where that hardly shows, so here it's painted over normally (60 % stronger).
+ * inside it, laid over the picture with the alpha the comma four's software renderer gives it (status_edge._glow_tile).
  * Called from OverlayView.drawBorder (2.84.1's code, one smali patch: patches.py).
  */
 object StatusEdge {
@@ -45,20 +46,22 @@ half4 main(float2 fc) {
     float3 c = warm ? float3(255, 164, 56) : float3(167, 255, 120);
     float3 e = warm ? float3(255, 236, 153) : float3(226, 255, 183);
     float3 tint = u < 1.0 ? mix(a, b, u) : (u < 2.0 ? mix(b, c, u - 1.0) : mix(c, e, u - 2.0));
+    // the comma four's software glow (status_edge._glow_tile, Dec 7 - 8): alpha = pulse x amount inside the outer
+    // edge, laid over the picture; its pixels are 1/240 of the screen's height
     float inner = -d - geometry.w;
-    float power = abs(pulse) * 1.6;
-    float rim = 0.0;
-    if (!warm) {
-      // the comma four's Boost (Dec 6): a rim a third of the stroke wide grows in as the breath brightens, the glow
-      // starts past it, 1.5x as strong, and twice over (1 - (1 - k)^2)
-      float rw = geometry.w / 3.0;
-      rim = (0.18 / 0.48) * power * clamp(0.5 + inner, 0.0, 1.0) * clamp(0.5 + rw - inner, 0.0, 1.0);
-      inner -= rw;
-      power *= 1.5;
+    float unit = size.y / 240.0;
+    float amount;
+    if (warm) {
+      float delta = max(inner, 0.0) / (size.y / 48.0);
+      amount = exp(-0.5 * delta * delta);
+    } else {
+      // Boost: a 2-pixel rim, the glow past it 1.5x as strong over 7 pixels, and drawn twice
+      float rim = (0.18 / 0.48) * clamp(0.5 + inner, 0.0, 1.0) * clamp(0.5 + 2.0 * unit - inner, 0.0, 1.0);
+      float delta = max(inner - 2.0 * unit, 0.0) / (7.0 * unit);
+      amount = 1.5 * exp(-0.5 * delta * delta) + rim;
     }
-    float delta = max(inner, 0.0) / (size.y / 48.0);
-    float k = clamp((power * exp(-0.5 * delta * delta) + rim) * clamp(-d, 0.0, 1.0), 0.0, 1.0);
-    if (!warm) k *= 2.0 - k;
+    float k = clamp(abs(pulse) * amount * clamp(-d, 0.0, 1.0), 0.0, 1.0);
+    if (!warm) k = 1.0 - (1.0 - k) * (1.0 - k);
     return half4(half3(tint / 255.0 * k), half(k));
   }
   float bezel = clamp(0.5 - d, 0.0, 1.0);
@@ -104,7 +107,8 @@ half4 main(float2 fc) {
   private fun draw(v: OverlayView, c: Canvas, t: Telemetry) {
     val cue = if (t.started) (t.info["edge"] as? String ?: "") else ""
     render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, v.uiStatus.color,
-           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
+           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0,
+           borderWidth(t.info["edgeW"]))
     if (edge.animating) v.postInvalidateOnAnimation()               // smooth sweeps and pulses between ui ticks
   }
 
@@ -122,13 +126,28 @@ half4 main(float2 fc) {
     return alert && !(commaJudgesAlerts && cue != "off")
   }
 
+  /** Galaxy's onroad layout "Border width" (50 - 100 %, steps of 5) as the comma sends it ("edgeW"); the comma four's 80 without */
+  fun borderWidth(sent: Any?): Int {
+    val v = (sent as? Number)?.toInt() ?: return 80
+    return if (v in 50..100) v else 80
+  }
+
+  /**
+   * 2.92.2: the comma four's border scaled to this screen, by height (its road view is 240 pixels high): the stroke is
+   * round(7 x width %) of its pixels (6 at 80 %), the outer corner 36.53 of them (pip_shaders.COMPACT_CORNER_FRACTION),
+   * so the tablet's frame is as thick and as round as the comma's. Returns stroke, outer corner radius (px).
+   */
+  fun geometry(h: Float, widthPercent: Int): Pair<Float, Float> {
+    val unit = h / 240f
+    return Math.round(7f * widthPercent / 100f) * unit to 36.533333f * unit
+  }
+
   /** One frame of the border on `c` (w x h px). Also used by the picture test. */
   @androidx.annotation.RequiresApi(33)
   fun render(c: Canvas, w: Float, h: Float, density: Float, tabletColor: Int, warning: Boolean, longActive: Boolean,
-             cue: String, now: Double) {
+             cue: String, now: Double, widthPercent: Int = 80) {
     if (w < 2 || h < 2) return
-    val stroke = 6f * density                      // the old border's 6 dp
-    val outerR = 29f * density                     // its 26 dp corners, measured at the outer edge
+    val (stroke, outerR) = geometry(h, widthPercent)
     val pulse = edge.frame(w, h, tabletColor, warning, longActive, cue, now)
     val px = edge.sweep.pixels
     if (uploaded == null || !px.contentEquals(uploaded)) {
@@ -142,15 +161,21 @@ half4 main(float2 fc) {
     border.setFloatUniform("geometry", w, h, outerR - stroke, stroke)
     border.setFloatUniform("pulse", 0f)
     paint.shader = border
-    // the border: four bands along the edges (the shader never covers the road inside)
-    bands(c, w, h, min(ceil(outerR + 1f), min(w, h) / 2), paint)
+    // the border: the four corners and thin strips between them (the shader never covers the road inside)
+    val corner = min(ceil(outerR + 1f), min(w, h) / 2)
+    val edgeStrip = min(ceil(stroke + 1f), corner)
+    for (x in floatArrayOf(0f, w - corner)) for (y in floatArrayOf(0f, h - corner)) c.drawRect(x, y, x + corner, y + corner, paint)
+    c.drawRect(corner, 0f, w - corner, edgeStrip, paint)
+    c.drawRect(corner, h - edgeStrip, w - corner, h, paint)
+    c.drawRect(0f, corner, edgeStrip, h - corner, paint)
+    c.drawRect(w - edgeStrip, corner, w, h - corner, paint)
     if (pulse != 0.0) {
       val glow = sh[1] as RuntimeShader
       glow.setInputShader("strip", bs)
       glow.setFloatUniform("geometry", w, h, outerR - stroke, stroke)
       glow.setFloatUniform("pulse", pulse.toFloat())
       glowPaint.shader = glow
-      bands(c, w, h, min(ceil(outerR + h / 12f), min(w, h) / 2), glowPaint)   // the glow reaches ~h/12 inside
+      bands(c, w, h, min(ceil(outerR + h / 12f), min(w, h) / 2), glowPaint)   // the glow reaches ~h/12 inside (upstream's depth)
     }
   }
 

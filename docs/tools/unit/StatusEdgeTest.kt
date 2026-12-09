@@ -143,4 +143,24 @@ class StatusEdgeTest {
     assertEquals(engaged, e.sweep.role)
     assertTrue(e.sweep.single)                                    // one lap back
   }
+
+  @Test fun theFrameIsTheCommaFoursScaledByHeight() {
+    // the comma four's road view is 240 pixels high: a 6-pixel stroke at its default 80 %, a 36.53-pixel outer corner
+    val (stroke, corner) = StatusEdge.geometry(240f, 80)
+    assertEquals(6f, stroke, 1e-4f)
+    assertEquals(36.5333f, corner, 1e-3f)
+    val (tStroke, tCorner) = StatusEdge.geometry(1840f, 80)     // the tablet: 1840 pixels high
+    assertEquals(6f * 1840f / 240f, tStroke, 1e-3f)
+    assertEquals(36.5333f * 1840f / 240f, tCorner, 1e-2f)
+    assertEquals(7f * 1840f / 240f, StatusEdge.geometry(1840f, 100).first, 1e-3f)   // Galaxy's width at 100 %
+    assertEquals(4f * 1840f / 240f, StatusEdge.geometry(1840f, 50).first, 1e-3f)    // round(3.5) = 4, as the comma
+  }
+
+  @Test fun theBorderWidthTheCommaSendsOrItsDefault() {
+    assertEquals(80, StatusEdge.borderWidth(null))                  // an older comma sends none
+    assertEquals(60, StatusEdge.borderWidth(60))
+    assertEquals(60, StatusEdge.borderWidth(60.0))                  // JSON numbers may arrive as doubles
+    assertEquals(80, StatusEdge.borderWidth(150))
+    assertEquals(80, StatusEdge.borderWidth("70"))
+  }
 }

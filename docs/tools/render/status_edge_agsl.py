@@ -38,7 +38,7 @@ def shot(name, role, pulse):
     c.clear(skia.Color(226, 230, 235))
     p = skia.Paint(AntiAlias=True, Color=skia.Color(184, 190, 198))
     path = skia.Path(); path.moveTo(560, 150); path.lineTo(720, 150); path.lineTo(1120, 800); path.lineTo(160, 800); path.close(); c.drawPath(path, p)
-    stroke, outer = 6 * D, 29 * D
+    stroke, outer = round(7 * 80 / 100) * H / 240, 36.533333 * H / 240   # 2.92.2: the comma four's frame scaled by height
     def bands(d, paint):
         for r in ((0, 0, W, d), (0, H - d, W, H), (0, d, d, H - d), (W - d, d, W, H - d)):
             c.drawRect(skia.Rect.MakeLTRB(*r), paint)
