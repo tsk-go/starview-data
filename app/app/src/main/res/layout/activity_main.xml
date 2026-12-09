@@ -44,6 +44,7 @@
         <com.starpilot.starview.MiciDistanceView android:id="@+id/personality" android:visibility="gone" android:layout_width="96.0dip" android:layout_height="96.0dip" android:contentDescription="following distance" />
         <com.starpilot.starview.DmView android:id="@+id/dm" android:layout_width="96.0dip" android:layout_height="96.0dip" android:layout_marginStart="10.0dip" />
     </LinearLayout>
+    <com.starpilot.starview.ConfidenceView android:layout_gravity="end|bottom|center" android:id="@+id/confidence" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:layout_marginEnd="236.0dip" android:contentDescription="model confidence" />
     <LinearLayout android:layout_gravity="start" android:orientation="vertical" android:id="@+id/sidebar" android:background="#f2000000" android:padding="16.0dip" android:visibility="gone" android:layout_width="240.0dip" android:layout_height="fill_parent">
         <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/sbName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="comma" />
         <TextView android:textSize="14.0sp" android:textColor="#ffbbbbbb" android:id="@+id/sbNet" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="" />
