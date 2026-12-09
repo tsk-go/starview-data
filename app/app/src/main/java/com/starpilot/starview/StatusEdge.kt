@@ -19,8 +19,8 @@ import kotlin.math.min
  * off, or before Android 13 (no RuntimeShader), the border is drawn as before. 2.92.1 (StarPilot Dec 6 - 7): Boost as
  * the comma four shows it - one breath a second, the breath under way finished, the brighter green with its rim - and
  * the border kept going through personality, drive-mode and bookmark notices. 2.92.2 (Dec 9, owner: "different on the
- * device and the tablet"): the comma four's frame scaled to the tablet by height - its thickness (Galaxy's border width)
- * and round corners - and its glow as the comma four's software renderer draws it since Dec 7 (alpha, no extra strength).
+ * device and the tablet"): the glow as the comma four's software renderer draws it since Dec 7 (alpha, no extra
+ * strength); its frame scaled by height was far too thick and round on the tablet, so 2.92.3 keeps the tablet's own.
  *
  * The comma's own fragment shader, in AGSL: the border's rounded rectangle and its 1024 colors around it, and the glow
  * inside it, laid over the picture with the alpha the comma four's software renderer gives it (status_edge._glow_tile).
@@ -47,17 +47,19 @@ half4 main(float2 fc) {
     float3 e = warm ? float3(255, 236, 153) : float3(226, 255, 183);
     float3 tint = u < 1.0 ? mix(a, b, u) : (u < 2.0 ? mix(b, c, u - 1.0) : mix(c, e, u - 2.0));
     // the comma four's software glow (status_edge._glow_tile, Dec 7 - 8): alpha = pulse x amount inside the outer
-    // edge, laid over the picture; its pixels are 1/240 of the screen's height
+    // edge, laid over the picture. Its widths stay the tablet's own (2.92.3): 1/48 of the height, a Boost rim a third
+    // of the stroke - the comma four's pixels scaled up made the tablet's frame far too thick
     float inner = -d - geometry.w;
-    float unit = size.y / 240.0;
+    float spread = size.y / 48.0;
     float amount;
     if (warm) {
-      float delta = max(inner, 0.0) / (size.y / 48.0);
+      float delta = max(inner, 0.0) / spread;
       amount = exp(-0.5 * delta * delta);
     } else {
-      // Boost: a 2-pixel rim, the glow past it 1.5x as strong over 7 pixels, and drawn twice
-      float rim = (0.18 / 0.48) * clamp(0.5 + inner, 0.0, 1.0) * clamp(0.5 + 2.0 * unit - inner, 0.0, 1.0);
-      float delta = max(inner - 2.0 * unit, 0.0) / (7.0 * unit);
+      // Boost: the rim, the glow past it 1.5x as strong, and drawn twice
+      float rw = geometry.w / 3.0;
+      float rim = (0.18 / 0.48) * clamp(0.5 + inner, 0.0, 1.0) * clamp(0.5 + rw - inner, 0.0, 1.0);
+      float delta = max(inner - rw, 0.0) / spread;
       amount = 1.5 * exp(-0.5 * delta * delta) + rim;
     }
     float k = clamp(abs(pulse) * amount * clamp(-d, 0.0, 1.0), 0.0, 1.0);
@@ -107,8 +109,7 @@ half4 main(float2 fc) {
   private fun draw(v: OverlayView, c: Canvas, t: Telemetry) {
     val cue = if (t.started) (t.info["edge"] as? String ?: "") else ""
     render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, v.uiStatus.color,
-           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0,
-           borderWidth(t.info["edgeW"]))
+           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
     if (edge.animating) v.postInvalidateOnAnimation()               // smooth sweeps and pulses between ui ticks
   }
 
@@ -126,28 +127,20 @@ half4 main(float2 fc) {
     return alert && !(commaJudgesAlerts && cue != "off")
   }
 
-  /** Galaxy's onroad layout "Border width" (50 - 100 %, steps of 5) as the comma sends it ("edgeW"); the comma four's 80 without */
-  fun borderWidth(sent: Any?): Int {
-    val v = (sent as? Number)?.toInt() ?: return 80
-    return if (v in 50..100) v else 80
-  }
-
   /**
-   * 2.92.2: the comma four's border scaled to this screen, by height (its road view is 240 pixels high): the stroke is
-   * round(7 x width %) of its pixels (6 at 80 %), the outer corner 36.53 of them (pip_shaders.COMPACT_CORNER_FRACTION),
-   * so the tablet's frame is as thick and as round as the comma's. Returns stroke, outer corner radius (px).
+   * The tablet's own frame: StarView's 6 dp border with its 26 dp corners (29 dp at the outer edge). 2.92.2 took the
+   * comma four's proportions by height instead - 23 dp thick, 140 dp corners on this tablet - and the owner: "It looks
+   * horrible what a thick border in the corners are too rounded and eats the [space]" (2.92.3 put this back).
+   * Returns stroke, outer corner radius (px).
    */
-  fun geometry(h: Float, widthPercent: Int): Pair<Float, Float> {
-    val unit = h / 240f
-    return Math.round(7f * widthPercent / 100f) * unit to 36.533333f * unit
-  }
+  fun geometry(density: Float): Pair<Float, Float> = 6f * density to 29f * density
 
   /** One frame of the border on `c` (w x h px). Also used by the picture test. */
   @androidx.annotation.RequiresApi(33)
   fun render(c: Canvas, w: Float, h: Float, density: Float, tabletColor: Int, warning: Boolean, longActive: Boolean,
-             cue: String, now: Double, widthPercent: Int = 80) {
+             cue: String, now: Double) {
     if (w < 2 || h < 2) return
-    val (stroke, outerR) = geometry(h, widthPercent)
+    val (stroke, outerR) = geometry(density)
     val pulse = edge.frame(w, h, tabletColor, warning, longActive, cue, now)
     val px = edge.sweep.pixels
     if (uploaded == null || !px.contentEquals(uploaded)) {

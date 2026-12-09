@@ -83,10 +83,7 @@ def tablet(kt, role, pulse, W=2944, H=1840, density=2.0, new=True, border_width=
     sksl = re.search(r'private const val SHADER = """(.*?)"""', src, re.S).group(1)
     effect = skia.RuntimeEffect.MakeForShader(sksl)
     assert effect is not None, "shader did not compile"
-    if new:
-        unit = H / 240; stroke = round(7 * border_width / 100) * unit; outerR = 36.533333 * unit
-    else:
-        stroke, outerR = 6 * density, 29 * density
+    stroke, outerR = 6 * density, 29 * density   # the tablet's own frame (2.92.3; 2.92.2's comma-four proportions were too thick)
     bg = scene(W, H).astype(np.uint8)
     rgba = np.concatenate([bg, np.full((H, W, 1), 255, np.uint8)], -1)
     surf = skia.Surface(W, H); c = surf.getCanvas()
@@ -112,8 +109,8 @@ if __name__ == '__main__':
     ROW_H = 300
     states = [("At rest (engaged)", (22,127,64), 0.0), ("Curve slowdown (pulse at its peak)", (218,111,37), 0.48), ("Extra Boost (breath at its peak)", (22,127,64), -0.48)]
     rows = [("comma four (its own drawing code)", lambda r, p: comma_four(r, p)),
-            ("tablet now (2.92.1)", lambda r, p: tablet(now_kt, r, p, new=False)),
-            ("tablet new (2.92.2)", lambda r, p: tablet(new_kt, r, p, new=True))]
+            ("tablet before (2.92.1)", lambda r, p: tablet(now_kt, r, p, new=False)),
+            ("tablet new (2.92.3)", lambda r, p: tablet(new_kt, r, p, new=True))]
     try:
         f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22); fs = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
     except Exception:
