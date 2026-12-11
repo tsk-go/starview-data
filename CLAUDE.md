@@ -7,7 +7,8 @@
   - main key: private key in the environment variable `GIT_SIGNING_KEY_B64` (Claude Code cloud sessions), written to
     `~/.ssh/claude_signing`; fingerprint `SHA256:ituxS1NO/VJowXXhvOv/nUdnZQYSQkHbkSL4fQIDC2E`.
   - "StarView chat" key: `~/.ssh/chat_signing` in the owner's claude.ai StarView chat workspace (no environment
-    variables there); fingerprint `SHA256:98d19r36BEJtwbf8sddMlMqnjrmEf1dEHMqNcT3u9ww`.
+    variables there); fingerprint `SHA256:W5HYjuUyKm4g6UWYUJfwsNy6nvXz7n5hdxyj2Xt5iBo` (since Dec 11: the chat's first key,
+    `SHA256:98d19r36BEJtwbf8sddMlMqnjrmEf1dEHMqNcT3u9ww`, was lost when its workspace was reset; see tsk-go/openpilot's CLAUDE.md).
   The cloud environment's global git config signs with its own key (`gpg.ssh.program /tmp/code-sign`), which GitHub
   shows as Unverified, so this repo needs its own config.
 - `.claude/hooks/session-start.sh` sets that up at every cloud session start (SessionStart hook in
