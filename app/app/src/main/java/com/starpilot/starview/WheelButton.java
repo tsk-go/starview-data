@@ -77,6 +77,9 @@ public final class WheelButton extends View {
         if (this.t == null) {
             return;
         }
+        if (TorqueWheel.hybDraw(this, c)) {
+            return;   // 2.95.0: the torque wheel (TorqueWheel, smali patch in 2.84.1's code); off: the plain button below
+        }
         float s = Math.min(getWidth(), getHeight());
         float cx = getWidth() / 2.0f;
         float cy = getHeight() / 2.0f;

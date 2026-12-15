@@ -157,6 +157,9 @@ PATCHES = {
      '    invoke-static/range {p0 .. p1}, Lcom/starpilot/starview/SpeedAlertPage;->hybPage(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;\n    move-result-object v0\n    if-eqz v0, :hyb_speedalert_no\n    return-object v0\n    :hyb_speedalert_no\n    nop\n\n    .line 526\n'),
   ],
   ('WheelButton', 'onDraw(Landroid/graphics/Canvas;)V'): [
+    # 2.95.0: the torque wheel first (TorqueWheel.hybDraw); with it off, 2.84.1's button as before
+    ('    .line 78\n    :cond_0\n',
+     '    .line 78\n    :cond_0\n    invoke-static/range {p0 .. p1}, Lcom/starpilot/starview/TorqueWheel;->hybDraw(Lcom/starpilot/starview/WheelButton;Landroid/graphics/Canvas;)Z\n    move-result v0\n    if-eqz v0, :hyb_wheel_old\n    return-void\n    :hyb_wheel_old\n'),
     ('    iget-object v6, p0, Lcom/starpilot/starview/WheelButton;->exp:Landroid/graphics/Bitmap;\n',
      '    iget-object v6, p0, Lcom/starpilot/starview/WheelButton;->wheel:Landroid/graphics/Bitmap;\n'),
     ('    if-nez v9, :cond_d\n',

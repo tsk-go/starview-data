@@ -75,7 +75,7 @@ DECISIONS = {
     "onTouchEvent(Landroid/view/MotionEvent;)Z": ("patch", "43e2c75aa7e8"),
   },
   "WheelButton": {
-    "onDraw(Landroid/graphics/Canvas;)V": ("patch", "7c53142e1755"),
+    "onDraw(Landroid/graphics/Canvas;)V": ("patch", "32da48ff2553"),   # 2.95.0: TorqueWheel.hybDraw first
   },
   "UiSettings": {
     "<clinit>()V": "build",

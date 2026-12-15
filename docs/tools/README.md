@@ -155,6 +155,8 @@ reading itself: `unit/ArrivalTest.kt`.
 
 `render/WipersPicTest.kt` (2.94.0): the Wipers pill in its states - Auto on LO / HI / single wipes / dry glass / backing off for the stalk, Watch only, Off, right after a tap - as transparent PNGs at 100 % (`OUT/wipers_<state>.png`), and the screen editor with it picked (`OUT/editor_wipers.png`, and `editor_wipers_long.png` 4200 px tall to show its whole Edit tab). `unit/WipersViewTest.kt`: the comma's status in words and colours, the blade swinging only while the wipers run, drawn only while driving, short tap answers, the settings and the Edit tab, its place in the widget list.
 
+`render/TorqueWheelPicTest.kt` (2.95.0): the torque wheel in six moments (420 left, 2,140 right still ramping, full force with Always On Lateral, experimental, not steering, % of max) as transparent PNGs at its 120 dp (`OUT/tw_<n>.png`) and at 2x (`tw_<n>_big.png`), the plain button with the torque wheel off (`tw_plain.png`), the screen editor with the wheel picked (`editor_wheel.png`, the wheel's editor sample) and its whole Edit tab (`panel_wheel.png`). `unit/TorqueWheelTest.kt`: the hub's words, the glide and the 5 s peak, the scale and mode colour from the comma, LEDs on the pushed side in their zone colours, the hub not moving by one pixel while the wheel turns, the plain button when it's off, the settings, the Edit tab.
+
 ## `unit/`: plain JVM tests of single pieces
 
 `SceneSteadyTest.kt`, `LaneAnchorTest.kt`, `LaneRibbonTest.kt` (2.90.0, the Scene view; Robolectric as for PicTest, no

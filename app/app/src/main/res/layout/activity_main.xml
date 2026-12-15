@@ -32,7 +32,7 @@
     <com.starpilot.starview.SideView android:layout_gravity="start|bottom|center" android:id="@+id/pipLeft" android:visibility="gone" android:layout_width="220.0dip" android:layout_height="220.0dip" android:layout_marginBottom="24.0dip" android:layout_marginStart="24.0dip" />
     <com.starpilot.starview.SideView android:layout_gravity="end|bottom|center" android:id="@+id/pipRight" android:visibility="gone" android:layout_width="220.0dip" android:layout_height="220.0dip" android:layout_marginBottom="24.0dip" android:layout_marginEnd="24.0dip" />
     <LinearLayout android:gravity="end" android:layout_gravity="end|center|top" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginEnd="24.0dip">
-        <com.starpilot.starview.WheelButton android:id="@+id/wheel" android:layout_width="96.0dip" android:layout_height="96.0dip" />
+        <com.starpilot.starview.WheelButton android:id="@+id/wheel" android:layout_width="120.0dip" android:layout_height="120.0dip" />
         <ImageView android:id="@+id/egpu" android:visibility="gone" android:layout_width="72.0dip" android:layout_height="54.0dip" android:layout_marginTop="10.0dip" android:src="@drawable/egpu_loading" android:scaleType="fitEnd" android:contentDescription="eGPU" />
     </LinearLayout>
     <LinearLayout android:gravity="bottom" android:layout_gravity="start|bottom|center" android:orientation="horizontal" android:id="@+id/speedBox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:layout_marginStart="28.0dip">
