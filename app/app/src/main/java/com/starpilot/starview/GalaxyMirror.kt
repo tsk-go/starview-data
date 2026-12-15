@@ -37,6 +37,14 @@ import java.util.WeakHashMap
  *    it), [hubRows] the root's page links, [modeBar] is Galaxy's mode chip at the top of every settings page. Galaxy
  *    also marks an advanced row with a small amber dot; StarView doesn't (its icons are matched on the labels). The
  *    row's other new field, id, is its key, which StarView doesn't need.
+ *
+ *  - alphaLong / cableRequired / alphaLongChoices (Dec 15 sync; Galaxy's alpha-why.js, set in settings.py page()): on a
+ *    car that started without StarPilot's speed control, the settings that need Alpha Longitudinal are locked (dimmed,
+ *    with a lock that explains why), and on a Tesla without the CAN add-on cable the ones that need the cable. [locks]
+ *    puts Galaxy's lock title and its explanation in front of the row's text, and takes the choices that need Alpha
+ *    Longitudinal out of a select (Galaxy shows them greyed under "Alpha Long Required"), naming them in the text.
+ *    Galaxy's "Go to Alpha Longitudinal" button isn't mirrored. A 4th-gen Sienna with openpilot longitudinal never
+ *    gets these locks.
  */
 object GalaxyMirror {
   private const val PROFILE_DEFAULT = "StarPilot Default"
@@ -48,7 +56,8 @@ object GalaxyMirror {
 
   /** the row's JSON as Galaxy presents it (a copy when it changes anything); remembers [r]'s learned value */
   @JvmStatic
-  fun row(r: GalaxyRow, o: JSONObject): JSONObject {
+  fun row(r: GalaxyRow, json: JSONObject): JSONObject {
+    val o = locks(json)
     try {
       val learned = o.optString("learnedValue", "")
       synchronized(learnedOf) { if (learned.isNotEmpty() && learned != "null") learnedOf[r] = learned else learnedOf.remove(r) }
@@ -78,6 +87,50 @@ object GalaxyMirror {
         for (i in 0 until choices.length()) { val ch = choices.opt(i)?.toString() ?: continue; if (ch != PROFILE_DEFAULT) kept.put(ch) }
         c.put("choices", kept)
       }
+      return c
+    } catch (e: Exception) {
+      return o
+    }
+  }
+
+  private val LOCKS = mapOf(
+    "alpha" to ("Alpha Long Required" to ("This setting requires Alpha Longitudinal. If you\u2019ve already turned it on, it takes " +
+      "effect at the next car start. If it stays locked after that, StarPilot can\u2019t control speed on this car with its " +
+      "current setup.")),
+    "cable" to ("CAN Cable Required" to ("The Tesla CAN add-on cable was not detected when the car last started, so this " +
+      "has no effect. The Vehicle page says what the cable does and how to fit it.")),
+  )
+
+  /** Galaxy's locks (Dec 15 sync): the row with the lock's title and explanation in front of its text, and the choices
+   *  that need Alpha Longitudinal taken out (a copy when anything changes) */
+  @JvmStatic
+  fun locks(o: JSONObject): JSONObject {
+    try {
+      val kind = if (o.optBoolean("cableRequired", false)) "cable" else if (o.optBoolean("alphaLong", false)) "alpha" else null
+      val alpha = o.optJSONArray("alphaLongChoices")
+      val needs = if (alpha == null) emptySet() else (0 until alpha.length()).mapNotNull { alpha.opt(it)?.toString() }.toSet()
+      if (kind == null && needs.isEmpty()) return o
+      val c = JSONObject(o.toString())
+      var reason = if (o.isNull("reason")) "" else o.optString("reason", "").trim()
+      val lines = ArrayList<String>()
+      if (kind != null) {
+        val (title, why) = LOCKS.getValue(kind)
+        reason = reason.removePrefix(title).trimStart('.', ' ', '\n')
+        lines.add("\uD83D\uDD12 $title. $why")
+      }
+      val choices = o.optJSONArray("choices")
+      if (needs.isNotEmpty() && choices != null) {
+        val kept = JSONArray()
+        val held = ArrayList<String>()
+        for (i in 0 until choices.length()) {
+          val ch = choices.opt(i)?.toString() ?: continue
+          if (ch in needs && ch != o.optString("value", "")) held.add(ch) else kept.put(ch)
+        }
+        c.put("choices", kept)
+        if (held.isNotEmpty()) lines.add("\uD83D\uDD12 Alpha Long Required: ${held.joinToString(", ")}.")
+      }
+      if (reason.isNotEmpty()) lines.add(reason)
+      c.put("reason", lines.joinToString("\n"))
       return c
     } catch (e: Exception) {
       return o
