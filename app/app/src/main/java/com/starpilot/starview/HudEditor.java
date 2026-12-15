@@ -586,11 +586,17 @@ public final class HudEditor extends FrameLayout {
 
     /** Hybrid build: 2.84.1's editTab() calls it right after hybFreeSize() and stops there when it says so. 2.90.14: the
      *  road arrow is drawn on the road, not a box on the screen - its own settings (RoadArrowPanel) instead of the size
-     *  and the position. 2.93.0: Model confidence adds a picture of what it shows (ConfidencePanel) and goes on. */
+     *  and the position. 2.93.0: Model confidence adds a picture of what it shows (ConfidencePanel) and goes on. 2.94.0:
+     *  Wipers adds the comma's auto wipers settings (WipersPanel) and goes on. */
     final boolean hybOwnPanel(HudLayout.Item it, HudLayout.State s) {
         if (it.getId() == R.id.confidence) {
             // 2.93.0: Model confidence - what it shows under the size, then the usual position and screen controls
             ConfidencePanel.INSTANCE.build(this.content, this.ui, () -> { refresh(); return Unit.INSTANCE; });
+            return false;
+        }
+        if (it.getId() == R.id.wipers) {
+            // 2.94.0: Wipers - the comma's auto wipers settings under the size, then the usual position and screen controls
+            WipersPanel.INSTANCE.build(this.content, this.ui, () -> { refresh(); return Unit.INSTANCE; });
             return false;
         }
         if (it.getId() != R.id.roadArrow) {

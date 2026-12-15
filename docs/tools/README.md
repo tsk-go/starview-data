@@ -153,6 +153,8 @@ reading itself: `unit/ArrivalTest.kt`.
 
 `render/ConfidencePicTest.kt`: the bar in its five states (sure, unsure, very unsure, openpilot off, overriding) as transparent PNGs at 100 % (`OUT/conf_<state>.png`, to lay over a screen picture), and the screen editor with it picked (`OUT/editor_confidence.png`). `unit/ConfidenceViewTest.kt`: the comma's colours and the marks, drawn only while driving, the bar filling with the value, the Edit tab, its place in the widget list.
 
+`render/WipersPicTest.kt` (2.94.0): the Wipers pill in its states - Auto on LO / HI / single wipes / dry glass / backing off for the stalk, Watch only, Off, right after a tap - as transparent PNGs at 100 % (`OUT/wipers_<state>.png`), and the screen editor with it picked (`OUT/editor_wipers.png`, and `editor_wipers_long.png` 4200 px tall to show its whole Edit tab). `unit/WipersViewTest.kt`: the comma's status in words and colours, the blade swinging only while the wipers run, drawn only while driving, short tap answers, the settings and the Edit tab, its place in the widget list.
+
 ## `unit/`: plain JVM tests of single pieces
 
 `SceneSteadyTest.kt`, `LaneAnchorTest.kt`, `LaneRibbonTest.kt` (2.90.0, the Scene view; Robolectric as for PicTest, no

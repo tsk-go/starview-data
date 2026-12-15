@@ -62,6 +62,8 @@ class HudLayout(ctx: Context) {
     // 2.93.0: the comma four's confidence ball, the tablet's way (a bar in a pill): beside the following distance, as
     // on the comma's side rail
     Item(R.id.confidence, "confidence", "Model confidence", Anchor(Gravity.BOTTOM or Gravity.END, 236, 20)),
+    // 2.94.0: the comma's automatic wipers (a pill like Model confidence's, its settings in its Edit tab): above it
+    Item(R.id.wipers, "wipers", "Wipers", Anchor(Gravity.BOTTOM or Gravity.END, 236, 84)),
     Item(R.id.slcActions, "slcActions", "Speed limit buttons (Accept / Decline)", Anchor(Gravity.TOP or Gravity.START, 126, 132)),
     Item(R.id.curveLabel, "curveLabel", "Curve speed label", Anchor(Gravity.TOP or Gravity.END, 134, 26)),
     Item(R.id.clockTv, "clock", "Clock", Anchor(Gravity.TOP or Gravity.END, 134, 66), defaultOn = false),
