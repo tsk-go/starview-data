@@ -76,7 +76,7 @@ object TorqueWheel {
     val asked = if (steering) t.actTorque * STOCK else 0f
     val moving = st.update(now, sent, asked, max)
     var look = TorqueWheelLook(st.sent, st.asked, st.peak(), max,
-      if (t.s("rotating_wheel")) t.steeringAngleDeg else 0f, modeColor(t), steering, v.getIsDown(),
+      if (t.s("rotating_wheel")) t.steeringAngleDeg else 0f, modeColor(t), steering, v.isDown(),   // isDown(): 2.84.1's own name (getIsDown is only in our copy)
       s.hub, s.peak, s.ramp, engageable = t.engageable || t.enabled)
     if (!t.started && editorOpen(v)) look = SAMPLE.copy(hub = s.hub, showPeak = s.peak, showRamp = s.ramp)
     val size = min(v.width, v.height).toFloat()

@@ -19,8 +19,8 @@ java -jar "$apktool" d -r -f -o "$w/o" "$base_apk" >/dev/null
 java -jar "$apktool" d -r -f -o "$w/r" "$gradle_apk" >/dev/null
 python3 "$here/guard.py" "$w/r"                   # every change since the recovery ships (run from the repo root)
 python3 "$here/merge.py" "$w/o" "$w/r" "$w/m"
-python3 "$here/check.py" "$w/m" | tail -40        # prints every problem; exit code below
-python3 "$here/check.py" "$w/m" >/dev/null || { echo "hybrid: link check failed" >&2; exit 1; }
+python3 "$here/check.py" "$w/m" "$w/r" | tail -40        # prints every problem; exit code below
+python3 "$here/check.py" "$w/m" "$w/r" >/dev/null || { echo "hybrid: link check failed" >&2; exit 1; }
 python3 "$here/verify.py" "$w/o" "$w/m" || { echo "hybrid: register check failed" >&2; exit 1; }
 
 cp -r "$w/r" "$w/b"

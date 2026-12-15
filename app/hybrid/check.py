@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Link check of the merged smali: every class, method and field the app's code uses exists and may be used.
 
-  check.py MERGED_DIR
+  check.py MERGED_DIR [BUILD_DIR]   (BUILD_DIR: our Gradle build's smali, for methods the merge dropped)
 
 Mixing 2.84.1's compiled classes with our build only works if each side finds what it calls on the other with the
 same name, parameters and access. Android would only find a mistake when that code runs (NoSuchMethodError,
@@ -155,9 +155,27 @@ def accessible(ref_cls, owner, flags):
   return False
 
 
-def main(root):
+def declared_by_app(classes, cls, what, kind):
+  """Whether an app class or one of its app superclasses declares this method / field (in that set of classes)."""
+  k = cls
+  while k is not None and k.startswith(APP_PREFIXES):
+    c = classes.get(k)
+    if c is None:
+      return False
+    if (what in c.methods) if kind == "m" else (what in c.fields):
+      return True
+    k = c.sup
+  return False
+
+
+def main(root, build=None):
+  """build: our Gradle build's smali (optional). A call on an app class whose superclass is a framework class (a View,
+  Object...) resolves as "external" when the method isn't there - fine for the framework's own methods, but a method our
+  build's copy of that class declares and the merged class lacks (it ships as 2.84.1's, which never had it) would only
+  fail when it runs (NoSuchMethodError; Dec 15: WheelButton.getIsDown, the torque wheel drew the old button)."""
   global CLS
   CLS, refs = load(root)
+  built = load(build)[0] if build else {}
   errors = []
   for ref_cls, kind, op, owner, what, in_method in refs:
     where = f"{ref_cls}.{in_method}"
@@ -171,6 +189,9 @@ def main(root):
       if what.startswith("<init>") and op != "direct":
         continue
       r = find_method(owner, what)
+      if r == "external" and owner.startswith(APP_PREFIXES) and not declared_by_app(CLS, owner, what, "m") and \
+         declared_by_app(built, owner, what, "m"):
+        errors.append(f"dropped by the merge: {owner}->{what} is in our build's class, not in the one that ships (used in {where})")
       if r is None:
         errors.append(f"missing method {owner}->{what} (used in {where})")
       elif r != "external":
@@ -192,6 +213,9 @@ def main(root):
           errors.append(f"invoke-virtual on interface {owner}->{what} (used in {where})")
     else:
       r = find_field(owner, what)
+      if r == "external" and owner.startswith(APP_PREFIXES) and not declared_by_app(CLS, owner, what, "f") and \
+         declared_by_app(built, owner, what, "f"):
+        errors.append(f"dropped by the merge: field {owner}->{what[0]} is in our build's class, not in the one that ships (used in {where})")
       if r is None:
         errors.append(f"missing field {owner}->{what[0]}:{what[1]} (used in {where})")
       elif r != "external":
@@ -235,4 +259,4 @@ def main(root):
 
 
 if __name__ == "__main__":
-  sys.exit(main(sys.argv[1]))
+  sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))
