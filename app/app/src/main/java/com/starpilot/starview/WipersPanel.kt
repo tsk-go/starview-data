@@ -30,9 +30,10 @@ object WipersPanel {
 
     content.addView(ui.header("What it shows"))
     content.addView(Swatch(ctx), LinearLayout.LayoutParams(-1, ui.dp(210)).also { it.bottomMargin = ui.dp(4) })
-    content.addView(ui.note("The comma's road camera sees each wipe and how wet the glass gets between wipes. The bar is " +
-      "the glass's wetness, the white mark where Auto wipes. On the right: wipes a minute. Tap it to wipe once; press " +
-      "and hold to switch Off / Watch only / Auto."))
+    content.addView(ui.note("The comma's road camera sees each wipe and, at a stop, each drop that lands on the glass. The " +
+      "bar is the water gathered since the last wipe, the white mark where Auto wipes; driving there is no bar (the " +
+      "camera can't tell drops from the moving street). On the right: wipes a minute. Tap it to wipe once; press and " +
+      "hold to switch Off / Watch only / Auto."))
     content.addView(status, LinearLayout.LayoutParams(-1, -2))
     if (!WipersSettings.loaded) content.addView(ui.note("Reading the comma's settings… (connect to the comma to change them)"))
 
@@ -41,8 +42,9 @@ object WipersPanel {
       content.addView(ui.button(name, key == WipersSettings.mode) { if (key != WipersSettings.mode) set(mapOf("mode" to key)) },
         LinearLayout.LayoutParams(-1, -2).also { it.bottomMargin = ui.dp(8) })
     }
-    content.addView(ui.note("Auto wipes by itself: single wipes 20, 12, 7 or 4 seconds apart, then LO, then HI. Keep the " +
-      "stalk on OFF; use the stalk or the washer and the comma backs off for 30 seconds. Watch only never wipes, it " +
+    content.addView(ui.note("Auto times how fast the glass gets wet at each stop and wipes to match, like a rain sensor: " +
+      "single wipes up to 45 seconds apart, then LO, then HI, and more often the faster you drive. Keep the stalk on " +
+      "OFF; use the stalk and the comma steps aside for 30 seconds, then keeps your pace. Watch only never wipes, it " +
       "shows what it would do."))
 
     content.addView(ui.header("Sensitivity"))
@@ -59,9 +61,9 @@ object WipersPanel {
     content.addView(ui.note("In Auto, one rear wipe for every 2, 4 or 6 front wipes (the camera can't see the back window)."))
 
     content.addView(ui.header("Speed"))
-    switchRow(content, ui, "Slower when stopped", "One step down at a light (HI → LO, LO → single wipes)",
+    switchRow(content, ui, "Slower when stopped", "Lets a little more water gather at a light",
       WipersSettings.stopSlow) { set(mapOf("stopSlow" to it)) }
-    switchRow(content, ui, "Faster on the highway", "One step up above 50 mph", WipersSettings.hwyFast) {
+    switchRow(content, ui, "Faster on the highway", "More often the faster you drive (more rain hits the glass)", WipersSettings.hwyFast) {
       set(mapOf("hwyFast" to it))
     }
     content.addView(TextView(ctx).also { it.text = "Fastest speed allowed"; it.textSize = 17f; it.setTextColor(Color.WHITE) },
