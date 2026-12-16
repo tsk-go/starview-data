@@ -316,6 +316,7 @@ public final class TurnSignal {
         double dEst;
         float toward;
         boolean other;
+        TurnStop.seen(this, i);   // 2.95.3: a stop in the middle of a turn (patches.py: 2.84.1's code calls it here too)
         Intrinsics.checkNotNullParameter(i, "i");
         long now = i.getNowMs();
         double dt = this.lastMs == 0 ? 0.0d : RangesKt.coerceIn((now - this.lastMs) / 1000.0d, 0.0d, 0.5d);
@@ -547,6 +548,9 @@ public final class TurnSignal {
     }
 
     private final void finish(String text, long now) {
+        if (TurnStop.veto(this, text)) {   // 2.95.3: stopped in the middle of the turn, it isn't done (patches.py too)
+            return;
+        }
         this.result = text;
         this.state = State.DONE;
         this.holdSide = 0;

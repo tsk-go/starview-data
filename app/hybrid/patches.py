@@ -254,4 +254,13 @@ PATCHES = {
     ('    .line 344\n    move-object/from16 v0, p0\n',
      '    invoke-static/range {p0 .. p1}, Lcom/starpilot/starview/StatusEdge;->hybDraw(Lcom/starpilot/starview/OverlayView;Landroid/graphics/Canvas;)Z\n    move-result v0\n    if-eqz v0, :hyb_edge_old\n    return-void\n    :hyb_edge_old\n    .line 344\n    move-object/from16 v0, p0\n'),
   ],
+  # 2.95.3: a stop in the middle of a turn is not its end (TurnStop): seen() on every update, veto() before a finish
+  ('TurnSignal', 'update(Lcom/starpilot/starview/TurnSignal$In;)V'): [
+    ('    move-object/from16 v0, p0\n',
+     '    invoke-static/range {p0 .. p1}, Lcom/starpilot/starview/TurnStop;->seen(Lcom/starpilot/starview/TurnSignal;Lcom/starpilot/starview/TurnSignal$In;)V\n    move-object/from16 v0, p0\n'),
+  ],
+  ('TurnSignal', 'finish(Ljava/lang/String;J)V'): [
+    ('    iput-object p1, p0, Lcom/starpilot/starview/TurnSignal;->result:Ljava/lang/String;\n',
+     '    invoke-static {p0, p1}, Lcom/starpilot/starview/TurnStop;->veto(Lcom/starpilot/starview/TurnSignal;Ljava/lang/String;)Z\n    move-result v0\n    if-eqz v0, :hyb_finish\n    return-void\n    :hyb_finish\n    iput-object p1, p0, Lcom/starpilot/starview/TurnSignal;->result:Ljava/lang/String;\n'),
+  ],
 }

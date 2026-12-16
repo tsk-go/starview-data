@@ -488,6 +488,15 @@ m.insert_after("invoke-virtual {v1, v4, v2}, Landroid/widget/LinearLayout;->addV
                ["iget-object v1, p0, Lcom/starpilot/starview/GalaxySettingsView;->col:Landroid/widget/LinearLayout;",
                 f"invoke-static {{v1, p1}}, {GMIR}->links(Landroid/widget/LinearLayout;{GROW})V"])
 
+# ---------------------------------------------------------------- 2.95.3: a stop in the middle of a turn (TurnStop)
+TS = "Lcom/starpilot/starview/TurnSignal;"
+TSTOP = "Lcom/starpilot/starview/TurnStop;"
+m = M("TurnSignal", "update(Lcom/starpilot/starview/TurnSignal$In;)V")
+m.insert_at_start([f"invoke-static/range {{p0 .. p1}}, {TSTOP}->seen({TS}Lcom/starpilot/starview/TurnSignal$In;)V"])
+m = M("TurnSignal", "finish(Ljava/lang/String;J)V")
+m.insert_at_start([f"invoke-static {{p0, p1}}, {TSTOP}->veto({TS}Ljava/lang/String;)Z", "move-result v0",
+                   "if-eqz v0, :hyb_finish", "return-void", ":hyb_finish"])
+
 # ---------------------------------------------------------------- checks + output
 for m in METHODS:
   for old, new in m.edits:

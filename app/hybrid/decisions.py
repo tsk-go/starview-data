@@ -12,7 +12,7 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 """
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
-                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView"}
+                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal"}
 
 DECISIONS = {
   "MainActivity": {
@@ -116,6 +116,10 @@ DECISIONS = {
   },
   "OverlayView": {
     "drawBorder(Landroid/graphics/Canvas;)V": ("patch", "5d522bdc6b61"),   # 2.92.0: StatusEdge.hybDraw first
+  },
+  "TurnSignal": {   # 2.95.3: a stop in the middle of a turn is not its end (TurnStop)
+    "update(Lcom/starpilot/starview/TurnSignal$In;)V": ("patch", "fcf278bd00de"),   # TurnStop.seen first
+    "finish(Ljava/lang/String;J)V": ("patch", "31e4e0c900ef"),   # TurnStop.veto may refuse a "turned"
   },
   "VoiceNote": {
     "start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": ("patch", "68e8f99ee3f0"),
