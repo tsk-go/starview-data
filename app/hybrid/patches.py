@@ -263,4 +263,16 @@ PATCHES = {
     ('    iput-object p1, p0, Lcom/starpilot/starview/TurnSignal;->result:Ljava/lang/String;\n',
      '    invoke-static {p0, p1}, Lcom/starpilot/starview/TurnStop;->veto(Lcom/starpilot/starview/TurnSignal;Ljava/lang/String;)Z\n    move-result v0\n    if-eqz v0, :hyb_finish\n    return-void\n    :hyb_finish\n    iput-object p1, p0, Lcom/starpilot/starview/TurnSignal;->result:Ljava/lang/String;\n'),
   ],
+  # 2.96.0: the comma's logs in the bookmark export (BookmarkLogs.hybExport does it all) - after the ctx check
+  ('Bookmarks', 'export(Landroid/content/Context;Z)Lkotlin/Pair;'): [
+    ('    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V\n',
+     '    invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V\n    invoke-static/range {p0 .. p2}, Lcom/starpilot/starview/BookmarkLogs;->hybExport(Lcom/starpilot/starview/Bookmarks;Landroid/content/Context;Z)Lkotlin/Pair;\n    move-result-object v0\n    if-eqz v0, :hyb_export\n    return-object v0\n    :hyb_export\n'),
+  ],
+  # 2.96.0: the street check at a red light (BlinkerHold): the last heading at a stop; no heading -> no say
+  ('BlinkerTurn', 'tick(Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;J)V'): [
+    ('    const-string v5, "blinker_turn"\n',
+     '    move-object/from16 v5, v19\n    move-wide v6, v12\n    invoke-static {v5, v6, v7}, Lcom/starpilot/starview/BlinkerHold;->heading(Lkotlin/Pair;D)D\n    move-result-wide v12\n    const-string v5, "blinker_turn"\n'),
+    ('    sget-boolean v3, Lcom/starpilot/starview/BlinkerTurn;->mapped:Z\n',
+     '    invoke-static {}, Lcom/starpilot/starview/BlinkerHold;->mappedForNone()Z\n    move-result v3\n'),
+  ],
 }

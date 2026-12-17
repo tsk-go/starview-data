@@ -203,6 +203,12 @@ public final class Bookmarks {
     }
 
     public final Pair<String, Integer> export(Context ctx, boolean onlyNew) {
+        // 2.96.0: the export with the comma's logs in each bookmark's folder (BookmarkLogs); null = this one below.
+        // The shipped build runs 2.84.1's export with the same call first (app/hybrid genpatch.py).
+        Pair<String, Integer> hyb = BookmarkLogs.hybExport(this, ctx, onlyNew);
+        if (hyb != null) {
+            return hyb;
+        }
         Intrinsics.checkNotNullParameter(ctx, "ctx");
         try {
             List<Item> all = list(ctx);

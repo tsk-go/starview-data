@@ -12,7 +12,8 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 """
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
-                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal"}
+                "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal",
+                "Bookmarks", "BlinkerTurn"}
 
 DECISIONS = {
   "MainActivity": {
@@ -116,6 +117,12 @@ DECISIONS = {
   },
   "OverlayView": {
     "drawBorder(Landroid/graphics/Canvas;)V": ("patch", "5d522bdc6b61"),   # 2.92.0: StatusEdge.hybDraw first
+  },
+  "Bookmarks": {   # 2.96.0: the comma's logs in each bookmark's folder (BookmarkLogs)
+    "export(Landroid/content/Context;Z)Lkotlin/Pair;": ("patch", "46b456f55cad"),   # BookmarkLogs.hybExport does it all
+  },
+  "BlinkerTurn": {   # 2.96.0: the street check at a red light (BlinkerHold)
+    "tick(Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;J)V": ("patch", "5aed8fee3309"),
   },
   "TurnSignal": {   # 2.95.3: a stop in the middle of a turn is not its end (TurnStop)
     "update(Lcom/starpilot/starview/TurnSignal$In;)V": ("patch", "fcf278bd00de"),   # TurnStop.seen first

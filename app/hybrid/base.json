@@ -1,5 +1,8 @@
 {
 "digest": {
+"a|com/starpilot/starview/BlinkerTurn|corners(Ljava/util/List;Lcom/starpilot/starview/OsmRoads$Way;DDDI)Ljava/util/List;": "5b96f6ba3c50",
+"a|com/starpilot/starview/Bookmarks|export(Landroid/content/Context;Z)Lkotlin/Pair;": "6ae6ea57cad1",
+"a|com/starpilot/starview/Bookmarks|list(Landroid/content/Context;)Ljava/util/List;": "8363ec5e11ed",
 "a|com/starpilot/starview/GalaxySettingsView|<init>(Landroid/content/Context;Lcom/starpilot/starview/CarUi;Lcom/starpilot/starview/GalaxySettingsView$Root;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V": "2e009f2d4ff1",
 "a|com/starpilot/starview/GalaxySettingsView|actionRow(Lcom/starpilot/starview/GalaxyRow;)V": "16b7418e0520",
 "a|com/starpilot/starview/GalaxySettingsView|backBar()V": "82bbdc291165",
@@ -188,6 +191,51 @@
 "a|com/starpilot/starview/VoiceNote|start$lambda$2$lambda$1(Lcom/starpilot/starview/VoiceNote;)V": "7416cc634588",
 "a|com/starpilot/starview/VoiceNote|start$lambda$2(Ljava/io/File;Lcom/starpilot/starview/VoiceNote;Landroid/media/AudioRecord;I)V": "a02e28b31b2a",
 "a|com/starpilot/starview/VoiceNote|start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": "6bfa924c8711",
+"m|com/starpilot/starview/BlinkerTurn$Corner|<init>(DDDILjava/lang/String;)V": "371a2a79dd97",
+"m|com/starpilot/starview/BlinkerTurn$Corner|getAhead()D": "54f24e48a386",
+"m|com/starpilot/starview/BlinkerTurn$Corner|getE()D": "b231afeae973",
+"m|com/starpilot/starview/BlinkerTurn$Corner|getN()D": "e58cc6946ef7",
+"m|com/starpilot/starview/BlinkerTurn$Corner|getName()Ljava/lang/String;": "d5280e4faf4e",
+"m|com/starpilot/starview/BlinkerTurn$Corner|getSide()I": "661ac4048da5",
+"m|com/starpilot/starview/BlinkerTurn$Keeper|<init>()V": "b763b52ae4c6",
+"m|com/starpilot/starview/BlinkerTurn$Keeper|clear()V": "53aa54324757",
+"m|com/starpilot/starview/BlinkerTurn$Keeper|getCorner()Lcom/starpilot/starview/BlinkerTurn$Corner;": "a2e4600ddc92",
+"m|com/starpilot/starview/BlinkerTurn$Keeper|getSide()I": "0f164ebf3c57",
+"m|com/starpilot/starview/BlinkerTurn$Keeper|tick(ZIDZLkotlin/Pair;DLkotlin/jvm/functions/Function4;)I": "f01dc3906290",
+"m|com/starpilot/starview/BlinkerTurn|<clinit>()V": "edcf70011c4e",
+"m|com/starpilot/starview/BlinkerTurn|<init>()V": "7bc70f2043bb",
+"m|com/starpilot/starview/BlinkerTurn|corners(Ljava/util/List;Lcom/starpilot/starview/OsmRoads$Way;DDDI)Ljava/util/List;": "ff4c223595e2",
+"m|com/starpilot/starview/BlinkerTurn|getCommaOk()Ljava/lang/Boolean;": "b9e7f8f11aa6",
+"m|com/starpilot/starview/BlinkerTurn|getKeeper()Lcom/starpilot/starview/BlinkerTurn$Keeper;": "ae35e99bd4d3",
+"m|com/starpilot/starview/BlinkerTurn|getMapped()Z": "19ba3c1bbd20",
+"m|com/starpilot/starview/BlinkerTurn|label()Ljava/lang/String;": "3675220bc9f2",
+"m|com/starpilot/starview/BlinkerTurn|tick$default(Lcom/starpilot/starview/BlinkerTurn;Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;JILjava/lang/Object;)V": "86659d2b0ddf",
+"m|com/starpilot/starview/BlinkerTurn|tick$lambda$6(DDDI)Ljava/util/List;": "745d15d3903d",
+"m|com/starpilot/starview/BlinkerTurn|tick$lambda$8(Lorg/json/JSONObject;)Lkotlin/Unit;": "6f8afae4d72f",
+"m|com/starpilot/starview/BlinkerTurn|tick(Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;J)V": "57f500c8bb58",
+"m|com/starpilot/starview/Bookmarks$Item|<init>(Ljava/lang/String;Ljava/io/File;Lorg/json/JSONObject;)V": "9e576b913728",
+"m|com/starpilot/starview/Bookmarks$Item|getAtMs()J": "17de6476958f",
+"m|com/starpilot/starview/Bookmarks$Item|getDir()Ljava/io/File;": "cd2680226a6b",
+"m|com/starpilot/starview/Bookmarks$Item|getHasPicture()Z": "3dbf7ff3befb",
+"m|com/starpilot/starview/Bookmarks$Item|getHasVoice()Z": "6512fa5ddb7e",
+"m|com/starpilot/starview/Bookmarks$Item|getId()Ljava/lang/String;": "b68953db54d3",
+"m|com/starpilot/starview/Bookmarks$Item|getJson()Lorg/json/JSONObject;": "40fc09372918",
+"m|com/starpilot/starview/Bookmarks$Item|getNote()Ljava/lang/String;": "a5a0a4581423",
+"m|com/starpilot/starview/Bookmarks$Item|getPlace()Ljava/lang/String;": "edf9314e15eb",
+"m|com/starpilot/starview/Bookmarks$Item|getTitle()Ljava/lang/String;": "c3f5587fc351",
+"m|com/starpilot/starview/Bookmarks$Item|getTranscript()Ljava/lang/String;": "0e4dbca07d0d",
+"m|com/starpilot/starview/Bookmarks|<clinit>()V": "5a9c099f131d",
+"m|com/starpilot/starview/Bookmarks|<init>()V": "7bc70f2043bb",
+"m|com/starpilot/starview/Bookmarks|create(Landroid/content/Context;Lorg/json/JSONObject;)Lcom/starpilot/starview/Bookmarks$Item;": "767d0aabb452",
+"m|com/starpilot/starview/Bookmarks|delete(Lcom/starpilot/starview/Bookmarks$Item;)V": "36946a4b3c7f",
+"m|com/starpilot/starview/Bookmarks|dir(Landroid/content/Context;)Ljava/io/File;": "e62ee7536e2e",
+"m|com/starpilot/starview/Bookmarks|export$lambda$10(Lorg/json/JSONObject;)Lkotlin/Unit;": "e6c7fbe01bab",
+"m|com/starpilot/starview/Bookmarks|export(Landroid/content/Context;Z)Lkotlin/Pair;": "43d6dac2948d",
+"m|com/starpilot/starview/Bookmarks|list(Landroid/content/Context;)Ljava/util/List;": "5909bcea6e73",
+"m|com/starpilot/starview/Bookmarks|load(Ljava/io/File;)Lcom/starpilot/starview/Bookmarks$Item;": "8d6a181039d3",
+"m|com/starpilot/starview/Bookmarks|tail(Ljava/io/File;I)Lorg/json/JSONArray;": "be52feac41e7",
+"m|com/starpilot/starview/Bookmarks|update(Lcom/starpilot/starview/Bookmarks$Item;Lkotlin/jvm/functions/Function1;)V": "aca8e59d31aa",
+"m|com/starpilot/starview/Bookmarks|write(Ljava/io/File;Lorg/json/JSONObject;)V": "390d3dd3ff1e",
 "m|com/starpilot/starview/FastUpdate|<clinit>()V": "ad1063be47d1",
 "m|com/starpilot/starview/FastUpdate|<init>()V": "7bc70f2043bb",
 "m|com/starpilot/starview/FastUpdate|from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": "792cfe16a79c",
@@ -1545,6 +1593,160 @@
 "m|com/starpilot/starview/WheelButton|setT(Lcom/starpilot/starview/Telemetry;)V": "0b807113c0e6"
 },
 "members": {
+"com/starpilot/starview/BlinkerTurn": {
+"f": [
+"AHEAD_M:D",
+"BEHIND_M:D",
+"INSTANCE:Lcom/starpilot/starview/BlinkerTurn;",
+"KEEP_MPS:D",
+"KEY:Ljava/lang/String;",
+"PASSED_M:D",
+"SKIP:Ljava/util/Set;",
+"START_MPS:D",
+"commaOk:Ljava/lang/Boolean;",
+"keeper:Lcom/starpilot/starview/BlinkerTurn$Keeper;",
+"lastSentMs:J",
+"mapped:Z",
+"sent:Ljava/lang/String;"
+],
+"m": [
+"<clinit>()V",
+"<init>()V",
+"corners(Ljava/util/List;Lcom/starpilot/starview/OsmRoads$Way;DDDI)Ljava/util/List;",
+"getCommaOk()Ljava/lang/Boolean;",
+"getKeeper()Lcom/starpilot/starview/BlinkerTurn$Keeper;",
+"getMapped()Z",
+"label()Ljava/lang/String;",
+"tick$default(Lcom/starpilot/starview/BlinkerTurn;Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;JILjava/lang/Object;)V",
+"tick$lambda$6(DDDI)Ljava/util/List;",
+"tick$lambda$8(Lorg/json/JSONObject;)Lkotlin/Unit;",
+"tick(Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;J)V"
+]
+},
+"com/starpilot/starview/BlinkerTurn$$ExternalSyntheticLambda0": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/BlinkerTurn$$ExternalSyntheticLambda1": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/BlinkerTurn$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/BlinkerTurn;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/BlinkerTurn;)V",
+"compare(Ljava/lang/Object;Ljava/lang/Object;)I"
+]
+},
+"com/starpilot/starview/BlinkerTurn$Corner": {
+"f": [
+"ahead:D",
+"e:D",
+"n:D",
+"name:Ljava/lang/String;",
+"side:I"
+],
+"m": [
+"<init>(DDDILjava/lang/String;)V",
+"getAhead()D",
+"getE()D",
+"getN()D",
+"getName()Ljava/lang/String;",
+"getSide()I"
+]
+},
+"com/starpilot/starview/BlinkerTurn$Keeper": {
+"f": [
+"corner:Lcom/starpilot/starview/BlinkerTurn$Corner;",
+"passedE:D",
+"passedN:D",
+"passedSide:I",
+"side:I",
+"turned:Z",
+"yaw0:D"
+],
+"m": [
+"<init>()V",
+"clear()V",
+"getCorner()Lcom/starpilot/starview/BlinkerTurn$Corner;",
+"getSide()I",
+"tick(ZIDZLkotlin/Pair;DLkotlin/jvm/functions/Function4;)I"
+]
+},
+"com/starpilot/starview/Bookmarks": {
+"f": [
+"INSTANCE:Lcom/starpilot/starview/Bookmarks;"
+],
+"m": [
+"<clinit>()V",
+"<init>()V",
+"create(Landroid/content/Context;Lorg/json/JSONObject;)Lcom/starpilot/starview/Bookmarks$Item;",
+"delete(Lcom/starpilot/starview/Bookmarks$Item;)V",
+"dir(Landroid/content/Context;)Ljava/io/File;",
+"export$lambda$10(Lorg/json/JSONObject;)Lkotlin/Unit;",
+"export(Landroid/content/Context;Z)Lkotlin/Pair;",
+"list(Landroid/content/Context;)Ljava/util/List;",
+"load(Ljava/io/File;)Lcom/starpilot/starview/Bookmarks$Item;",
+"tail(Ljava/io/File;I)Lorg/json/JSONArray;",
+"update(Lcom/starpilot/starview/Bookmarks$Item;Lkotlin/jvm/functions/Function1;)V",
+"write(Ljava/io/File;Lorg/json/JSONObject;)V"
+]
+},
+"com/starpilot/starview/Bookmarks$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/Bookmarks;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/Bookmarks;)V",
+"accept(Ljava/io/File;)Z"
+]
+},
+"com/starpilot/starview/Bookmarks$2": {
+"f": [
+"this$0:Lcom/starpilot/starview/Bookmarks;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/Bookmarks;)V",
+"compare(Ljava/lang/Object;Ljava/lang/Object;)I"
+]
+},
+"com/starpilot/starview/Bookmarks$3": {
+"f": [
+"this$0:Lcom/starpilot/starview/Bookmarks;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/Bookmarks;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/Bookmarks$Item": {
+"f": [
+"dir:Ljava/io/File;",
+"id:Ljava/lang/String;",
+"json:Lorg/json/JSONObject;"
+],
+"m": [
+"<init>(Ljava/lang/String;Ljava/io/File;Lorg/json/JSONObject;)V",
+"getAtMs()J",
+"getDir()Ljava/io/File;",
+"getHasPicture()Z",
+"getHasVoice()Z",
+"getId()Ljava/lang/String;",
+"getJson()Lorg/json/JSONObject;",
+"getNote()Ljava/lang/String;",
+"getPlace()Ljava/lang/String;",
+"getTitle()Ljava/lang/String;",
+"getTranscript()Ljava/lang/String;"
+]
+},
 "com/starpilot/starview/FastUpdate": {
 "f": [
 "INSTANCE:Lcom/starpilot/starview/FastUpdate;",

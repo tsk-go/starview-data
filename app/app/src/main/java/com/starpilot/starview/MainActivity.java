@@ -7606,6 +7606,8 @@ public final class MainActivity extends AppCompatActivity {
         AnrWatch.INSTANCE.start(this);
         Relaunch.INSTANCE.cancel(this);
         AppUpdate.INSTANCE.startAuto(this);
+        // 2.96.0: bookmarks exported with the car on get their logs in a second zip once it is off
+        BookmarkLogs.INSTANCE.start(this);
         // 2.85.0: the see-through map under the turn card; a tap opens the full navigation screen
         this.navMap = (NavMapView) findViewById(R.id.navMap);
         if (this.navMap != null) {

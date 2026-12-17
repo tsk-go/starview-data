@@ -497,6 +497,27 @@ m = M("TurnSignal", "finish(Ljava/lang/String;J)V")
 m.insert_at_start([f"invoke-static {{p0, p1}}, {TSTOP}->veto({TS}Ljava/lang/String;)Z", "move-result v0",
                    "if-eqz v0, :hyb_finish", "return-void", ":hyb_finish"])
 
+# ---------------------------------------------------------------- 2.96.0: the comma's logs in the bookmark export
+# (BookmarkLogs.hybExport does the whole export; null would fall through to 2.84.1's own)
+BOOK = "Lcom/starpilot/starview/Bookmarks;"
+BLOGS = "Lcom/starpilot/starview/BookmarkLogs;"
+m = M("Bookmarks", "export(Landroid/content/Context;Z)Lkotlin/Pair;")
+# after the ctx null check (an annotation comes first; v0 is free once the check is done, v1 is left alone)
+m.insert_after("invoke-static {v1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;"
+               "Ljava/lang/String;)V",
+               [f"invoke-static/range {{p0 .. p2}}, {BLOGS}->hybExport({BOOK}Landroid/content/Context;Z)Lkotlin/Pair;",
+                "move-result-object v0", "if-eqz v0, :hyb_export", "return-object v0", ":hyb_export"])
+
+# ---------------------------------------------------------------- 2.96.0: the street check at a red light (BlinkerHold)
+# v19 = the van's position (OsmRoads' local frame), v12/v13 = the heading; v5 - v7 are free until "blinker_turn"
+BHOLD = "Lcom/starpilot/starview/BlinkerHold;"
+m = M("BlinkerTurn", "tick(Lcom/starpilot/starview/Telemetry;Lcom/starpilot/starview/UiSettings;J)V")
+m.insert_before('const-string v5, "blinker_turn"',
+                ["move-object/from16 v5, v19", "move-wide v6, v12",
+                 f"invoke-static {{v5, v6, v7}}, {BHOLD}->heading(Lkotlin/Pair;D)D", "move-result-wide v12"])
+m.replace_line("sget-boolean v3, Lcom/starpilot/starview/BlinkerTurn;->mapped:Z",
+               [f"invoke-static {{}}, {BHOLD}->mappedForNone()Z", "move-result v3"])
+
 # ---------------------------------------------------------------- checks + output
 for m in METHODS:
   for old, new in m.edits:

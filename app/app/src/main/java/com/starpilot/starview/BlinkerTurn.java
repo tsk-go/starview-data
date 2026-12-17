@@ -448,6 +448,8 @@ public final class BlinkerTurn {
             var5 = Double.NaN;
         }
 
+        // 2.96.0: at a stop the last heading seen moving (BlinkerHold); a hybrid patch in the shipped build
+        var5 = BlinkerHold.heading(var22, var5);
         boolean var13 = var2.get("blinker_turn");
         int var10 = keeper.tick(var13, var8, var1.getVEgo(), var11, var22, var5, new BlinkerTurn$$ExternalSyntheticLambda0());
         if (var22 != null && !Double.isNaN(var5)) {
@@ -482,7 +484,7 @@ public final class BlinkerTurn {
             } else {
                 var17 = "right";
             }
-        } else if (mapped) {
+        } else if (BlinkerHold.mappedForNone()) {   // 2.96.0: no heading -> no say, not "none"
             var17 = "none";
         } else {
             var17 = null;
