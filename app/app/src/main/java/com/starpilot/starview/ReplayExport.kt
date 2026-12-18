@@ -527,6 +527,7 @@ object TabletPieces {
     TabletPiece("radar_tracks", "Surrounding cars", "Road", true),
     TabletPiece("roadArrow", "Road arrow", "Road", false),
     TabletPiece("alerts", "Alerts", "Road", true),
+    TabletPiece(StatusEdge.SWITCH, "Border", "Road", true),
   )
   private val GROUPS = mapOf(
     "maxCard" to "Speed", "speedBox" to "Speed", "slc" to "Speed", "speedSign" to "Speed", "slcSources" to "Speed",

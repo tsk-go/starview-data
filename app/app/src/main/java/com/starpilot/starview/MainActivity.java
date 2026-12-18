@@ -7711,6 +7711,13 @@ public final class MainActivity extends AppCompatActivity {
         hybSceneTick();
         TorqueHistory.tick(this.telemetry);   // 2.97.0: the torque history (a tap on the wheel shows it)
         ReplayExport.tick(this);              // 2.98.0: videos with a screen on them, from the replay
+        MemWatch.tick(this, this.telemetry);  // 2.98.0: the app's memory once a minute (memlog.csv)
+        PhoneMode.keep(this);                 // 2.98.0: a phone's size back after a rotation
+    }
+
+    /** 2.98.0: whether the map is open, for MemWatch (getMapOpen is private in 2.84.1's code). */
+    final boolean hybMapOpen() {
+        return getMapOpen();
     }
 
     /** 2.98.0: the screen editor's layout, for ReplayExport (its widgets, and the road arrow's switch). */

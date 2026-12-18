@@ -72,7 +72,9 @@ class UiSettings(ctx: Context) {
       Item("dev_metrics", "Device metrics strip (CPU / temp / RAM)", false, "Widgets"),
       Item("signal_flashes", "Turn-signal edge flashes", true, "Effects"),
       Item("blindspot_flashes", "Blind-spot edge flashes", true, "Effects"),
-      Item("csc_glow", "Curve speed: the CURVE label", true, "Effects"),   // 2.97.0: no border (StatusEdge.BORDER_OFF)
+      // 2.98.0: the border back, as the comma four shows it (its colour from the comma; StatusEdge)
+      Item("status_border", "Status border: the comma's colours, its curve slowdown pulses and Boost glow", true, "Effects"),
+      Item("csc_glow", "Curve speed: the CURVE label", true, "Effects"),
       Item("scene_view", "Scene view", false, "Internal"),
       Item("map_open", "Map open", false, "Internal"),
       Item("battery_saver", "Battery saver", false, "Internal"),

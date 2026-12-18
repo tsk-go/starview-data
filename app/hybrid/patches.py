@@ -166,10 +166,11 @@ PATCHES = {
      ''),
   ],
   ('HudEditor', '<init>(Landroid/content/Context;Landroid/widget/FrameLayout;Lcom/starpilot/starview/HudLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V'): [
+    # 2.85.7: preview 80 %, panel 20 % (2.98.0: 55 / 45 on a phone held upright, PhoneMode)
     ('    const v4, 0x3f147ae1    # 0.58f\n',
-     '    const v4, 0x3f4ccccd    # 0.8f\n'),
+     '    invoke-static {}, Lcom/starpilot/starview/PhoneMode;->editorPreview()F\n    move-result v4\n'),
     ('    const v4, 0x3ed70a3d    # 0.42f\n',
-     '    const v4, 0x3e4ccccd    # 0.2f\n'),
+     '    invoke-static {}, Lcom/starpilot/starview/PhoneMode;->editorPanel()F\n    move-result v4\n'),
   ],
   ('HudEditor', 'editTab$lambda$43(Lcom/starpilot/starview/HudEditor;Lcom/starpilot/starview/HudLayout$State;)Lkotlin/Unit;'): [
     ('    invoke-direct {p0}, Lcom/starpilot/starview/HudEditor;->changed()V\n',
@@ -300,5 +301,17 @@ PATCHES = {
   ('CatalogPanel', 'buildLongitudinalMode()V'): [
     ('    new-instance v0, Landroid/widget/LinearLayout;\n',
      '    invoke-static {}, Lcom/starpilot/starview/EndToEnd;->modeChooserGone()Z\n    move-result v0\n    if-eqz v0, :hyb_longmode\n    return-void\n    :hyb_longmode\n    new-instance v0, Landroid/widget/LinearLayout;\n'),
+  ],
+  ('GalaxyWebPool', 'get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;'): [
+    ('    invoke-direct {v3, p1}, Landroid/content/MutableContextWrapper;-><init>(Landroid/content/Context;)V\n',
+     '    invoke-static {p1}, Lcom/starpilot/starview/MemWatch;->appContext(Landroid/content/Context;)Landroid/content/Context;\n    move-result-object v4\n    invoke-direct {v3, v4}, Landroid/content/MutableContextWrapper;-><init>(Landroid/content/Context;)V\n'),
+  ],
+  ('DevicePanel', 'buildDevice$lambda$88(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;'): [
+    ('    invoke-static {v0, v1, v2, v3, v2}, Lcom/starpilot/starview/PairScanner;->scan$default(Lcom/starpilot/starview/PairScanner;Landroid/app/Activity;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V\n',
+     '    invoke-static {v1}, Lcom/starpilot/starview/TabletPair;->tap(Landroid/app/Activity;)V\n'),
+  ],
+  ('DevicePanel', 'buildDevice()V'): [
+    ('    const-string v3, "Scan the StarView QR code on the comma (Settings \\u203a starview \\u203a show qr) so this tablet also works over Wi-Fi and after the comma\\\'s \\"usb needs key\\" is turned on."\n',
+     '    const-string v3, "Scan the comma\\\'s code (on the comma: Settings \\u203a Device \\u203a StarView & StarLock), or show it here to pair a phone: StarLock, or StarView on a phone."\n'),
   ],
 }

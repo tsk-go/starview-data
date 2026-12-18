@@ -348,8 +348,10 @@ PV = "Lcom/starpilot/starview/HudEditor$Preview;"
 ST = "Lcom/starpilot/starview/HudLayout$State;"
 m = M("HudEditor", "<init>(Landroid/content/Context;Landroid/widget/FrameLayout;Lcom/starpilot/starview/HudLayout;"
                    "Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V")
-m.replace_line("const v4, 0x3f147ae1    # 0.58f", ["const v4, 0x3f4ccccd    # 0.8f"])     # 2.85.7: preview 80 %
-m.replace_line("const v4, 0x3ed70a3d    # 0.42f", ["const v4, 0x3e4ccccd    # 0.2f"])     # panel 20 %
+m.replace_line("const v4, 0x3f147ae1    # 0.58f", ["invoke-static {}, Lcom/starpilot/starview/PhoneMode;->editorPreview()F",
+                                                   "move-result v4"])     # 2.85.7: preview 80 % (2.98.0: 55 % on a phone held upright)
+m.replace_line("const v4, 0x3ed70a3d    # 0.42f", ["invoke-static {}, Lcom/starpilot/starview/PhoneMode;->editorPanel()F",
+                                                   "move-result v4"])     # panel 20 % (45 %)
 m = M("HudEditor", "editTab$lambda$43(Lcom/starpilot/starview/HudEditor;Lcom/starpilot/starview/HudLayout$State;)Lkotlin/Unit;")
 m.insert_before(f"invoke-direct {{p0}}, {HE}->changed()V",            # Reset: a free size goes back too
                 ["const/high16 v0, 0x7fc00000    # Float.NaN", f"invoke-virtual {{p1, v0}}, {ST}->setW(F)V",
@@ -547,6 +549,25 @@ m.add(k + 1, k + 1, [f"    invoke-static {{v0}}, {E2E}->hide(Landroid/view/View;
 m = M("CatalogPanel", "buildLongitudinalMode()V")
 m.insert_at_start([f"invoke-static {{}}, {E2E}->modeChooserGone()Z", "move-result v0", "if-eqz v0, :hyb_longmode",
                    "return-void", ":hyb_longmode"])
+
+# ---------------------------------------------------------------- 2.98.0: the Galaxy page never keeps a closed screen
+MW = "Lcom/starpilot/starview/MemWatch;"
+# GalaxyWebPool.get: the shared WebView built on the app's context (Chromium's autofill keeps the context it is built
+# with: it kept the first settings screen alive, destroyed). v4 is written right after (move-object v4, v3).
+m = M("GalaxyWebPool", "get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;")
+m.replace_line("invoke-direct {v3, p1}, Landroid/content/MutableContextWrapper;-><init>(Landroid/content/Context;)V",
+               [f"invoke-static {{p1}}, {MW}->appContext(Landroid/content/Context;)Landroid/content/Context;",
+                "move-result-object v4",
+                "invoke-direct {v3, v4}, Landroid/content/MutableContextWrapper;-><init>(Landroid/content/Context;)V"])
+
+# ---------------------------------------------------------------- 2.98.0: pairing a phone from the tablet
+# DevicePanel's "Pair this tablet": a choice (scan the comma's code, or show it for a phone) instead of the scanner
+m = M("DevicePanel", "buildDevice$lambda$88(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;")
+m.replace_line("invoke-static {v0, v1, v2, v3, v2}, Lcom/starpilot/starview/PairScanner;->scan$default(Lcom/starpilot/starview/PairScanner;Landroid/app/Activity;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V",
+               ["invoke-static {v1}, Lcom/starpilot/starview/TabletPair;->tap(Landroid/app/Activity;)V"])
+m = M("DevicePanel", "buildDevice()V")
+m.replace_line('const-string v3, "Scan the StarView QR code on the comma (Settings \\u203a starview \\u203a show qr) so this tablet also works over Wi-Fi and after the comma\\\'s \\"usb needs key\\" is turned on."',
+               ['const-string v3, "Scan the comma\\\'s code (on the comma: Settings \\u203a Device \\u203a StarView & StarLock), or show it here to pair a phone: StarLock, or StarView on a phone."'])
 
 # ---------------------------------------------------------------- checks + output
 for m in METHODS:

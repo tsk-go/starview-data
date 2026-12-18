@@ -75,7 +75,7 @@ public final class GalaxyWebPool {
         WebView w = web;
         if (w == null) {
             final GalaxyWebPool $this$get_u24lambda_u244 = this;
-            MutableContextWrapper it = new MutableContextWrapper(ctx);
+            MutableContextWrapper it = new MutableContextWrapper(MemWatch.appContext(ctx));   // 2.98.0: never a screen (MemWatch)
             wrapper = it;
             final WebView $this$get_u24lambda_u244_u24lambda_u242 = new WebView(it);
             $this$get_u24lambda_u244_u24lambda_u242.setBackgroundColor(CarUi.Companion.getFRAME());

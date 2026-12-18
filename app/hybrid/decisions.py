@@ -13,7 +13,7 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
                 "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal",
-                "Bookmarks", "BlinkerTurn", "QuickPanel", "OffroadHome", "CatalogPanel"}
+                "Bookmarks", "BlinkerTurn", "QuickPanel", "OffroadHome", "CatalogPanel", "GalaxyWebPool", "DevicePanel"}
 
 DECISIONS = {
   "MainActivity": {
@@ -69,7 +69,7 @@ DECISIONS = {
     "galaxyPage$lambda$15(Lcom/starpilot/starview/SettingsActivity;Landroid/widget/LinearLayout;)Lkotlin/Unit;": "build",
   },
   "HudEditor": {
-    "<init>(Landroid/content/Context;Landroid/widget/FrameLayout;Lcom/starpilot/starview/HudLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V": ("patch", "587342b3ec1d"),
+    "<init>(Landroid/content/Context;Landroid/widget/FrameLayout;Lcom/starpilot/starview/HudLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V": ("patch", "cae2fcf44197"),   # 2.98.0: the split from PhoneMode
     "editTab()V": ("patch", "6adb955b3e04"),   # 2.90.14: + hybOwnPanel (the road arrow)
     "editTab$lambda$43(Lcom/starpilot/starview/HudEditor;Lcom/starpilot/starview/HudLayout$State;)Lkotlin/Unit;": ("patch", "e0e8718256a3"),
     "panel(Landroid/content/Context;)Landroid/view/View;": ("patch", "a0136263f62a"),
@@ -142,5 +142,12 @@ DECISIONS = {
   },
   "CatalogPanel": {
     "buildLongitudinalMode()V": ("patch", "7478eed9911d"),
+  },
+  "GalaxyWebPool": {
+    "get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;": ("patch", "8dca962b9abf"),   # 2.98.0: on the app context (memory)
+  },
+  "DevicePanel": {
+    "buildDevice()V": ("patch", "83f0c762357f"),   # 2.98.0: "Pair this tablet"'s description
+    "buildDevice$lambda$88(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": ("patch", "ac8c19392779"),   # TabletPair.tap
   },
 }

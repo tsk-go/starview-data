@@ -1376,7 +1376,7 @@ public final class DevicePanel extends ScrollView {
                 buildDevice$lambda$87 = DevicePanel.buildDevice$lambda$87();
                 return buildDevice$lambda$87;
             }
-        }, "Scan the StarView QR code on the comma (Settings › starview › show qr) so this tablet also works over Wi-Fi and after the comma's \"usb needs key\" is turned on.", null, null, null, null, new Function0() { // from class: com.starpilot.starview.DevicePanel$$ExternalSyntheticLambda96
+        }, "Scan the comma's code (on the comma: Settings › Device › StarView & StarLock), or show it here to pair a phone: StarLock, or StarView on a phone.", null, null, null, null, new Function0() { // from class: com.starpilot.starview.DevicePanel$$ExternalSyntheticLambda96
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit buildDevice$lambda$88;
@@ -1551,7 +1551,7 @@ public final class DevicePanel extends ScrollView {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Unit buildDevice$lambda$88(DevicePanel this$0) {
-        PairScanner.INSTANCE.scan(this$0.act, () -> Unit.INSTANCE);
+TabletPair.tap(this$0.act);   // 2.98.0: scan the comma's code, or show it to pair a phone
         return Unit.INSTANCE;
     }
 

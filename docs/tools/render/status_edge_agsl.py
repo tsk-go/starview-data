@@ -1,6 +1,8 @@
 """2.92.0: compiles StatusEdge.kt's AGSL shader with Skia (pip install skia-python) and renders it at rest, with the
 curve pulse and with Boost's pulse over a light Scene-like picture (Robolectric can't: Android's software canvas
 refuses RuntimeShader). The strip of 1024 colors is upstream's ramp along its diagonal (status_edge.py).
+2.98.0: every colour the comma sends (EdgeMath.kt's ramps; a colour without one is drawn plain), and
+agsl_states.png - one tile per border the comma can show.
 
   python3 status_edge_agsl.py app/app/src/main/java/com/starpilot/starview/StatusEdge.kt OUT_DIR
 """
@@ -12,9 +14,17 @@ effect = skia.RuntimeEffect.MakeForShader(sksl); err = "see stderr"
 if effect is None:
     print("COMPILE ERROR:", err); sys.exit(1)
 print("compiled OK")
-# upstream's ramp + diagonal (status_edge.py)
-COLORS = {(22,127,64): ('0A3F25','07863C','65D527','D7FF60'), (218,111,37): ('B92B0C','F34B0D','FF9718','FFDA65')}
+# upstream's ramp + diagonal (status_edge.py); the ramps as EdgeMath.kt has them
+import os
+edge_math = open(os.path.join(os.path.dirname(sys.argv[1]), 'EdgeMath.kt')).read()
+NAMED = {n: tuple(int(v) for v in m) for n, *m in re.findall(r'val (\w+) = rgb\((\d+), (\d+), (\d+)\)', edge_math)}
+COLORS = {}
+for key, stops in re.findall(r'^\s*(rgb\(\d+, \d+, \d+\)|[A-Z]+) to arrayOf\(([^)]*)\)', edge_math, re.M):
+    rgb_ = tuple(int(v) for v in re.findall(r'\d+', key)) if key.startswith('rgb') else NAMED[key]
+    COLORS[rgb_] = tuple(re.findall(r'"([0-9A-F]{6})"', stops))
 def ramp(role):
+    if role not in COLORS:   # plain (off, override): one colour all round
+        return np.tile(np.array(role, np.uint8), (512, 1))
     rgb = np.array([tuple(bytes.fromhex(c)) for c in COLORS[role]]) / 255.0
     linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
     lms = np.array([[0.41222147, 0.53633254, 0.05144599], [0.21190350, 0.68069955, 0.10739696], [0.08830246, 0.28171884, 0.62997870]])
@@ -52,4 +62,19 @@ def shot(name, role, pulse):
 shot('agsl_rest.png', (22, 127, 64), 0.0)
 shot('agsl_curve.png', (218, 111, 37), 0.48)
 shot('agsl_boost.png', (22, 127, 64), -0.48)
+# 2.98.0: the borders the comma four shows (border_cues.py COLORS), one tile each
+STATES = [("Engaged", (22, 127, 64), 0.0), ("Always On Lateral", (10, 186, 181), 0.0), ("Slowing down", (218, 111, 37), 0.0),
+          ("Curve slowdown pulse", (218, 111, 37), 0.48), ("Extra Boost", (22, 127, 64), -0.48), ("Traffic Mode", (201, 34, 49), 0.0),
+          ("Gas override", (145, 155, 149), 0.0), ("openpilot on the pedals only", (255, 105, 180), 0.0)]
+from PIL import Image, ImageDraw, ImageFont
+tiles = []
+for i, (label, role, pv) in enumerate(STATES):
+    shot(f'state_{i}.png', role, pv)
+    im = Image.open(sys.argv[2] + f'/state_{i}.png').convert('RGB').resize((640, 400))
+    ImageDraw.Draw(im).text((24, 352), label, fill=(20, 20, 20), font=ImageFont.load_default(28))
+    tiles.append(im); os.remove(sys.argv[2] + f'/state_{i}.png')
+sheet = Image.new('RGB', (2 * 640 + 30, 4 * 400 + 50), (13, 16, 20))
+for i, im in enumerate(tiles):
+    sheet.paste(im, (10 + (i % 2) * 650, 10 + (i // 2) * 410))
+sheet.save(sys.argv[2] + '/agsl_states.png')
 print("rendered")

@@ -15,7 +15,7 @@ import kotlin.math.min
  * 2.92.0: the comma's new status border on the tablet (StarPilot Dec 3 - 6, starpilot/ui/status_edge.py; the math is
  * EdgeMath): the colors as a gradient around the screen, the "Slingshot" sweep when the status changes, five
  * red-to-yellow pulses when a curve slowdown starts and a green pulse while Extra Boost pushes (the comma says which:
- * starviewd's "edge" in the "i" block, border_cues.py). Settings › Effects › "New border animations" (edge_anim, on);
+ * starviewd's "edge" in the "i" block, border_cues.py). Settings › Effects › "Status border" (status_border, on; 2.98.0);
  * off, or before Android 13 (no RuntimeShader), the border is drawn as before. 2.92.1 (StarPilot Dec 6 - 7): Boost as
  * the comma four shows it - one breath a second, the breath under way finished, the brighter green with its rim - and
  * the border kept going through personality, drive-mode and bookmark notices. 2.92.2 (Dec 9, owner: "different on the
@@ -86,37 +86,67 @@ half4 main(float2 fc) {
   private val strip: Bitmap by lazy { Bitmap.createBitmap(EdgeMath.SAMPLES, 1, Bitmap.Config.ARGB_8888) }
   private val paint = Paint()
   private val glowPaint = Paint()
-  const val BORDER_OFF = true
   private var uploaded: IntArray? = null
+  private val plainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+
+  /** Settings › Effects: the border on / off (2.98.0, on by default) */
+  const val SWITCH = "status_border"   // OverlayView.onDraw (2.84.1) calls drawBorder only with it on
 
   /**
-   * OverlayView.drawBorder's first line: true = drawn here (skip the old border). 2.97.0: no border at all (owner, Dec 17:
-   * "remove the border around the entire UI"; with End to End always on it was always orange) - neither this one nor the
-   * old one, nor the curve speed glow drawn with it. The rest of this file stays for its tests and in case it comes back.
+   * OverlayView.drawBorder's first line: true = drawn here (skip the old border, always: 2.84.1's own picked its colour
+   * on the tablet, always orange with End to End on). 2.97.0 had no border at all (owner, Dec 17: "remove the border
+   * around the entire UI"); 2.98.0 brings it back the way the comma four shows it (owner, Dec 18: "make sure it's the
+   * same way that's on the device of course don't use the same pixels"): its colour comes from the comma ("edgeC" in
+   * the "i" block, starviewd's border_cues.py - onroad.py's displayed_edge_color worked out from the same messages),
+   * drawn in the tablet's own 6 dp frame with the comma's gradient, sweeps and curve / Boost pulses. No colour from the
+   * comma (one without patch 118, the car off) -> no border, never a colour of the tablet's own.
    */
   @JvmStatic
   fun hybDraw(v: OverlayView, c: Canvas): Boolean {
-    if (BORDER_OFF) return true
-    if (Build.VERSION.SDK_INT < 33 || failed) return false
-    val t = v.t ?: return false
-    if (!t.s("edge_anim")) return false
-    if (!c.isHardwareAccelerated) return false   // a software canvas (a screenshot of the view) can't run RuntimeShader
-    return try {
-      draw(v, c, t)
-      true
-    } catch (e: Throwable) {
-      failed = true            // the old border from now on (a shader the GPU refuses, say)
-      android.util.Log.w("StarView/Edge", "new border off: $e")
-      false
+    val t = v.t ?: return true
+    if (!t.s(SWITCH)) return true
+    val color = commaColor(t) ?: return true
+    if (Build.VERSION.SDK_INT < 33 || failed || !c.isHardwareAccelerated) {
+      plain(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, color)
+      return true
     }
+    try {
+      draw(v, c, t, color)
+    } catch (e: Throwable) {
+      failed = true            // a plain border from now on (a shader the GPU refuses, say)
+      android.util.Log.w("StarView/Edge", "animated border off: $e")
+      plain(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, color)
+    }
+    return true
+  }
+
+  /** The comma's border colour now, or null (none sent, or the car off). */
+  fun commaColor(t: Telemetry): Int? {
+    if (!t.started) return null
+    return parse(t.info["edgeC"] as? String)
+  }
+
+  fun parse(hex: String?): Int? {
+    if (hex == null || hex.length != 6) return null
+    val v = hex.toIntOrNull(16) ?: return null
+    return (0xFF shl 24) or v
   }
 
   @androidx.annotation.RequiresApi(33)
-  private fun draw(v: OverlayView, c: Canvas, t: Telemetry) {
-    val cue = if (t.started) (t.info["edge"] as? String ?: "") else ""
-    render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, v.uiStatus.color,
+  private fun draw(v: OverlayView, c: Canvas, t: Telemetry, color: Int) {
+    val cue = t.info["edge"] as? String ?: ""
+    render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, color,
            alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
     if (edge.animating) v.postInvalidateOnAnimation()               // smooth sweeps and pulses between ui ticks
+  }
+
+  /** Before Android 13 (no RuntimeShader, phones) or a software canvas: the comma's colour as a plain frame. */
+  fun plain(c: Canvas, w: Float, h: Float, density: Float, color: Int) {
+    val (stroke, outerR) = geometry(density)
+    plainPaint.color = color
+    plainPaint.strokeWidth = stroke
+    val half = stroke / 2f
+    c.drawRoundRect(half, half, w - half, h - half, outerR - half, outerR - half, plainPaint)
   }
 
   /** a comma that sends "off" (Dec 7 and later) once seen: it judges the alerts, see alertStops */

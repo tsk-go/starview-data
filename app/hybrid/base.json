@@ -18,6 +18,67 @@
 "a|com/starpilot/starview/CatalogPanel|build$lambda$15(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/CompoundButton;Z)V": "bc9675286095",
 "a|com/starpilot/starview/CatalogPanel|build()V": "5d4f08606365",
 "a|com/starpilot/starview/CatalogPanel|buildLongitudinalMode()V": "3a92b07e39b6",
+"a|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$1(Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lorg/json/JSONObject;)Lkotlin/Unit;": "2800daa89b3c",
+"a|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$4(Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V": "9ddc91d02cab",
+"a|com/starpilot/starview/DevicePanel$fastPoll$1|run()V": "b8e448c4cd9b",
+"a|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$190$lambda$189(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "3ba64dcb2b8a",
+"a|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$190(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "b3c367265fc1",
+"a|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$198(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "8ef2cf7a59b9",
+"a|com/starpilot/starview/DevicePanel|buildDeveloper()V": "b7e1761911b7",
+"a|com/starpilot/starview/DevicePanel|buildDevice$lambda$104(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "1b3a4ebbc6f5",
+"a|com/starpilot/starview/DevicePanel|buildDevice$lambda$106(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "be85c50dbf89",
+"a|com/starpilot/starview/DevicePanel|buildDevice$lambda$86(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "425acb3c7d4b",
+"a|com/starpilot/starview/DevicePanel|buildDevice$lambda$94(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "2cecd389b04e",
+"a|com/starpilot/starview/DevicePanel|buildDevice$lambda$99(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "9f48e7102f2e",
+"a|com/starpilot/starview/DevicePanel|buildDevice()V": "3660306a050b",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$139(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "250e86390db0",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$145(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "98f0d223f808",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$149(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "e7c0f2911ff1",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$151(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "8a8e415f9348",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$155$lambda$154(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "fbb08ba9db5c",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$155(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "4af28732c58c",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$159$lambda$158(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "e47fcd9e0e59",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$159(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "107cdef20dd2",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$168(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "0979863197ee",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$175$lambda$174(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "8f8f4122cfcb",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$175(Lcom/starpilot/starview/DevicePanel;I)Lkotlin/Unit;": "92ae4bd05d90",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180$lambda$179$lambda$178(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;)Lkotlin/Unit;": "340d4aa6f83f",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180$lambda$179(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "9edb20ab0077",
+"a|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "1535d13724b0",
+"a|com/starpilot/starview/DevicePanel|buildNetwork()V": "9d414f78f8eb",
+"a|com/starpilot/starview/DevicePanel|buildSoftware$lambda$217(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "38d647a6e368",
+"a|com/starpilot/starview/DevicePanel|buildSoftware$lambda$222(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "04d56b889c82",
+"a|com/starpilot/starview/DevicePanel|buildSoftware$lambda$226(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "5a877d61671f",
+"a|com/starpilot/starview/DevicePanel|buildSoftware()V": "6b42ebdacfc2",
+"a|com/starpilot/starview/DevicePanel|buildToggles()V": "5855c493ac15",
+"a|com/starpilot/starview/DevicePanel|button$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroid/widget/LinearLayout;": "846236c40496",
+"a|com/starpilot/starview/DevicePanel|button(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Landroid/widget/LinearLayout;": "b9fc452a6b81",
+"a|com/starpilot/starview/DevicePanel|call(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V": "80d5dc411531",
+"a|com/starpilot/starview/DevicePanel|choose(Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V": "fd1f9e813e51",
+"a|com/starpilot/starview/DevicePanel|confirm(Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V": "0b1eb74e7222",
+"a|com/starpilot/starview/DevicePanel|connectWifi$go$lambda$129(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLorg/json/JSONObject;)Lkotlin/Unit;": "34a9340bb9ed",
+"a|com/starpilot/starview/DevicePanel|connectWifi$go(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)V": "11a92d07b274",
+"a|com/starpilot/starview/DevicePanel|connectWifi(Ljava/lang/String;ZZ)V": "a72c5b08e8aa",
+"a|com/starpilot/starview/DevicePanel|dual$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V": "52ec0f5a02ad",
+"a|com/starpilot/starview/DevicePanel|dual(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V": "97b0f18fc604",
+"a|com/starpilot/starview/DevicePanel|input(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function1;)V": "37f9c68658ba",
+"a|com/starpilot/starview/DevicePanel|loadAuto()V": "5bc3e3bb2dc9",
+"a|com/starpilot/starview/DevicePanel|loadForkFixes$lambda$238(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/widget/LinearLayout;)V": "d20b7ffd871f",
+"a|com/starpilot/starview/DevicePanel|loadForkFixes(Landroid/widget/LinearLayout;)V": "03e23d98af75",
+"a|com/starpilot/starview/DevicePanel|multi$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V": "44d2aad2e79e",
+"a|com/starpilot/starview/DevicePanel|multi(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V": "70d66d668dcd",
+"a|com/starpilot/starview/DevicePanel|onTick()V": "15eea87ab6bb",
+"a|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$123$lambda$122$lambda$121(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "4e671c8e3b77",
+"a|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$123$lambda$122(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/view/View;)V": "04f4abf1ac1a",
+"a|com/starpilot/starview/DevicePanel|scan$lambda$127(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "58dda7b896d2",
+"a|com/starpilot/starview/DevicePanel|scan(Z)V": "05ddd8657c48",
+"a|com/starpilot/starview/DevicePanel|setParam(Ljava/lang/String;Ljava/lang/Object;ZLkotlin/jvm/functions/Function1;)V": "9a4e189ece6b",
+"a|com/starpilot/starview/DevicePanel|showDriverCamera$lambda$112(Lcom/starpilot/starview/DevicePanel;Landroid/widget/TextView;Ljava/lang/String;)Lkotlin/Unit;": "cb1777a3269b",
+"a|com/starpilot/starview/DevicePanel|showDriverCamera()V": "29429f762b4b",
+"a|com/starpilot/starview/DevicePanel|startFastUpdate()V": "c5b9ebbcd150",
+"a|com/starpilot/starview/DevicePanel|text(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V": "5a017c240866",
+"a|com/starpilot/starview/DevicePanel|toggle$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Landroid/widget/LinearLayout;": "a25181770a5b",
+"a|com/starpilot/starview/DevicePanel|toggle(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)Landroid/widget/LinearLayout;": "f576a22303cd",
 "a|com/starpilot/starview/GalaxySettingsView|<init>(Landroid/content/Context;Lcom/starpilot/starview/CarUi;Lcom/starpilot/starview/GalaxySettingsView$Root;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V": "2e009f2d4ff1",
 "a|com/starpilot/starview/GalaxySettingsView|actionRow(Lcom/starpilot/starview/GalaxyRow;)V": "16b7418e0520",
 "a|com/starpilot/starview/GalaxySettingsView|backBar()V": "82bbdc291165",
@@ -37,6 +98,10 @@
 "a|com/starpilot/starview/GalaxySettingsView|selectRow$lambda$48(Lcom/starpilot/starview/GalaxyRow;Lcom/starpilot/starview/GalaxySettingsView;)Lkotlin/Unit;": "588eba7dca8d",
 "a|com/starpilot/starview/GalaxySettingsView|sliderRow(Lcom/starpilot/starview/GalaxyRow;)V": "25d1a39c20bb",
 "a|com/starpilot/starview/GalaxySettingsView|switchRow(Lcom/starpilot/starview/GalaxyRow;)V": "580d7e39b8b9",
+"a|com/starpilot/starview/GalaxyWebPool$SaveBridge|save(Ljava/lang/String;Ljava/lang/String;)V": "370a2c7e3a80",
+"a|com/starpilot/starview/GalaxyWebPool|get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;": "9bb18e75757d",
+"a|com/starpilot/starview/GalaxyWebPool|pollReady$lambda$11(ILandroid/webkit/WebView;Ljava/lang/String;)V": "146d017ae08a",
+"a|com/starpilot/starview/GalaxyWebPool|pollReady(Landroid/webkit/WebView;I)V": "65ea40d5c518",
 "a|com/starpilot/starview/HudEditor|editTab()V": "fbba4a432f97",
 "a|com/starpilot/starview/HudEditor|listRow(Lcom/starpilot/starview/HudLayout$Item;Z)Landroid/view/View;": "f549022effb0",
 "a|com/starpilot/starview/HudEditor|panel$lambda$17(Landroid/content/Context;Lcom/starpilot/starview/HudEditor;)Lkotlin/Unit;": "78b6ab34b068",
@@ -211,6 +276,7 @@
 "a|com/starpilot/starview/VoiceNote|start$lambda$2$lambda$1(Lcom/starpilot/starview/VoiceNote;)V": "7416cc634588",
 "a|com/starpilot/starview/VoiceNote|start$lambda$2(Ljava/io/File;Lcom/starpilot/starview/VoiceNote;Landroid/media/AudioRecord;I)V": "a02e28b31b2a",
 "a|com/starpilot/starview/VoiceNote|start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": "6bfa924c8711",
+"l|com/starpilot/starview/DevicePanel|buildDevice$lambda$88(": "7f357ea5eec8",
 "l|com/starpilot/starview/OffroadHome|41$lambda(": "2fb24961fe4d",
 "l|com/starpilot/starview/OffroadHome|53$lambda$51$lambda(": "d76674760b9f",
 "l|com/starpilot/starview/OffroadHome|62$lambda(": "aa9164f3a2ee",
@@ -342,6 +408,245 @@
 "m|com/starpilot/starview/CatalogPanel|toast(Ljava/lang/String;)V": "1bce078cb52d",
 "m|com/starpilot/starview/CatalogPanel|value()Landroid/widget/TextView;": "f6406f7efe1c",
 "m|com/starpilot/starview/CatalogPanel|visible(Lcom/starpilot/starview/GalaxyApi$Param;)Z": "0932fd09521d",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|<init>(Lcom/starpilot/starview/DevicePanel;)V": "e7cfa8b4ed3e",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$1$lambda$0(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V": "0acd197cbaaf",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$1(Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lorg/json/JSONObject;)Lkotlin/Unit;": "d18f0ffaa6ac",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$4$lambda$3(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V": "f2ca80c2d813",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|run$lambda$4(Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V": "cfec76a471f3",
+"m|com/starpilot/starview/DevicePanel$fastPoll$1|run()V": "c3a76ea91119",
+"m|com/starpilot/starview/DevicePanel|<init>(Landroid/app/Activity;Ljava/lang/String;)V": "f33c489ed380",
+"m|com/starpilot/starview/DevicePanel|ackToast(Lorg/json/JSONObject;)V": "51490b9ddaf2",
+"m|com/starpilot/starview/DevicePanel|add(Landroid/view/View;)V": "adbc1c361899",
+"m|com/starpilot/starview/DevicePanel|alert(Ljava/lang/String;Ljava/lang/CharSequence;)V": "04a9df787f46",
+"m|com/starpilot/starview/DevicePanel|applyWifiStatus(Lorg/json/JSONObject;)V": "36f6a3a68506",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$181(Lcom/starpilot/starview/DevicePanel;)Z": "edf5878d2f22",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$182(Lcom/starpilot/starview/DevicePanel;)Z": "7b40c99056c5",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$183(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "06eda2e94f5b",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$184(Lcom/starpilot/starview/DevicePanel;)Z": "9896b0ced13b",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$185(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "b62c01b0f45e",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$186(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "57ef20c3bfaa",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$187(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "f9083911f124",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$190$lambda$189$lambda$188(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "5b4cb65e9323",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$190$lambda$189(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "c429cfd8fd04",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$190(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "8ad0e0c3a4b1",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$191(Lcom/starpilot/starview/DevicePanel;)Z": "2e81bdb77f4f",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$192(Lcom/starpilot/starview/DevicePanel;)Z": "246b2016080d",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$193(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "693d6f81ca10",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$194(Lcom/starpilot/starview/DevicePanel;)Z": "4fc92c8304d4",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$195(Lcom/starpilot/starview/DevicePanel;)Z": "171ca5d64657",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$196(Lcom/starpilot/starview/DevicePanel;)Z": "3b672c16d492",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$198$lambda$197(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "66d305a06727",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$198(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "e0bacabaed8d",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$199(Lcom/starpilot/starview/DevicePanel;)Z": "293b3a38c05d",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper$lambda$200(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "97ecd6058094",
+"m|com/starpilot/starview/DevicePanel|buildDeveloper()V": "7f404f27d9d4",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$100()Ljava/lang/String;": "49dca01895fe",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$102(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "b8e4c884fec9",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$104$lambda$103(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "ef633b3272d1",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$104(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "7d7613a2e01a",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$106$lambda$105(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "f66b1c8c1067",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$106(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "21d864fd766c",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$107(Lcom/starpilot/starview/DevicePanel;)Z": "02e753c6b36a",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$80(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "cddb91c58f08",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$82(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "ce19f2b189dd",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$83()Ljava/lang/String;": "73e34811c84d",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$84(Lcom/starpilot/starview/DevicePanel;)Z": "e5b24ef513a2",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$86$lambda$85(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "bdbd6337de5e",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$86(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "5e33780b50ff",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$87()Ljava/lang/String;": "4ba39e989c27",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$88(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "f783302d4c31",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$89()Ljava/lang/String;": "e495c6feaa70",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$90(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "8006d991c8f4",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$91()Ljava/lang/String;": "66ce05bb4899",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$92(Lcom/starpilot/starview/DevicePanel;)Z": "13b4310fb56a",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$94$lambda$93(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "731544f45251",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$94(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "ad3f64ba16aa",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$95()Ljava/lang/String;": "79746890dd68",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$96(Lcom/starpilot/starview/DevicePanel;)Z": "79f8c1229d0c",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$97(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "ca3a4883ad6f",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$99$lambda$98(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "2b8427027152",
+"m|com/starpilot/starview/DevicePanel|buildDevice$lambda$99(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "1fe40fcca8d0",
+"m|com/starpilot/starview/DevicePanel|buildDevice()V": "678afd8b23ac",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$134$lambda$133(Lcom/starpilot/starview/DevicePanel;Landroid/view/View;)V": "38915db5fc1b",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$135(Lcom/starpilot/starview/DevicePanel;)Z": "a2315ebba45e",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$136(Lcom/starpilot/starview/DevicePanel;)Z": "2df96af42fd1",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$137(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "6206177b3ac9",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$139$lambda$138(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "2efaed4450e2",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$139(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "a28c425b67f6",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$140(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "b6d3d6ebe40e",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$141(Lcom/starpilot/starview/DevicePanel;)Z": "d9b63cccfa8c",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$142(Lcom/starpilot/starview/DevicePanel;)Z": "8d42c9385e8c",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$143(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "3f168f076912",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$145$lambda$144(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "3d7c81b7c343",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$145(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "d7acab086e1d",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$146()Ljava/lang/String;": "a5a8a3e705ac",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$147(Lcom/starpilot/starview/DevicePanel;)Z": "793a3f9dab86",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$149$lambda$148(Lorg/json/JSONArray;I)Ljava/lang/CharSequence;": "9e6bc4e91738",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$149(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "4d8cf6a767f6",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$151$lambda$150(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "b007216ed69f",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$151(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "dbbe16a97ff7",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$152(Lcom/starpilot/starview/DevicePanel;)Z": "b39b1e88b2bf",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$155$lambda$154$lambda$153(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "c5d885dd39af",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$155$lambda$154(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "a30037be1f83",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$155(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "1f446d125a65",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$156()Ljava/lang/String;": "7dba1e84ce46",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$159$lambda$158$lambda$157(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "10a0def955b2",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$159$lambda$158(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "344a42e58b66",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$159(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "24590eaf7f2f",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$161(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "e6aed2ade44f",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$162(Lcom/starpilot/starview/DevicePanel;)Z": "daa3b67c8728",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$163(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "5a26f0d45145",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$164()Ljava/lang/String;": "6babea5eda44",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$166(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "31107818f1a2",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$168$lambda$167(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "b5f8b6aae9cc",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$168(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "2a0def56dfbc",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$169(Lcom/starpilot/starview/DevicePanel;)Z": "261f1a408dab",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$170(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "d1987c5cec02",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$172(Lcom/starpilot/starview/DevicePanel;)Z": "41ce91a8b4ea",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$175$lambda$174$lambda$173(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "9b40f5b2451d",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$175$lambda$174(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "8ef786cd5b15",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$175(Lcom/starpilot/starview/DevicePanel;I)Lkotlin/Unit;": "6c9332a1c2d7",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$176()Ljava/lang/String;": "da9122a93727",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180$lambda$179$lambda$178$lambda$177(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "01e9597956e4",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180$lambda$179$lambda$178(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;)Lkotlin/Unit;": "c250bbdb0605",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180$lambda$179(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "3d7a1cfa21f4",
+"m|com/starpilot/starview/DevicePanel|buildNetwork$lambda$180(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "2a86685aa891",
+"m|com/starpilot/starview/DevicePanel|buildNetwork()V": "83322a2cb272",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$207(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "40f018ecb1fa",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$209(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "11867ee39b80",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$210(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "aff6a3e55f59",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$211(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "69739c08c1ed",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$212(Lcom/starpilot/starview/DevicePanel;)Z": "a1dad7ccd3db",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$214(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;": "30a3832e95e5",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$217$lambda$216(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "fcc652ec9a1c",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$217(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "db4219ff3046",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$218(Lcom/starpilot/starview/DevicePanel;)Z": "21d1cf0ed467",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$219(Lcom/starpilot/starview/DevicePanel;)Z": "4d745ea1d5f0",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$222$lambda$221(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;Ljava/lang/String;)Lkotlin/Unit;": "13c1f0dde00f",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$222(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "22ff77d69175",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$223()Ljava/lang/String;": "14ca0bd1b813",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$226$lambda$225(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "a004ae624e81",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$226(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "fb7b764abf3a",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$227()Ljava/lang/String;": "485326c25b41",
+"m|com/starpilot/starview/DevicePanel|buildSoftware$lambda$228(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "e8b63511e61b",
+"m|com/starpilot/starview/DevicePanel|buildSoftware()V": "12104d2aa318",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$52(Lcom/starpilot/starview/DevicePanel;)Z": "959e1f53ea52",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$53(Lcom/starpilot/starview/DevicePanel;)Z": "a57ec91010b8",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$54(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "e3bcc12f8d5f",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$55(Lcom/starpilot/starview/DevicePanel;)Z": "42edbdde63a1",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$56(Lcom/starpilot/starview/DevicePanel;)Z": "64644be97282",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$57(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "c81bcc620789",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$58(Lcom/starpilot/starview/DevicePanel;)Z": "d847f3e4a5ca",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$59(Lcom/starpilot/starview/DevicePanel;)Z": "d276c0fabfce",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$60(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "db00a82c909a",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$61(Lcom/starpilot/starview/DevicePanel;)I": "6b6411b9dfa3",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$62(Lcom/starpilot/starview/DevicePanel;)Z": "9f06e8516e0a",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$63(Lcom/starpilot/starview/DevicePanel;I)Lkotlin/Unit;": "1ad1303b7c63",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$64(Lcom/starpilot/starview/DevicePanel;)Z": "56410ea45077",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$65(Lcom/starpilot/starview/DevicePanel;)Z": "b02c8829a287",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$66(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "a07eaaa5766e",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$67(Lcom/starpilot/starview/DevicePanel;)Z": "490494c8ca20",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$68(Lcom/starpilot/starview/DevicePanel;)Z": "674be4d127e7",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$69(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "0497a7eecab6",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$70(Lcom/starpilot/starview/DevicePanel;)Z": "423dd9aba8f8",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$71(Lcom/starpilot/starview/DevicePanel;)Z": "457390daaa4d",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$72(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "2d420e020df4",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$73(Lcom/starpilot/starview/DevicePanel;)Z": "bb7de95cd67a",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$74(Lcom/starpilot/starview/DevicePanel;)Z": "2365f2fa83e3",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$75(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "67d4f5060a44",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$76(Lcom/starpilot/starview/DevicePanel;)Z": "95215037fa58",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$77(Lcom/starpilot/starview/DevicePanel;)Z": "6f5b16e536d6",
+"m|com/starpilot/starview/DevicePanel|buildToggles$lambda$78(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;": "75f971facc1c",
+"m|com/starpilot/starview/DevicePanel|buildToggles$restartDesc(Ljava/lang/String;)Ljava/lang/String;": "7aa044ef1b74",
+"m|com/starpilot/starview/DevicePanel|buildToggles()V": "f713de2042e4",
+"m|com/starpilot/starview/DevicePanel|button$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroid/widget/LinearLayout;": "500520424279",
+"m|com/starpilot/starview/DevicePanel|button$lambda$13()Ljava/lang/String;": "a11a67008105",
+"m|com/starpilot/starview/DevicePanel|button$lambda$14()Z": "22c6c92f5fb2",
+"m|com/starpilot/starview/DevicePanel|button$lambda$15()Z": "3617e0759797",
+"m|com/starpilot/starview/DevicePanel|button$lambda$20(Landroid/widget/Button;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;": "c8c2ed92b949",
+"m|com/starpilot/starview/DevicePanel|button(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Landroid/widget/LinearLayout;": "c190f24f2a19",
+"m|com/starpilot/starview/DevicePanel|call$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V": "3eac827bc4fd",
+"m|com/starpilot/starview/DevicePanel|call$lambda$42(Lkotlin/jvm/functions/Function1;Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "94461030afb9",
+"m|com/starpilot/starview/DevicePanel|call(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V": "540ae7b6593a",
+"m|com/starpilot/starview/DevicePanel|card()Landroid/widget/LinearLayout;": "bab44120387b",
+"m|com/starpilot/starview/DevicePanel|chip(Ljava/lang/String;)Landroid/view/View;": "7522ed329eb1",
+"m|com/starpilot/starview/DevicePanel|chipLp()Landroid/widget/LinearLayout$LayoutParams;": "5bf74d16e142",
+"m|com/starpilot/starview/DevicePanel|choose$lambda$46(Lkotlin/jvm/functions/Function1;Ljava/util/List;Landroid/content/DialogInterface;I)V": "d0625acfeff5",
+"m|com/starpilot/starview/DevicePanel|choose(Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V": "ce15f542b53d",
+"m|com/starpilot/starview/DevicePanel|confirm$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)V": "b9cbbd706ead",
+"m|com/starpilot/starview/DevicePanel|confirm(Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V": "0ac0948cfdb8",
+"m|com/starpilot/starview/DevicePanel|connectWifi$go$lambda$129$lambda$128(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)Lkotlin/Unit;": "474d77342f8a",
+"m|com/starpilot/starview/DevicePanel|connectWifi$go$lambda$129(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLorg/json/JSONObject;)Lkotlin/Unit;": "4d9f40d23641",
+"m|com/starpilot/starview/DevicePanel|connectWifi$go(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)V": "5a5ce77dbf06",
+"m|com/starpilot/starview/DevicePanel|connectWifi$lambda$130(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)Lkotlin/Unit;": "ad21b57f2e4a",
+"m|com/starpilot/starview/DevicePanel|connectWifi(Ljava/lang/String;ZZ)V": "0b90f72a0dfe",
+"m|com/starpilot/starview/DevicePanel|connected()Z": "0c1c52edc258",
+"m|com/starpilot/starview/DevicePanel|door()Lorg/json/JSONObject;": "65c96bfa2f0a",
+"m|com/starpilot/starview/DevicePanel|dp(I)I": "714a496a83d6",
+"m|com/starpilot/starview/DevicePanel|dual$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V": "05a880c24986",
+"m|com/starpilot/starview/DevicePanel|dual$lambda$33()Z": "745e6e2f79b7",
+"m|com/starpilot/starview/DevicePanel|dual$lambda$40(Landroid/widget/Button;Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;": "04c217c84aa9",
+"m|com/starpilot/starview/DevicePanel|dual(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V": "7310deb98b23",
+"m|com/starpilot/starview/DevicePanel|engaged()Z": "7b7fa7f209ce",
+"m|com/starpilot/starview/DevicePanel|getData()Lcom/starpilot/starview/DataClient;": "ffe10b095400",
+"m|com/starpilot/starview/DevicePanel|getHost()Ljava/lang/String;": "a4b291a65295",
+"m|com/starpilot/starview/DevicePanel|getKind()Ljava/lang/String;": "ed3a1a0c8b48",
+"m|com/starpilot/starview/DevicePanel|getT()Lcom/starpilot/starview/Telemetry;": "f839c2c93e15",
+"m|com/starpilot/starview/DevicePanel|header(Ljava/lang/String;)V": "2f56bc5dd7a8",
+"m|com/starpilot/starview/DevicePanel|i(Ljava/lang/String;)Z": "5718ce001ff8",
+"m|com/starpilot/starview/DevicePanel|input$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function1;ILjava/lang/Object;)V": "fa8b7e145ab1",
+"m|com/starpilot/starview/DevicePanel|input$lambda$45(Landroid/widget/EditText;ILcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;Landroid/content/DialogInterface;I)V": "213b48468b26",
+"m|com/starpilot/starview/DevicePanel|input(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function1;)V": "22fd6d015a95",
+"m|com/starpilot/starview/DevicePanel|loadAuto$lambda$202(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;Ljava/lang/String;)Lkotlin/Unit;": "78f8191408f5",
+"m|com/starpilot/starview/DevicePanel|loadAuto()V": "2f22b4b5434c",
+"m|com/starpilot/starview/DevicePanel|loadForkFixes$lambda$238$lambda$237(Landroid/widget/LinearLayout;Ljava/util/List;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V": "dd4107e85ce7",
+"m|com/starpilot/starview/DevicePanel|loadForkFixes$lambda$238(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/widget/LinearLayout;)V": "696c60d62cb8",
+"m|com/starpilot/starview/DevicePanel|loadForkFixes(Landroid/widget/LinearLayout;)V": "a039935e574a",
+"m|com/starpilot/starview/DevicePanel|locked(Ljava/lang/String;)Z": "b2e40dfc267d",
+"m|com/starpilot/starview/DevicePanel|multi$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V": "b178c55c7514",
+"m|com/starpilot/starview/DevicePanel|multi$lambda$23()Z": "a1ae116779a0",
+"m|com/starpilot/starview/DevicePanel|multi$lambda$29$lambda$28$lambda$27(Lkotlin/jvm/functions/Function1;ILandroid/view/View;)V": "8a4f213f2053",
+"m|com/starpilot/starview/DevicePanel|multi$lambda$32(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/util/List;)Lkotlin/Unit;": "f95a500e7c9b",
+"m|com/starpilot/starview/DevicePanel|multi(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V": "d14a8f88ae7c",
+"m|com/starpilot/starview/DevicePanel|note(Ljava/lang/String;)V": "a8e0ebf0399c",
+"m|com/starpilot/starview/DevicePanel|noteView(Ljava/lang/String;)Landroid/widget/TextView;": "8b5beeaad6f0",
+"m|com/starpilot/starview/DevicePanel|onAttachedToWindow()V": "e397a6494ffb",
+"m|com/starpilot/starview/DevicePanel|onDetachedFromWindow()V": "93889d4e8c93",
+"m|com/starpilot/starview/DevicePanel|onTick$lambda$50(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "758410312850",
+"m|com/starpilot/starview/DevicePanel|onTick$lambda$51(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "d3e35b7752da",
+"m|com/starpilot/starview/DevicePanel|onTick()V": "9f9260bd4979",
+"m|com/starpilot/starview/DevicePanel|onroad()Z": "cc5f1a1f5529",
+"m|com/starpilot/starview/DevicePanel|p(Ljava/lang/String;)Z": "9bcc73f5af25",
+"m|com/starpilot/starview/DevicePanel|pStr(Ljava/lang/String;)Ljava/lang/String;": "16df16d44d40",
+"m|com/starpilot/starview/DevicePanel|refresh$default(Lcom/starpilot/starview/DevicePanel;ZILjava/lang/Object;)V": "f2b25749b49b",
+"m|com/starpilot/starview/DevicePanel|refresh(Z)V": "6186302285f5",
+"m|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$123$lambda$122$lambda$121$lambda$120(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "abe26fd00133",
+"m|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$123$lambda$122$lambda$121(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;": "e3586b7364e5",
+"m|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$123$lambda$122(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/view/View;)V": "52171e62e076",
+"m|com/starpilot/starview/DevicePanel|scan$lambda$127$lambda$125$lambda$124(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZZLandroid/view/View;)V": "863d1f3bcaad",
+"m|com/starpilot/starview/DevicePanel|scan$lambda$127(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "697ecb357334",
+"m|com/starpilot/starview/DevicePanel|scan(Z)V": "64810227acaf",
+"m|com/starpilot/starview/DevicePanel|setParam$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/Object;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V": "333ad164ad7f",
+"m|com/starpilot/starview/DevicePanel|setParam$lambda$41(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;Lorg/json/JSONObject;)Lkotlin/Unit;": "1677a7d45129",
+"m|com/starpilot/starview/DevicePanel|setParam(Ljava/lang/String;Ljava/lang/Object;ZLkotlin/jvm/functions/Function1;)V": "2f1f9f49f123",
+"m|com/starpilot/starview/DevicePanel|showDriverCamera$lambda$112$lambda$111(Landroid/widget/TextView;Ljava/lang/String;)V": "18485f2dbdba",
+"m|com/starpilot/starview/DevicePanel|showDriverCamera$lambda$112(Lcom/starpilot/starview/DevicePanel;Landroid/widget/TextView;Ljava/lang/String;)Lkotlin/Unit;": "9983f98715ce",
+"m|com/starpilot/starview/DevicePanel|showDriverCamera$lambda$113(II)Lkotlin/Unit;": "f223b20137f8",
+"m|com/starpilot/starview/DevicePanel|showDriverCamera()V": "43b884332691",
+"m|com/starpilot/starview/DevicePanel|showQr(Ljava/lang/String;Ljava/lang/String;)V": "0f7ddb876b11",
+"m|com/starpilot/starview/DevicePanel|startFastUpdate$lambda$203(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;": "a78b845ac0ac",
+"m|com/starpilot/starview/DevicePanel|startFastUpdate$lambda$205(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Lorg/json/JSONObject;)Lkotlin/Unit;": "fa2989882342",
+"m|com/starpilot/starview/DevicePanel|startFastUpdate()V": "3336580734f3",
+"m|com/starpilot/starview/DevicePanel|text$lambda$22(Landroid/widget/TextView;Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;": "c759fedd852e",
+"m|com/starpilot/starview/DevicePanel|text(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V": "ed1e82ccdd58",
+"m|com/starpilot/starview/DevicePanel|titleBlock(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;": "d906e434836e",
+"m|com/starpilot/starview/DevicePanel|toast(Ljava/lang/String;)V": "0f1b5fc8d102",
+"m|com/starpilot/starview/DevicePanel|toggle$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Landroid/widget/LinearLayout;": "fb5b10a5ecf8",
+"m|com/starpilot/starview/DevicePanel|toggle$lambda$11(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function2;Landroid/widget/Switch;Landroid/widget/CompoundButton;Z)V": "135eb33506ef",
+"m|com/starpilot/starview/DevicePanel|toggle$lambda$12(Lcom/starpilot/starview/DevicePanel;Landroid/widget/Switch;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;)Lkotlin/Unit;": "c67bf3908395",
+"m|com/starpilot/starview/DevicePanel|toggle$lambda$8()Z": "d5c68e0c8c1f",
+"m|com/starpilot/starview/DevicePanel|toggle$lambda$9()Z": "724af89a30da",
+"m|com/starpilot/starview/DevicePanel|toggle(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)Landroid/widget/LinearLayout;": "00e8983773b8",
 "m|com/starpilot/starview/FastUpdate|<clinit>()V": "ad1063be47d1",
 "m|com/starpilot/starview/FastUpdate|<init>()V": "7bc70f2043bb",
 "m|com/starpilot/starview/FastUpdate|from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": "792cfe16a79c",
@@ -501,6 +806,29 @@
 "m|com/starpilot/starview/GalaxySettingsView|vasmEditorRow(Lorg/json/JSONObject;)I": "a7354bb1498d",
 "m|com/starpilot/starview/GalaxySettingsView|viewId()Ljava/lang/String;": "50014ab11b5a",
 "m|com/starpilot/starview/GalaxySettingsView|webIcon(Ljava/lang/String;)Lcom/starpilot/starview/SettingIcons$Icon;": "151745ce3128",
+"m|com/starpilot/starview/GalaxyWebPool$SaveBridge|<init>(Landroid/content/Context;)V": "cd2be96841b1",
+"m|com/starpilot/starview/GalaxyWebPool$SaveBridge|save$lambda$2(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/String;)V": "eb6e736140af",
+"m|com/starpilot/starview/GalaxyWebPool$SaveBridge|save$lambda$3(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/Exception;)V": "b4f4dda26900",
+"m|com/starpilot/starview/GalaxyWebPool$SaveBridge|save(Ljava/lang/String;Ljava/lang/String;)V": "40a9224a06e4",
+"m|com/starpilot/starview/GalaxyWebPool|<clinit>()V": "42ebfe970c78",
+"m|com/starpilot/starview/GalaxyWebPool|<init>()V": "7bc70f2043bb",
+"m|com/starpilot/starview/GalaxyWebPool|base(Ljava/lang/String;)Ljava/lang/String;": "4ab4d4bad374",
+"m|com/starpilot/starview/GalaxyWebPool|download(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": "b533f7d1b4db",
+"m|com/starpilot/starview/GalaxyWebPool|get$lambda$4$lambda$2$lambda$1(Lcom/starpilot/starview/GalaxyWebPool;Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V": "10a4a21a7430",
+"m|com/starpilot/starview/GalaxyWebPool|get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;": "3d4620769c0f",
+"m|com/starpilot/starview/GalaxyWebPool|getCSS()Ljava/lang/String;": "dc7bda3506cd",
+"m|com/starpilot/starview/GalaxyWebPool|getReady()Z": "b5cdee5edbbd",
+"m|com/starpilot/starview/GalaxyWebPool|getWeb()Landroid/webkit/WebView;": "fdcd88bac5a7",
+"m|com/starpilot/starview/GalaxyWebPool|go(Ljava/lang/String;)V": "845d59adb8ed",
+"m|com/starpilot/starview/GalaxyWebPool|hex(I)Ljava/lang/String;": "757f5b6bcc4b",
+"m|com/starpilot/starview/GalaxyWebPool|inject(Landroid/webkit/WebView;)V": "96e89d6873f4",
+"m|com/starpilot/starview/GalaxyWebPool|park()V": "4122100353c3",
+"m|com/starpilot/starview/GalaxyWebPool|pollReady$lambda$11$lambda$10(Landroid/webkit/WebView;I)V": "aad9726b39ca",
+"m|com/starpilot/starview/GalaxyWebPool|pollReady$lambda$11(ILandroid/webkit/WebView;Ljava/lang/String;)V": "58a4cfbdf48f",
+"m|com/starpilot/starview/GalaxyWebPool|pollReady(Landroid/webkit/WebView;I)V": "8d95e02a3409",
+"m|com/starpilot/starview/GalaxyWebPool|reload()V": "4cbd2fc76757",
+"m|com/starpilot/starview/GalaxyWebPool|warm(Landroid/content/Context;Ljava/lang/String;)V": "660258aa450b",
+"m|com/starpilot/starview/GalaxyWebPool|whenReady(Lkotlin/jvm/functions/Function0;)V": "451eba9bc4b6",
 "m|com/starpilot/starview/HudEditor$Preview|<init>(Lcom/starpilot/starview/HudEditor;Landroid/content/Context;)V": "e7a46d645680",
 "m|com/starpilot/starview/HudEditor$Preview|box(Lcom/starpilot/starview/HudLayout$Item;)Landroid/graphics/RectF;": "b0950a661594",
 "m|com/starpilot/starview/HudEditor$Preview|hit(FF)Lcom/starpilot/starview/HudLayout$Item;": "0ec4ca4975b3",
@@ -2503,6 +2831,1976 @@
 "getView()Landroid/view/View;"
 ]
 },
+"com/starpilot/starview/DevicePanel": {
+"f": [
+"act:Landroid/app/Activity;",
+"autoCan:Z",
+"autoDl:Ljava/lang/Boolean;",
+"col:Landroid/widget/LinearLayout;",
+"d:F",
+"dim:I",
+"e2eDesc:Ljava/lang/String;",
+"fastHandler:Landroid/os/Handler;",
+"fastPoll:Lcom/starpilot/starview/DevicePanel$fastPoll$1;",
+"fastPolling:Z",
+"fastStatus:Lorg/json/JSONObject;",
+"kind:Ljava/lang/String;",
+"lastGen:I",
+"meteredSel:I",
+"netList:Landroid/widget/LinearLayout;",
+"netStatus:Landroid/widget/TextView;",
+"offline:Lorg/json/JSONObject;",
+"personalityDesc:Ljava/lang/String;",
+"pollTick:I",
+"scanning:Z",
+"seven:Ljava/lang/Boolean;",
+"syncing:Z",
+"teth:Landroid/widget/Switch;",
+"updaters:Ljava/util/ArrayList;",
+"wifi:Lorg/json/JSONObject;"
+],
+"m": [
+"-$$Nest$fgetmeteredSel(Lcom/starpilot/starview/DevicePanel;)I",
+"<init>(Landroid/app/Activity;Ljava/lang/String;)V",
+"ackToast(Lorg/json/JSONObject;)V",
+"add(Landroid/view/View;)V",
+"alert(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+"applyWifiStatus(Lorg/json/JSONObject;)V",
+"buildDeveloper$lambda$181(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$182(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$183(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildDeveloper$lambda$184(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$185(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildDeveloper$lambda$186(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildDeveloper$lambda$187(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildDeveloper$lambda$190$lambda$189$lambda$188(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildDeveloper$lambda$190$lambda$189(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;",
+"buildDeveloper$lambda$190(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDeveloper$lambda$191(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$192(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$193(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildDeveloper$lambda$194(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$195(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$196(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$198$lambda$197(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDeveloper$lambda$198(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildDeveloper$lambda$199(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDeveloper$lambda$200(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildDeveloper()V",
+"buildDevice$lambda$100()Ljava/lang/String;",
+"buildDevice$lambda$102(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$104$lambda$103(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$104(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$106$lambda$105(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$106(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$107(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDevice$lambda$80(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildDevice$lambda$82(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildDevice$lambda$83()Ljava/lang/String;",
+"buildDevice$lambda$84(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDevice$lambda$86$lambda$85(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildDevice$lambda$86(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$87()Ljava/lang/String;",
+"buildDevice$lambda$88(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$89()Ljava/lang/String;",
+"buildDevice$lambda$90(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$91()Ljava/lang/String;",
+"buildDevice$lambda$92(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDevice$lambda$94$lambda$93(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$94(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$95()Ljava/lang/String;",
+"buildDevice$lambda$96(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildDevice$lambda$97(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildDevice$lambda$99$lambda$98(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice$lambda$99(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildDevice()V",
+"buildNetwork$lambda$134$lambda$133(Lcom/starpilot/starview/DevicePanel;Landroid/view/View;)V",
+"buildNetwork$lambda$135(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$136(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$137(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildNetwork$lambda$139$lambda$138(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$139(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildNetwork$lambda$140(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$141(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$142(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$143(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildNetwork$lambda$145$lambda$144(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$145(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildNetwork$lambda$146()Ljava/lang/String;",
+"buildNetwork$lambda$147(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$149$lambda$148(Lorg/json/JSONArray;I)Ljava/lang/CharSequence;",
+"buildNetwork$lambda$149(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildNetwork$lambda$151$lambda$150(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$151(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildNetwork$lambda$152(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$155$lambda$154$lambda$153(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$155$lambda$154(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$155(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildNetwork$lambda$156()Ljava/lang/String;",
+"buildNetwork$lambda$159$lambda$158$lambda$157(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;",
+"buildNetwork$lambda$159$lambda$158(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$159(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildNetwork$lambda$161(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildNetwork$lambda$162(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$163(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildNetwork$lambda$164()Ljava/lang/String;",
+"buildNetwork$lambda$166(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildNetwork$lambda$168$lambda$167(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;",
+"buildNetwork$lambda$168(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildNetwork$lambda$169(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$170(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildNetwork$lambda$172(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildNetwork$lambda$175$lambda$174$lambda$173(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$175$lambda$174(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$175(Lcom/starpilot/starview/DevicePanel;I)Lkotlin/Unit;",
+"buildNetwork$lambda$176()Ljava/lang/String;",
+"buildNetwork$lambda$180$lambda$179$lambda$178$lambda$177(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildNetwork$lambda$180$lambda$179$lambda$178(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;)Lkotlin/Unit;",
+"buildNetwork$lambda$180$lambda$179(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;",
+"buildNetwork$lambda$180(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildNetwork()V",
+"buildSoftware$lambda$207(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildSoftware$lambda$209(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildSoftware$lambda$210(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildSoftware$lambda$211(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildSoftware$lambda$212(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildSoftware$lambda$214(Lcom/starpilot/starview/DevicePanel;)Ljava/lang/String;",
+"buildSoftware$lambda$217$lambda$216(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildSoftware$lambda$217(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildSoftware$lambda$218(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildSoftware$lambda$219(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildSoftware$lambda$222$lambda$221(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;Ljava/lang/String;)Lkotlin/Unit;",
+"buildSoftware$lambda$222(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildSoftware$lambda$223()Ljava/lang/String;",
+"buildSoftware$lambda$226$lambda$225(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"buildSoftware$lambda$226(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildSoftware$lambda$227()Ljava/lang/String;",
+"buildSoftware$lambda$228(Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"buildSoftware()V",
+"buildToggles$lambda$52(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$53(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$54(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$55(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$56(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$57(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$58(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$59(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$60(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$61(Lcom/starpilot/starview/DevicePanel;)I",
+"buildToggles$lambda$62(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$63(Lcom/starpilot/starview/DevicePanel;I)Lkotlin/Unit;",
+"buildToggles$lambda$64(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$65(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$66(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$67(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$68(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$69(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$70(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$71(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$72(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$73(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$74(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$75(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$lambda$76(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$77(Lcom/starpilot/starview/DevicePanel;)Z",
+"buildToggles$lambda$78(Lcom/starpilot/starview/DevicePanel;ZLandroid/widget/Switch;)Lkotlin/Unit;",
+"buildToggles$restartDesc(Ljava/lang/String;)Ljava/lang/String;",
+"buildToggles()V",
+"button$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroid/widget/LinearLayout;",
+"button$lambda$13()Ljava/lang/String;",
+"button$lambda$14()Z",
+"button$lambda$15()Z",
+"button$lambda$20(Landroid/widget/Button;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lcom/starpilot/starview/DevicePanel;)Lkotlin/Unit;",
+"button(Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Landroid/widget/LinearLayout;",
+"call$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V",
+"call$lambda$42(Lkotlin/jvm/functions/Function1;Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"call(Ljava/lang/String;Ljava/util/Map;Lkotlin/jvm/functions/Function1;)V",
+"card()Landroid/widget/LinearLayout;",
+"chip(Ljava/lang/String;)Landroid/view/View;",
+"chipLp()Landroid/widget/LinearLayout$LayoutParams;",
+"choose$lambda$46(Lkotlin/jvm/functions/Function1;Ljava/util/List;Landroid/content/DialogInterface;I)V",
+"choose(Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V",
+"confirm$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)V",
+"confirm(Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)V",
+"connectWifi$go$lambda$129$lambda$128(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)Lkotlin/Unit;",
+"connectWifi$go$lambda$129(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLorg/json/JSONObject;)Lkotlin/Unit;",
+"connectWifi$go(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)V",
+"connectWifi$lambda$130(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZLjava/lang/String;)Lkotlin/Unit;",
+"connectWifi(Ljava/lang/String;ZZ)V",
+"connected()Z",
+"door()Lorg/json/JSONObject;",
+"dp(I)I",
+"dual$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V",
+"dual$lambda$33()Z",
+"dual$lambda$40(Landroid/widget/Button;Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;",
+"dual(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V",
+"engaged()Z",
+"getData()Lcom/starpilot/starview/DataClient;",
+"getHost()Ljava/lang/String;",
+"getKind()Ljava/lang/String;",
+"getT()Lcom/starpilot/starview/Telemetry;",
+"header(Ljava/lang/String;)V",
+"i(Ljava/lang/String;)Z",
+"input$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function1;ILjava/lang/Object;)V",
+"input$lambda$45(Landroid/widget/EditText;ILcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;Landroid/content/DialogInterface;I)V",
+"input(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/functions/Function1;)V",
+"lambda$buildDevice$lambda$88$0()Lkotlin/Unit;",
+"loadAuto$lambda$202(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;Ljava/lang/String;)Lkotlin/Unit;",
+"loadAuto()V",
+"loadForkFixes$lambda$238$lambda$237(Landroid/widget/LinearLayout;Ljava/util/List;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"loadForkFixes$lambda$238(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/widget/LinearLayout;)V",
+"loadForkFixes(Landroid/widget/LinearLayout;)V",
+"locked(Ljava/lang/String;)Z",
+"multi$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V",
+"multi$lambda$23()Z",
+"multi$lambda$29$lambda$28$lambda$27(Lkotlin/jvm/functions/Function1;ILandroid/view/View;)V",
+"multi$lambda$32(Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/util/List;)Lkotlin/Unit;",
+"multi(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V",
+"note(Ljava/lang/String;)V",
+"noteView(Ljava/lang/String;)Landroid/widget/TextView;",
+"onAttachedToWindow()V",
+"onDetachedFromWindow()V",
+"onTick$lambda$50(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"onTick$lambda$51(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"onTick()V",
+"onroad()Z",
+"p(Ljava/lang/String;)Z",
+"pStr(Ljava/lang/String;)Ljava/lang/String;",
+"refresh$default(Lcom/starpilot/starview/DevicePanel;ZILjava/lang/Object;)V",
+"refresh(Z)V",
+"scan$lambda$127$lambda$123$lambda$122$lambda$121$lambda$120(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"scan$lambda$127$lambda$123$lambda$122$lambda$121(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)Lkotlin/Unit;",
+"scan$lambda$127$lambda$123$lambda$122(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/view/View;)V",
+"scan$lambda$127$lambda$125$lambda$124(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZZLandroid/view/View;)V",
+"scan$lambda$127(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"scan(Z)V",
+"setParam$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/Object;ZLkotlin/jvm/functions/Function1;ILjava/lang/Object;)V",
+"setParam$lambda$41(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"setParam(Ljava/lang/String;Ljava/lang/Object;ZLkotlin/jvm/functions/Function1;)V",
+"showDriverCamera$lambda$112$lambda$111(Landroid/widget/TextView;Ljava/lang/String;)V",
+"showDriverCamera$lambda$112(Lcom/starpilot/starview/DevicePanel;Landroid/widget/TextView;Ljava/lang/String;)Lkotlin/Unit;",
+"showDriverCamera$lambda$113(II)Lkotlin/Unit;",
+"showDriverCamera()V",
+"showQr(Ljava/lang/String;Ljava/lang/String;)V",
+"startFastUpdate$lambda$203(Lcom/starpilot/starview/DevicePanel;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"startFastUpdate$lambda$205(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"startFastUpdate()V",
+"text$lambda$22(Landroid/widget/TextView;Lkotlin/jvm/functions/Function0;)Lkotlin/Unit;",
+"text(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V",
+"titleBlock(Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;",
+"toast(Ljava/lang/String;)V",
+"toggle$default(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)Landroid/widget/LinearLayout;",
+"toggle$lambda$11(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function2;Landroid/widget/Switch;Landroid/widget/CompoundButton;Z)V",
+"toggle$lambda$12(Lcom/starpilot/starview/DevicePanel;Landroid/widget/Switch;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;)Lkotlin/Unit;",
+"toggle$lambda$8()Z",
+"toggle$lambda$9()Z",
+"toggle(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)Landroid/widget/LinearLayout;"
+]
+},
+"com/starpilot/starview/DevicePanel$$ExternalSyntheticLambda0": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$1": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$10": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$text_u24lambda_u2421:Landroid/widget/TextView;",
+"val$value:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/TextView;Lkotlin/jvm/functions/Function0;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$100": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$101": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$102": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$103": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$104": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$105": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$106": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$107": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$108": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$109": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$11": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$110": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$111": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$112": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$113": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$114": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$115": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$116": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$117": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$118": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$119": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$12": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$index$iv$iv$f:I",
+"val$onSelect:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;I)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$120": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$121": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$122": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$123": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$124": {
+"f": [
+"val$downloads:Lorg/json/JSONArray;"
+],
+"m": [
+"<init>(Lorg/json/JSONArray;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$125": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$126": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$127": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$128": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$129": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$13": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$btns:Ljava/util/List;",
+"val$enabled:Lkotlin/jvm/functions/Function0;",
+"val$selected:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/util/List;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$130": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$131": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$132": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$133": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$134": {
+"f": [
+"val$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$135": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$136": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$137": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$138": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$139": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$14": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$140": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$141": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$142": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$143": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$144": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$145": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$146": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$147": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$148": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$149": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$15": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$onLeft:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$150": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$151": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$152": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$153": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$154": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$155": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$156": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$157": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$158": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$159": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$16": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$onRight:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$160": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$161": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$162": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$163": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$164": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$165": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$166": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$167": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$168": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$169": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$17": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$dual_u24lambda_u2438:Landroid/widget/Button;",
+"val$rightVisible:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/Button;Lkotlin/jvm/functions/Function0;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$170": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$171": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$172": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$173": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$174": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$175": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$176": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$box:Landroid/widget/LinearLayout;",
+"val$h:Ljava/lang/String;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Landroid/widget/LinearLayout;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$177": {
+"f": [
+"val$$box:Landroid/widget/LinearLayout;",
+"val$list$f:Ljava/util/List;",
+"val$md:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Landroid/widget/LinearLayout;Ljava/util/List;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$18": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$then:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$19": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$then:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$2": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$20": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$onYes:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/DevicePanel$21": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$input_u24lambda_u2444:Landroid/widget/EditText;",
+"val$minLen:I",
+"val$onDone:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/EditText;ILkotlin/jvm/functions/Function1;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/DevicePanel$22": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$onPick:Lkotlin/jvm/functions/Function1;",
+"val$options:Ljava/util/List;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function1;Ljava/util/List;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/DevicePanel$23": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$24": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$25": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$26": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$27": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$28": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$29": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$3": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$toggle_u24lambda_u2410:Landroid/widget/Switch;",
+"val$onChange:Lkotlin/jvm/functions/Function2;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function2;Landroid/widget/Switch;)V",
+"onCheckedChanged(Landroid/widget/CompoundButton;Z)V"
+]
+},
+"com/starpilot/starview/DevicePanel$30": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$31": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$32": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$33": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$34": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$35": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$36": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$37": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$38": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$39": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$4": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$toggle_u24lambda_u2410:Landroid/widget/Switch;",
+"val$descFn:Lkotlin/jvm/functions/Function0;",
+"val$enabled:Lkotlin/jvm/functions/Function0;",
+"val$get:Lkotlin/jvm/functions/Function0;",
+"val$row:Landroid/widget/LinearLayout;",
+"val$tb:Landroid/widget/LinearLayout;",
+"val$visible:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/Switch;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$40": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$41": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$42": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$43": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$44": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$45": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$46": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$47": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$48": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$49": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$5": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$50": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$51": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$52": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$53": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$54": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$55": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$56": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$57": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$58": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$59": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$6": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$60": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$61": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$62": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$63": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$64": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$65": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$66": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$67": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$68": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$69": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$7": {
+"f": [],
+"m": [
+"<init>()V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$70": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$71": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$72": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$73": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$74": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$75": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$76": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$77": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$78": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$showDriverCamera_u24lambda_u24109:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/TextView;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$79": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$8": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$onClick:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$80": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$h:Ljava/lang/String;",
+"val$vc:Lcom/starpilot/starview/VideoClient;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/VideoClient;Ljava/lang/String;)V",
+"surfaceChanged(Landroid/view/SurfaceHolder;III)V",
+"surfaceCreated(Landroid/view/SurfaceHolder;)V",
+"surfaceDestroyed(Landroid/view/SurfaceHolder;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$81": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$vc:Lcom/starpilot/starview/VideoClient;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/VideoClient;)V",
+"onDismiss(Landroid/content/DialogInterface;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$82": {
+"f": [
+"val$$status:Landroid/widget/TextView;",
+"val$s:Ljava/lang/String;"
+],
+"m": [
+"<init>(Landroid/widget/TextView;Ljava/lang/String;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$83": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$84": {
+"f": [
+"val$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$85": {
+"f": [
+"val$saved:Z",
+"val$sec:Z",
+"val$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;ZZ)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$86": {
+"f": [
+"val$$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$87": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$88": {
+"f": [
+"val$$hidden:Z",
+"val$$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Z)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$89": {
+"f": [
+"val$$hidden:Z",
+"val$$ssid:Ljava/lang/String;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Z)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$9": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$$this$button_u24lambda_u2416:Landroid/widget/TextView;",
+"val$$this$button_u24lambda_u2418:Landroid/widget/Button;",
+"val$descFn:Lkotlin/jvm/functions/Function0;",
+"val$enabled:Lkotlin/jvm/functions/Function0;",
+"val$label:Lkotlin/jvm/functions/Function0;",
+"val$row:Landroid/widget/LinearLayout;",
+"val$tb:Landroid/widget/LinearLayout;",
+"val$value:Lkotlin/jvm/functions/Function0;",
+"val$visible:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Landroid/widget/Button;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$90": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;",
+"val$hidden:Z",
+"val$ssid:Ljava/lang/String;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;Z)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$91": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/DevicePanel$92": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$93": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$94": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$95": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$96": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$97": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$98": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$99": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$fastPoll$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel;)V",
+"run$lambda$1$lambda$0(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V",
+"run$lambda$1(Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"run$lambda$4$lambda$3(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V",
+"run$lambda$4(Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$fastPoll$1$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel$fastPoll$1;",
+"val$devicePanel:Lcom/starpilot/starview/DevicePanel;",
+"val$h:Ljava/lang/String;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lcom/starpilot/starview/DevicePanel;Ljava/lang/String;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$fastPoll$1$2": {
+"f": [
+"this$0:Lcom/starpilot/starview/DevicePanel$fastPoll$1;",
+"val$devicePanel2:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/DevicePanel$fastPoll$1;Lcom/starpilot/starview/DevicePanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/DevicePanel$fastPoll$1$3": {
+"f": [
+"val$$again:Lcom/starpilot/starview/DevicePanel$fastPoll$1;",
+"val$r:Lorg/json/JSONObject;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/DevicePanel$fastPoll$1$4": {
+"f": [
+"val$st:Lorg/json/JSONObject;",
+"val$this$0:Lcom/starpilot/starview/DevicePanel$fastPoll$1;",
+"val$this$1:Lcom/starpilot/starview/DevicePanel;"
+],
+"m": [
+"<init>(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V",
+"run()V"
+]
+},
 "com/starpilot/starview/FastUpdate": {
 "f": [
 "INSTANCE:Lcom/starpilot/starview/FastUpdate;",
@@ -3230,6 +5528,116 @@
 "m": [
 "<clinit>()V",
 "<init>(Lcom/starpilot/starview/GalaxySettingsView;)V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool": {
+"f": [
+"INSTANCE:Lcom/starpilot/starview/GalaxyWebPool;",
+"QUIET:Ljava/lang/String;",
+"lastPath:Ljava/lang/String;",
+"loadedHost:Ljava/lang/String;",
+"main:Landroid/os/Handler;",
+"pendingPath:Ljava/lang/String;",
+"ready:Z",
+"waiting:Ljava/util/ArrayList;",
+"web:Landroid/webkit/WebView;",
+"wrapper:Landroid/content/MutableContextWrapper;"
+],
+"m": [
+"-$$Nest$sfgetloadedHost()Ljava/lang/String;",
+"-$$Nest$sfputready(Z)V",
+"<clinit>()V",
+"<init>()V",
+"base(Ljava/lang/String;)Ljava/lang/String;",
+"download(Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+"get$lambda$4$lambda$2$lambda$1(Lcom/starpilot/starview/GalaxyWebPool;Landroid/webkit/WebView;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V",
+"get(Landroid/content/Context;Ljava/lang/String;)Landroid/webkit/WebView;",
+"getCSS()Ljava/lang/String;",
+"getReady()Z",
+"getWeb()Landroid/webkit/WebView;",
+"go(Ljava/lang/String;)V",
+"hex(I)Ljava/lang/String;",
+"inject(Landroid/webkit/WebView;)V",
+"park()V",
+"pollReady$lambda$11$lambda$10(Landroid/webkit/WebView;I)V",
+"pollReady$lambda$11(ILandroid/webkit/WebView;Ljava/lang/String;)V",
+"pollReady(Landroid/webkit/WebView;I)V",
+"reload()V",
+"warm(Landroid/content/Context;Ljava/lang/String;)V",
+"whenReady(Lkotlin/jvm/functions/Function0;)V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/GalaxyWebPool;",
+"val$$this$get_u24lambda_u244_u24lambda_u242:Landroid/webkit/WebView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyWebPool;Landroid/webkit/WebView;)V",
+"onDownloadStart(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$2": {
+"f": [
+"this$0:Lcom/starpilot/starview/GalaxyWebPool;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyWebPool;)V",
+"onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V",
+"onPageStarted(Landroid/webkit/WebView;Ljava/lang/String;Landroid/graphics/Bitmap;)V",
+"shouldOverrideUrlLoading(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Z"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$3": {
+"f": [
+"this$0:Lcom/starpilot/starview/GalaxyWebPool;",
+"val$tries:I",
+"val$view:Landroid/webkit/WebView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyWebPool;ILandroid/webkit/WebView;)V",
+"onReceiveValue(Ljava/lang/Object;)V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$4": {
+"f": [
+"val$$tries:I",
+"val$$view:Landroid/webkit/WebView;"
+],
+"m": [
+"<init>(Landroid/webkit/WebView;I)V",
+"run()V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$SaveBridge": {
+"f": [
+"ctx:Landroid/content/Context;"
+],
+"m": [
+"<init>(Landroid/content/Context;)V",
+"save$lambda$2(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/String;)V",
+"save$lambda$3(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/Exception;)V",
+"save(Ljava/lang/String;Ljava/lang/String;)V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$SaveBridge$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;",
+"val$name:Ljava/lang/String;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/String;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/GalaxyWebPool$SaveBridge$2": {
+"f": [
+"this$0:Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;",
+"val$e:Ljava/lang/Exception;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyWebPool$SaveBridge;Ljava/lang/Exception;)V",
+"run()V"
 ]
 },
 "com/starpilot/starview/HudEditor": {

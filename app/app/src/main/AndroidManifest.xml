@@ -35,6 +35,11 @@
     android:allowBackup="false">
     <!-- download the QR scanner module at install time, so the first pairing scan opens instantly -->
     <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="barcode_ui" />
+    <!-- 2.98.0: on a phone, StarView draws as on a small tablet (PhoneMode.kt); a tablet is left as it is -->
+    <provider
+      android:name=".PhoneMode$Init"
+      android:authorities="${applicationId}.phonemode"
+      android:exported="false" />
     <activity
       android:name=".MainActivity"
       android:exported="true"
