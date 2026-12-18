@@ -90,6 +90,11 @@ class UiSettings(ctx: Context) {
       Item("stats", "Diagnostics panel", false, "Camera")
     )
     private val DEFAULTS = ITEMS.associate { it.key to it.def }
+
+    /** 2.98.0: a switch set in memory only, never saved (ReplayExport's video of the tablet's screen leaves pieces out
+     *  while it records and puts each back after; a restart reads the saved ones). */
+    @JvmStatic
+    fun hybHold(key: String, v: Boolean) { SHARED[key] = v }
   }
 
   private val prefs: SharedPreferences = ctx.getSharedPreferences("starview_ui", Context.MODE_PRIVATE)

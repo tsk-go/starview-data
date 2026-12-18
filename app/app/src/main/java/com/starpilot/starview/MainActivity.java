@@ -7710,6 +7710,25 @@ public final class MainActivity extends AppCompatActivity {
         hybSignTick();
         hybSceneTick();
         TorqueHistory.tick(this.telemetry);   // 2.97.0: the torque history (a tap on the wheel shows it)
+        ReplayExport.tick(this);              // 2.98.0: videos with a screen on them, from the replay
+    }
+
+    /** 2.98.0: the screen editor's layout, for ReplayExport (its widgets, and the road arrow's switch). */
+    final HudLayout hybHud() {
+        return this.hud;
+    }
+
+    /** 2.98.0: for ReplayExport (private in 2.84.1's code): the replay bar, the tablet's switches, a tick now. */
+    final ReplayBar hybReplayBar() {
+        return this.replayBar;
+    }
+
+    final UiSettings hybSettings() {
+        return this.settings;
+    }
+
+    final void hybTickNow() {
+        uiTickNow();
     }
 
     /** 2.87.0: the new Scene view (LaneSceneView, Settings "Scene: new style", on by default) in place of the old 3D one:

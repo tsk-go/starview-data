@@ -10,6 +10,7 @@
   <!-- LinkService keeps the comma link alive in the background -->
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
   <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
   <!-- comma GPS -> tablet: StarView acts as the mock location app (GpsBridge) -->
@@ -85,6 +86,10 @@
       </intent-filter>
     </activity>
     <service android:name=".LinkService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+    <!-- 2.98.0: the tablet's screen recorded for a video export (ExportRecord.kt) -->
+    <service android:name=".ExportRecordService" android:exported="false" android:foregroundServiceType="mediaProjection" />
+    <activity android:name=".ExportRecordActivity" android:exported="false" android:excludeFromRecents="true"
+      android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     <activity android:name=".FilesActivity" android:exported="false" android:screenOrientation="fullUser" android:theme="@style/Theme.StarView" />
     <activity android:name=".LanePicturesActivity" android:exported="false" android:screenOrientation="fullUser" android:theme="@style/Theme.StarView" />
     <activity android:name=".SensorsActivity" android:exported="false" android:screenOrientation="fullUser" android:theme="@style/Theme.StarView" />
