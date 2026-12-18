@@ -518,6 +518,36 @@ m.insert_before('const-string v5, "blinker_turn"',
 m.replace_line("sget-boolean v3, Lcom/starpilot/starview/BlinkerTurn;->mapped:Z",
                [f"invoke-static {{}}, {BHOLD}->mappedForNone()Z", "move-result v3"])
 
+# ---------------------------------------------------------------- 2.97.0: End to End always on; the torque history
+TH = "Lcom/starpilot/starview/TorqueHistory;"
+E2E = "Lcom/starpilot/starview/EndToEnd;"
+# the wheel's tap: the torque history instead of the End to End switch (the JSON it built is left unused)
+m = M("MainActivity", "wireControls$lambda$134(Lcom/starpilot/starview/MainActivity;Landroid/view/View;Landroid/view/MotionEvent;)Z")
+m.replace_line("invoke-virtual {v4, v0}, Lcom/starpilot/starview/DataClient;->control(Lorg/json/JSONObject;)V",
+               [f"invoke-static {{p0}}, {TH}->hybWheelTap({MA})V"])
+# voice "experimental" / "chill": no switch, the answer says why
+m = M("MainActivity", "runVoice(Ljava/lang/String;)V")
+for word in ("Chill mode", "Experimental on"):
+  i = m.find(f'const-string v4, "{word}"')
+  j = max(k for k in range(i) if "DataClient;->control(Lorg/json/JSONObject;)V" in m.lines[k])
+  assert i - j < 6, (word, i, j)
+  m.add(j, j + 1, ["    nop\n"])
+  m.replace_line(f'const-string v4, "{word}"', ['const-string v4, "End to End is always on now"'])
+# the Quick menu without its End to End tile
+m = M("QuickPanel", "paint()V")
+m.replace_line("invoke-static {v14}, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;",
+               [f"invoke-static {{v14}}, {E2E}->quickTiles([Landroid/view/View;)Ljava/util/List;"])
+# the parked home screen's mode button hidden right after its click listener is set (v0 = expBtn)
+m = M("OffroadHome", "<init>(Landroid/content/Context;Lcom/starpilot/starview/OffroadHome$Actions;)V")
+k = m.find("invoke-direct {v1, v6}, Lcom/starpilot/starview/OffroadHome$$ExternalSyntheticLambda5;-><init>(Lcom/starpilot/starview/OffroadHome;)V")
+k = next(x for x in range(k, len(m.lines)) if "TextView;->setOnClickListener" in m.lines[x])
+assert m.lines[k].strip().startswith("invoke-virtual {v0, v1}"), m.lines[k]
+m.add(k + 1, k + 1, [f"    invoke-static {{v0}}, {E2E}->hide(Landroid/view/View;)V\n"])
+# the old settings list's mode chooser: nothing to choose
+m = M("CatalogPanel", "buildLongitudinalMode()V")
+m.insert_at_start([f"invoke-static {{}}, {E2E}->modeChooserGone()Z", "move-result v0", "if-eqz v0, :hyb_longmode",
+                   "return-void", ":hyb_longmode"])
+
 # ---------------------------------------------------------------- checks + output
 for m in METHODS:
   for old, new in m.edits:

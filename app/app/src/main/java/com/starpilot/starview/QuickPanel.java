@@ -266,7 +266,7 @@ public final class QuickPanel extends FrameLayout {
                 return paint$lambda$25;
             }
         });
-        List<View> tiles = CollectionsKt.listOf(viewArr);
+        List<View> tiles = EndToEnd.quickTiles(viewArr);   // 2.97.0: no End to End tile (EndToEnd)
         int i3 = 0;
         for (View t : tiles) {
             int i4 = i3;

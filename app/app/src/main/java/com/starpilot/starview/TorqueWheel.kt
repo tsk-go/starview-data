@@ -30,9 +30,10 @@ import kotlin.math.sin
  * A dark steering wheel turns with the steering around a round hub fixed at the centre; the hub's number stays upright.
  * LEDs on the rim, fixed on screen, light from the top toward the side openpilot pushes: blue up to 1500 (stock), amber
  * to 2000, red above - the van's EPS is flashed to 2250. Dim LEDs: what openpilot asked for that the motor is still
- * ramping up to (15 a frame). A white tick: the strongest push of the last 5 s. Small marks at 1500 and 2000. The outer
- * ring is the mode colour the wheel button's circle had (green engaged, teal Always On Lateral, orange experimental,
- * red Traffic Mode, purple Switchback).
+ * ramping up to (15 a frame). A white tick: the strongest push of the last 5 s. Small marks at 1500 and 2000. 2.97.0: no
+ * ring around it (owner, Dec 17: "remove the border around the steering wheel"; it was the mode colour, and with End to
+ * End always on it was always orange), and a tap opens the torque history (TorqueHistory) instead of the old End to End
+ * switch.
  *
  * The numbers: carOutput.actuatorsOutput.torque x 1500 is the command the comma sends (the scale stays 1500 = 1.0),
  * carControl.actuators.torque x 1500 the one asked for. The full scale is the comma's "epsMax" (openpilot patch 101: the
@@ -199,13 +200,11 @@ class TorqueWheelPaint {
     val hub = 27f * k
     val max = w.max.toFloat()
 
-    // the frame: dark, the mode colour around it
+    // the frame: a dark disc, no ring (2.97.0)
     fill.shader = null; fill.style = Paint.Style.FILL
     fill.color = Color.argb(if (w.pressed) 205 else 158, 0, 0, 0)
     c.drawCircle(cx, cy, 80f * k, fill)
     line.strokeCap = Paint.Cap.BUTT
-    if (w.mode != null) { line.color = w.mode; line.strokeWidth = 3.2f * k } else { line.color = Color.argb(46, 255, 255, 255); line.strokeWidth = k }
-    c.drawCircle(cx, cy, 80f * k - line.strokeWidth / 2, line)
 
     // the wheel: turns with the steering around the centre
     c.save()

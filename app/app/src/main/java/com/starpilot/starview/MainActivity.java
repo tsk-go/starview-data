@@ -2948,7 +2948,7 @@ public final class MainActivity extends AppCompatActivity {
                     var7 = (DataClient)var4;
                 }
 
-                var7.control(new JSONObject(MapsKt.mapOf(TuplesKt.to("action", "exp_toggle"))));
+                TorqueHistory.hybWheelTap(var0);   // 2.97.0: was the End to End switch (EndToEnd)
             case 2:
             default:
                 break;
@@ -6047,28 +6047,9 @@ public final class MainActivity extends AppCompatActivity {
         DataClient dataClient2 = null;
         switch (WhenMappings.$EnumSwitchMapping$0[parse.getKind().ordinal()]) {
             case 1:
-                if (!pBool) {
-                    DataClient dataClient3 = this.data;
-                    if (dataClient3 == null) {
-                        Intrinsics.throwUninitializedPropertyAccessException("data");
-                    } else {
-                        dataClient = dataClient3;
-                    }
-                    dataClient.control(new JSONObject(MapsKt.mapOf(TuplesKt.to("action", "exp_toggle"))));
-                }
-                str = "Experimental on";
-                break;
             case 2:
-                if (pBool) {
-                    DataClient dataClient4 = this.data;
-                    if (dataClient4 == null) {
-                        Intrinsics.throwUninitializedPropertyAccessException("data");
-                    } else {
-                        dataClient2 = dataClient4;
-                    }
-                    dataClient2.control(new JSONObject(MapsKt.mapOf(TuplesKt.to("action", "exp_toggle"))));
-                }
-                str = "Chill mode";
+                // 2.97.0: "experimental" / "chill" - StarPilot has no mode switch any more (EndToEnd)
+                str = EndToEnd.ALWAYS;
                 break;
             case 3:
                 if (!getMapOpen()) {
@@ -7728,6 +7709,7 @@ public final class MainActivity extends AppCompatActivity {
         hybMapTick();
         hybSignTick();
         hybSceneTick();
+        TorqueHistory.tick(this.telemetry);   // 2.97.0: the torque history (a tap on the wheel shows it)
     }
 
     /** 2.87.0: the new Scene view (LaneSceneView, Settings "Scene: new style", on by default) in place of the old 3D one:

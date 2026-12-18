@@ -3,6 +3,21 @@
 "a|com/starpilot/starview/BlinkerTurn|corners(Ljava/util/List;Lcom/starpilot/starview/OsmRoads$Way;DDDI)Ljava/util/List;": "5b96f6ba3c50",
 "a|com/starpilot/starview/Bookmarks|export(Landroid/content/Context;Z)Lkotlin/Pair;": "6ae6ea57cad1",
 "a|com/starpilot/starview/Bookmarks|list(Landroid/content/Context;)Ljava/util/List;": "8363ec5e11ed",
+"a|com/starpilot/starview/CatalogPanel|addColor$lambda$70$lambda$69(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;Landroid/view/View;)V": "4d431d87ef8a",
+"a|com/starpilot/starview/CatalogPanel|addColor(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "f6631688db4a",
+"a|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$51(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;I)Lkotlin/Unit;": "acd44309696d",
+"a|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$55(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/functions/Function1;)Lkotlin/Unit;": "9e8c36ee7672",
+"a|com/starpilot/starview/CatalogPanel|addLink(Ljava/lang/String;Ljava/lang/String;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;)V": "1ae3565caf37",
+"a|com/starpilot/starview/CatalogPanel|addNumeric$lambda$41(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)V": "46834b77a6a7",
+"a|com/starpilot/starview/CatalogPanel|addNumeric$write(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;D)V": "edc5c870ff18",
+"a|com/starpilot/starview/CatalogPanel|addNumeric(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "205756a03700",
+"a|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$25$lambda$23(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "9b4f5f00cd88",
+"a|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$25(Lcom/starpilot/starview/GalaxyApi$Param;Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;": "b3cfef30b2e5",
+"a|com/starpilot/starview/CatalogPanel|addToggle$lambda$31(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/CompoundButton;Z)V": "d1a8e8d9da01",
+"a|com/starpilot/starview/CatalogPanel|addToggle(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "ade76eed76ea",
+"a|com/starpilot/starview/CatalogPanel|build$lambda$15(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/CompoundButton;Z)V": "bc9675286095",
+"a|com/starpilot/starview/CatalogPanel|build()V": "5d4f08606365",
+"a|com/starpilot/starview/CatalogPanel|buildLongitudinalMode()V": "3a92b07e39b6",
 "a|com/starpilot/starview/GalaxySettingsView|<init>(Landroid/content/Context;Lcom/starpilot/starview/CarUi;Lcom/starpilot/starview/GalaxySettingsView$Root;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;)V": "2e009f2d4ff1",
 "a|com/starpilot/starview/GalaxySettingsView|actionRow(Lcom/starpilot/starview/GalaxyRow;)V": "16b7418e0520",
 "a|com/starpilot/starview/GalaxySettingsView|backBar()V": "82bbdc291165",
@@ -96,6 +111,11 @@
 "a|com/starpilot/starview/MapPane|tick(J)V": "ffe92a2a2f67",
 "a|com/starpilot/starview/MapPane|tiles$lambda$1(Lcom/starpilot/starview/MapPane;)Lkotlin/Unit;": "8f25597e383c",
 "a|com/starpilot/starview/MapPane|toggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)Landroid/view/View;": "87d7e97c296b",
+"a|com/starpilot/starview/OffroadHome|alerts(Lcom/starpilot/starview/Telemetry;)Ljava/util/List;": "c65b27e64dd6",
+"a|com/starpilot/starview/OffroadHome|toggleExperimental()V": "8bde35ecbb6e",
+"a|com/starpilot/starview/QuickPanel|paint()V": "ce1ad9bd9009",
+"a|com/starpilot/starview/QuickPanel|tile$lambda$13$lambda$12(Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lcom/starpilot/starview/QuickPanel;Landroid/view/View;)V": "aa81b574cbc6",
+"a|com/starpilot/starview/QuickPanel|tile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function0;)Landroid/view/View;": "698f1cdc88ff",
 "a|com/starpilot/starview/SettingsActivity$tabletStoragePage$poll$1|run$lambda$1(Ljava/lang/String;Lcom/starpilot/starview/SettingsActivity;Landroid/widget/ScrollView;Lkotlin/jvm/internal/Ref$BooleanRef;Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$BooleanRef;)V": "6ae8fcff9f5f",
 "a|com/starpilot/starview/SettingsActivity$tabletStoragePage$poll$1|run()V": "769d45c95baf",
 "a|com/starpilot/starview/SettingsActivity|<init>()V": "6033b3ff7a76",
@@ -191,6 +211,10 @@
 "a|com/starpilot/starview/VoiceNote|start$lambda$2$lambda$1(Lcom/starpilot/starview/VoiceNote;)V": "7416cc634588",
 "a|com/starpilot/starview/VoiceNote|start$lambda$2(Ljava/io/File;Lcom/starpilot/starview/VoiceNote;Landroid/media/AudioRecord;I)V": "a02e28b31b2a",
 "a|com/starpilot/starview/VoiceNote|start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": "6bfa924c8711",
+"l|com/starpilot/starview/OffroadHome|41$lambda(": "2fb24961fe4d",
+"l|com/starpilot/starview/OffroadHome|53$lambda$51$lambda(": "d76674760b9f",
+"l|com/starpilot/starview/OffroadHome|62$lambda(": "aa9164f3a2ee",
+"l|com/starpilot/starview/QuickPanel|5$lambda(": "1e02127b2cbd",
 "m|com/starpilot/starview/BlinkerTurn$Corner|<init>(DDDILjava/lang/String;)V": "371a2a79dd97",
 "m|com/starpilot/starview/BlinkerTurn$Corner|getAhead()D": "54f24e48a386",
 "m|com/starpilot/starview/BlinkerTurn$Corner|getE()D": "b231afeae973",
@@ -236,6 +260,88 @@
 "m|com/starpilot/starview/Bookmarks|tail(Ljava/io/File;I)Lorg/json/JSONArray;": "be52feac41e7",
 "m|com/starpilot/starview/Bookmarks|update(Lcom/starpilot/starview/Bookmarks$Item;Lkotlin/jvm/functions/Function1;)V": "aca8e59d31aa",
 "m|com/starpilot/starview/Bookmarks|write(Ljava/io/File;Lorg/json/JSONObject;)V": "390d3dd3ff1e",
+"m|com/starpilot/starview/CatalogPanel$Companion|<init>()V": "7bc70f2043bb",
+"m|com/starpilot/starview/CatalogPanel$Companion|<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V": "e06221460bc1",
+"m|com/starpilot/starview/CatalogPanel$Num|<init>(DDDILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V": "9cafb365eda1",
+"m|com/starpilot/starview/CatalogPanel$Num|getDesc()Ljava/lang/String;": "363140dbb089",
+"m|com/starpilot/starview/CatalogPanel$Num|getLabel()Ljava/lang/String;": "d08665b9495c",
+"m|com/starpilot/starview/CatalogPanel$Num|getMax()D": "d3abbde93e54",
+"m|com/starpilot/starview/CatalogPanel$Num|getMin()D": "6d541799bf17",
+"m|com/starpilot/starview/CatalogPanel$Num|getPrecision()I": "fabd17302fa7",
+"m|com/starpilot/starview/CatalogPanel$Num|getStep()D": "681e0de221cd",
+"m|com/starpilot/starview/CatalogPanel$Num|getUnit()Ljava/lang/String;": "f84982210bac",
+"m|com/starpilot/starview/CatalogPanel$Row|<init>(Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;ILkotlin/jvm/functions/Function0;)V": "26ce0616d344",
+"m|com/starpilot/starview/CatalogPanel$Row|getDepth()I": "72a68a0d0699",
+"m|com/starpilot/starview/CatalogPanel$Row|getP()Lcom/starpilot/starview/GalaxyApi$Param;": "d9a6ba7ef929",
+"m|com/starpilot/starview/CatalogPanel$Row|getSync()Lkotlin/jvm/functions/Function0;": "6b979f31d311",
+"m|com/starpilot/starview/CatalogPanel$Row|getView()Landroid/view/View;": "ca34d5cb928b",
+"m|com/starpilot/starview/CatalogPanel|<clinit>()V": "a79e982ad601",
+"m|com/starpilot/starview/CatalogPanel|<init>(Landroid/app/Activity;Lcom/starpilot/starview/GalaxyApi;Ljava/util/List;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)V": "2f22770b90b0",
+"m|com/starpilot/starview/CatalogPanel|<init>(Landroid/app/Activity;Lcom/starpilot/starview/GalaxyApi;Ljava/util/List;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V": "d58da3f8b220",
+"m|com/starpilot/starview/CatalogPanel|addColor$lambda$70$lambda$69$lambda$68(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "c5d8510b7b3e",
+"m|com/starpilot/starview/CatalogPanel|addColor$lambda$70$lambda$69(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;Landroid/view/View;)V": "ee66e105edeb",
+"m|com/starpilot/starview/CatalogPanel|addColor$lambda$72(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Ljava/util/ArrayList;Ljava/util/List;Landroid/widget/TextView;)Lkotlin/Unit;": "2a7fc66adeea",
+"m|com/starpilot/starview/CatalogPanel|addColor(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "72678f796c67",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$lambda$64$lambda$62$lambda$60(Lcom/starpilot/starview/CatalogPanel;Lkotlin/text/MatchResult;)Ljava/lang/CharSequence;": "49dc55c0daac",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$lambda$64$lambda$62$lambda$61(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/util/List;)Lkotlin/Unit;": "0d2694a31128",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$lambda$64(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$IntRef;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;)Lkotlin/Unit;": "a96307da1428",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$51$lambda$50(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "24b7a7d3deb4",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$51(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;I)Lkotlin/Unit;": "60a270f6ea70",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$55$lambda$54(Lkotlin/jvm/functions/Function1;Landroid/content/DialogInterface;I)V": "727b02ba63bc",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$55(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/functions/Function1;)Lkotlin/Unit;": "ab4a37dff13e",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild$lambda$59(Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;I)Lkotlin/Unit;": "2375b39f9064",
+"m|com/starpilot/starview/CatalogPanel|addDropdown$rebuild(Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V": "058f907f974f",
+"m|com/starpilot/starview/CatalogPanel|addDropdown(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "b49402936780",
+"m|com/starpilot/starview/CatalogPanel|addLink$lambda$16(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "bd8fa3c1f469",
+"m|com/starpilot/starview/CatalogPanel|addLink$lambda$17(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "5dda6b69160a",
+"m|com/starpilot/starview/CatalogPanel|addLink(Ljava/lang/String;Ljava/lang/String;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;)V": "00ac8ac6f099",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$cur(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)D": "7de7403abcc8",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$guard(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Z": "cbfdaf693a60",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$35(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "67a56efe844f",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$37(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "c4eec117e21f",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$41$lambda$40(Landroid/widget/EditText;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/content/DialogInterface;I)V": "08a26ab9c229",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$41(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)V": "91c332ede7a2",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$42(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)Z": "1127d16a67d6",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$43(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)Z": "2cd5ad269cc2",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$lambda$47(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)Lkotlin/Unit;": "2262b3df44b3",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$write$lambda$34(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "65c38b1c70bd",
+"m|com/starpilot/starview/CatalogPanel|addNumeric$write(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;D)V": "4c91e186559d",
+"m|com/starpilot/starview/CatalogPanel|addNumeric(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "dfe96dd32102",
+"m|com/starpilot/starview/CatalogPanel|addRow(Lcom/starpilot/starview/GalaxyApi$Param;)V": "57a16be1d012",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$18(Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;": "39e5a53c0291",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$19(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "c231ad5376ba",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$20(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)Lkotlin/Unit;": "9c5fc9f184c3",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$25$lambda$23$lambda$22(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;Lorg/json/JSONObject;)Lkotlin/Unit;": "f1597dcbeff3",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$25$lambda$23(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;": "232150409dff",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$25(Lcom/starpilot/starview/GalaxyApi$Param;Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;": "4be10ea4d07b",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$26(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)Lkotlin/Unit;": "10c7a0519d3b",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe$lambda$27(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)Lkotlin/Unit;": "f32f7690a02b",
+"m|com/starpilot/starview/CatalogPanel|addRowUnsafe(Lcom/starpilot/starview/GalaxyApi$Param;)V": "cf17dcafbb3f",
+"m|com/starpilot/starview/CatalogPanel|addToggle$lambda$31$lambda$29(Lcom/starpilot/starview/CatalogPanel;ZLorg/json/JSONObject;)Lkotlin/Unit;": "b581c0e8bf38",
+"m|com/starpilot/starview/CatalogPanel|addToggle$lambda$31$lambda$30(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "52a0cafbddbc",
+"m|com/starpilot/starview/CatalogPanel|addToggle$lambda$31(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/CompoundButton;Z)V": "f051c19be3e9",
+"m|com/starpilot/starview/CatalogPanel|addToggle$lambda$32(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/TextView;)Lkotlin/Unit;": "b4479f4ae215",
+"m|com/starpilot/starview/CatalogPanel|addToggle(Lcom/starpilot/starview/GalaxyApi$Param;I)V": "e8992aebcb0f",
+"m|com/starpilot/starview/CatalogPanel|build$lambda$15$lambda$14(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "ef52478264fa",
+"m|com/starpilot/starview/CatalogPanel|build$lambda$15(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/CompoundButton;Z)V": "7d0024d58938",
+"m|com/starpilot/starview/CatalogPanel|build$tree(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)V": "f771192670a7",
+"m|com/starpilot/starview/CatalogPanel|build()V": "0ea23896f26f",
+"m|com/starpilot/starview/CatalogPanel|buildLongitudinalMode$lambda$75$lambda$74(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;": "11b2ca1100c9",
+"m|com/starpilot/starview/CatalogPanel|buildLongitudinalMode$lambda$75(Lcom/starpilot/starview/CatalogPanel;I)Lkotlin/Unit;": "f85302e542f0",
+"m|com/starpilot/starview/CatalogPanel|buildLongitudinalMode$lambda$76(Lkotlin/jvm/functions/Function1;Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;": "13dc77f5f000",
+"m|com/starpilot/starview/CatalogPanel|buildLongitudinalMode()V": "e0083a4c5f78",
+"m|com/starpilot/starview/CatalogPanel|depthOf(Lcom/starpilot/starview/GalaxyApi$Param;)I": "9e0957420dcf",
+"m|com/starpilot/starview/CatalogPanel|fmt(DLcom/starpilot/starview/CatalogPanel$Num;)Ljava/lang/String;": "e3244194187b",
+"m|com/starpilot/starview/CatalogPanel|getNeedsOffroad()Z": "0c2692532f14",
+"m|com/starpilot/starview/CatalogPanel|lock(Landroid/view/View;Landroid/widget/TextView;Lcom/starpilot/starview/GalaxyApi$Param;)V": "51bc6a932968",
+"m|com/starpilot/starview/CatalogPanel|lockReason(Lcom/starpilot/starview/GalaxyApi$Param;)Ljava/lang/String;": "561402102e86",
+"m|com/starpilot/starview/CatalogPanel|numeric(Lcom/starpilot/starview/GalaxyApi$Param;)Lcom/starpilot/starview/CatalogPanel$Num;": "843a26d64941",
+"m|com/starpilot/starview/CatalogPanel|onTick()V": "99bbf1ee550b",
+"m|com/starpilot/starview/CatalogPanel|syncAll()V": "eaa5cbf65639",
+"m|com/starpilot/starview/CatalogPanel|tierVisible(Lcom/starpilot/starview/GalaxyApi$Param;)Z": "7a722d9c7116",
+"m|com/starpilot/starview/CatalogPanel|toast(Ljava/lang/String;)V": "1bce078cb52d",
+"m|com/starpilot/starview/CatalogPanel|value()Landroid/widget/TextView;": "f6406f7efe1c",
+"m|com/starpilot/starview/CatalogPanel|visible(Lcom/starpilot/starview/GalaxyApi$Param;)Z": "0932fd09521d",
 "m|com/starpilot/starview/FastUpdate|<clinit>()V": "ad1063be47d1",
 "m|com/starpilot/starview/FastUpdate|<init>()V": "7bc70f2043bb",
 "m|com/starpilot/starview/FastUpdate|from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": "792cfe16a79c",
@@ -1065,6 +1171,67 @@
 "m|com/starpilot/starview/MapPane|toast(Ljava/lang/String;)V": "14a1a422b72c",
 "m|com/starpilot/starview/MapPane|toggleRow$lambda$150$lambda$149(Lkotlin/jvm/functions/Function1;Landroid/widget/CompoundButton;Z)V": "d87bc72d1116",
 "m|com/starpilot/starview/MapPane|toggleRow(Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)Landroid/view/View;": "9e947caadd1b",
+"m|com/starpilot/starview/OffroadHome$Actions|control(Lorg/json/JSONObject;)V": "5bd6db1d04ba",
+"m|com/starpilot/starview/OffroadHome$Actions|openFiles()V": "0b1e989abece",
+"m|com/starpilot/starview/OffroadHome$Actions|openSettings(Ljava/lang/String;)V": "4494ef748aed",
+"m|com/starpilot/starview/OffroadHome$Actions|openTerminal()V": "c68f55e2e316",
+"m|com/starpilot/starview/OffroadHome$Alert|<init>(Ljava/lang/String;I)V": "bb73f6cf5e65",
+"m|com/starpilot/starview/OffroadHome$Alert|copy$default(Lcom/starpilot/starview/OffroadHome$Alert;Ljava/lang/String;IILjava/lang/Object;)Lcom/starpilot/starview/OffroadHome$Alert;": "fe2a1f5abdab",
+"m|com/starpilot/starview/OffroadHome$Alert|copy(Ljava/lang/String;I)Lcom/starpilot/starview/OffroadHome$Alert;": "d595506c6419",
+"m|com/starpilot/starview/OffroadHome$Alert|equals(Ljava/lang/Object;)Z": "8888b71b6bd1",
+"m|com/starpilot/starview/OffroadHome$Alert|getSeverity()I": "cc7e2192b175",
+"m|com/starpilot/starview/OffroadHome$Alert|getText()Ljava/lang/String;": "905bbb104a58",
+"m|com/starpilot/starview/OffroadHome$Alert|hashCode()I": "c2ab8705ccba",
+"m|com/starpilot/starview/OffroadHome$Alert|toString()Ljava/lang/String;": "a46e3dd0d1ac",
+"m|com/starpilot/starview/OffroadHome$Companion|<init>()V": "7bc70f2043bb",
+"m|com/starpilot/starview/OffroadHome$Companion|<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V": "211679cce307",
+"m|com/starpilot/starview/OffroadHome$StatBlock|<init>(Lcom/starpilot/starview/OffroadHome;Ljava/lang/String;I)V": "a88d9a540e0a",
+"m|com/starpilot/starview/OffroadHome$StatBlock|getDist()Landroid/widget/TextView;": "ab13e9a16319",
+"m|com/starpilot/starview/OffroadHome$StatBlock|getDistUnit()Landroid/widget/TextView;": "c753b8ce9058",
+"m|com/starpilot/starview/OffroadHome$StatBlock|getDrives()Landroid/widget/TextView;": "d5d682cf4e30",
+"m|com/starpilot/starview/OffroadHome$StatBlock|getHours()Landroid/widget/TextView;": "6f42506dcacb",
+"m|com/starpilot/starview/OffroadHome$StatBlock|getView()Landroid/widget/LinearLayout;": "2ab102f54bdc",
+"m|com/starpilot/starview/OffroadHome$StatBlock|set(IDDZ)V": "bf2bd362733b",
+"m|com/starpilot/starview/OffroadHome$State|$values()[Lcom/starpilot/starview/OffroadHome$State;": "9ac7efd71bbc",
+"m|com/starpilot/starview/OffroadHome$State|<clinit>()V": "64bff80d5505",
+"m|com/starpilot/starview/OffroadHome$State|<init>(Ljava/lang/String;I)V": "9a1ff94a6977",
+"m|com/starpilot/starview/OffroadHome$State|getEntries()Lkotlin/enums/EnumEntries;": "e741f50d064c",
+"m|com/starpilot/starview/OffroadHome$State|valueOf(Ljava/lang/String;)Lcom/starpilot/starview/OffroadHome$State;": "ad66c819546e",
+"m|com/starpilot/starview/OffroadHome$State|values()[Lcom/starpilot/starview/OffroadHome$State;": "5fa28f260dae",
+"m|com/starpilot/starview/OffroadHome$WhenMappings|<clinit>()V": "cd68a49d2004",
+"m|com/starpilot/starview/OffroadHome$WhenMappings|<init>(Lcom/starpilot/starview/OffroadHome;)V": "0632e8b1c2d9",
+"m|com/starpilot/starview/OffroadHome|<clinit>()V": "bdfb76b12688",
+"m|com/starpilot/starview/OffroadHome|<init>(Landroid/content/Context;Lcom/starpilot/starview/OffroadHome$Actions;)V": "6ec2bb93d2fd",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$22(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V": "ba4b1e759666",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$23(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V": "b13b21e854be",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$32(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V": "5a7cb4566d28",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$34(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V": "b3070c1fa2c8",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$47(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;": "8693726df263",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$48(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;": "482748596101",
+"m|com/starpilot/starview/OffroadHome|_init_$lambda$49(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;": "bf9b1814e831",
+"m|com/starpilot/starview/OffroadHome|alerts(Lcom/starpilot/starview/Telemetry;)Ljava/util/List;": "216cf1240d64",
+"m|com/starpilot/starview/OffroadHome|ambientTick(Lcom/starpilot/starview/Telemetry;)V": "b85798d6a80f",
+"m|com/starpilot/starview/OffroadHome|dispatchTouchEvent(Landroid/view/MotionEvent;)Z": "e79bbb323473",
+"m|com/starpilot/starview/OffroadHome|dp(I)I": "d2b6b69d0cd5",
+"m|com/starpilot/starview/OffroadHome|fmt(D)Ljava/lang/String;": "03e2267b5673",
+"m|com/starpilot/starview/OffroadHome|gb(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;": "68de4bae8f4a",
+"m|com/starpilot/starview/OffroadHome|getStorage()Lorg/json/JSONObject;": "a4225d629039",
+"m|com/starpilot/starview/OffroadHome|jobj(Ljava/lang/Object;)Lorg/json/JSONObject;": "7e2604aadcee",
+"m|com/starpilot/starview/OffroadHome|num(Lorg/json/JSONObject;Ljava/lang/String;)D": "8935f99d7cf6",
+"m|com/starpilot/starview/OffroadHome|paintLastDrive()V": "ca45dc4d310e",
+"m|com/starpilot/starview/OffroadHome|refresh$cloudDist(Lcom/starpilot/starview/OffroadHome;ZDLorg/json/JSONObject;)D": "bcad251bdcb2",
+"m|com/starpilot/starview/OffroadHome|refresh$default(Lcom/starpilot/starview/OffroadHome;Lcom/starpilot/starview/Telemetry;ZILjava/lang/Object;)V": "6b0b3c2efecd",
+"m|com/starpilot/starview/OffroadHome|refresh$lambda$83(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V": "c96c4baaa1fc",
+"m|com/starpilot/starview/OffroadHome|refresh(Lcom/starpilot/starview/Telemetry;Z)V": "9c8b1a251bbd",
+"m|com/starpilot/starview/OffroadHome|rounded$default(Lcom/starpilot/starview/OffroadHome;IIILjava/lang/Object;)Landroid/graphics/drawable/GradientDrawable;": "a4a20960ef1b",
+"m|com/starpilot/starview/OffroadHome|rounded(II)Landroid/graphics/drawable/GradientDrawable;": "f0bc4a1b39f1",
+"m|com/starpilot/starview/OffroadHome|setState(Lcom/starpilot/starview/OffroadHome$State;)V": "0e5dd01eb90b",
+"m|com/starpilot/starview/OffroadHome|setStorage(Lorg/json/JSONObject;)V": "602c43a59948",
+"m|com/starpilot/starview/OffroadHome|toggleExperimental$lambda$86(Lcom/starpilot/starview/OffroadHome;Landroid/content/DialogInterface;I)V": "d38bed02719a",
+"m|com/starpilot/starview/OffroadHome|toggleExperimental()V": "61a89a746d8a",
+"m|com/starpilot/starview/OffroadHome|tv$default(Lcom/starpilot/starview/OffroadHome;FIZILjava/lang/Object;)Landroid/widget/TextView;": "ecd8f016df2c",
+"m|com/starpilot/starview/OffroadHome|tv(FIZ)Landroid/widget/TextView;": "7f7d3d9de4a5",
+"m|com/starpilot/starview/OffroadHome|whenStr(D)Ljava/lang/String;": "8857fa12c687",
 "m|com/starpilot/starview/OverlayView$Companion$cscColor$b$1|<clinit>()V": "889db472ce4d",
 "m|com/starpilot/starview/OverlayView$Companion$cscColor$b$1|<init>()V": "29c3c8621ea3",
 "m|com/starpilot/starview/OverlayView$Companion$cscColor$b$1|invoke(IIF)Ljava/lang/Integer;": "59ca7f46bc30",
@@ -1110,6 +1277,38 @@
 "m|com/starpilot/starview/OverlayView|smallHalfM(FZ)D": "3fd596077045",
 "m|com/starpilot/starview/OverlayView|updateCalibration()Z": "703eb87b2f05",
 "m|com/starpilot/starview/OverlayView|vGradient(Landroid/graphics/RectF;[I[F)Landroid/graphics/Shader;": "cdded6a5827e",
+"m|com/starpilot/starview/QuickPanel$Actions|close()V": "4054c2b49cad",
+"m|com/starpilot/starview/QuickPanel$Actions|door(Ljava/lang/String;)V": "ea36f7aebc08",
+"m|com/starpilot/starview/QuickPanel$Actions|experimental()Z": "deb989c5b0b4",
+"m|com/starpilot/starview/QuickPanel$Actions|focus()Z": "9b46f87d90b0",
+"m|com/starpilot/starview/QuickPanel$Actions|listen()V": "95a82a88ff35",
+"m|com/starpilot/starview/QuickPanel$Actions|mapOpen()Z": "ea3259ff2055",
+"m|com/starpilot/starview/QuickPanel$Actions|personality()I": "0492c727ee23",
+"m|com/starpilot/starview/QuickPanel$Actions|saver()Z": "86e31296ff21",
+"m|com/starpilot/starview/QuickPanel$Actions|sceneOn()Z": "aed4113a829f",
+"m|com/starpilot/starview/QuickPanel$Actions|setPersonality(I)V": "f9229acdd081",
+"m|com/starpilot/starview/QuickPanel$Actions|toggleExperimental()V": "6e37696d805c",
+"m|com/starpilot/starview/QuickPanel$Actions|toggleFocus()V": "fae2fa0708a1",
+"m|com/starpilot/starview/QuickPanel$Actions|toggleMap()V": "57e6440dfe4a",
+"m|com/starpilot/starview/QuickPanel$Actions|toggleSaver()V": "e2cc99bf6f99",
+"m|com/starpilot/starview/QuickPanel$Actions|toggleScene()V": "ec30e5aa1881",
+"m|com/starpilot/starview/QuickPanel|<init>(Landroid/content/Context;Lcom/starpilot/starview/QuickPanel$Actions;)V": "a43e1962346e",
+"m|com/starpilot/starview/QuickPanel|_init_$lambda$1(Lcom/starpilot/starview/QuickPanel;Landroid/view/View;)V": "c01eb4cdb1a4",
+"m|com/starpilot/starview/QuickPanel|keepDrive()V": "c38984ccea26",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$14(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "7449332c240d",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$17(Lcom/starpilot/starview/QuickPanel;I)Lkotlin/Unit;": "ebfcf47fd72f",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$18(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "6a7de6381f4a",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$19(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "d62ab48f86e8",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$20()Lkotlin/Unit;": "59be896bfda0",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$21(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "a8a118b2d150",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$22(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "431eb6d32f11",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$23(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "50028667e37d",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$24(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "3d2ab325f246",
+"m|com/starpilot/starview/QuickPanel|paint$lambda$25(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;": "d6a0b717e3b8",
+"m|com/starpilot/starview/QuickPanel|paint()V": "bf0c8c12f097",
+"m|com/starpilot/starview/QuickPanel|tile$lambda$13$lambda$12(Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lcom/starpilot/starview/QuickPanel;Landroid/view/View;)V": "fe1d6ccd6ea5",
+"m|com/starpilot/starview/QuickPanel|tile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function0;)Landroid/view/View;": "33c53dd877ec",
+"m|com/starpilot/starview/QuickPanel|toast(Ljava/lang/String;)V": "82e3708d779a",
 "m|com/starpilot/starview/SettingsActivity$109$WhenMappings|<clinit>()V": "d09abcfb3020",
 "m|com/starpilot/starview/SettingsActivity$109$WhenMappings|<init>(Lcom/starpilot/starview/SettingsActivity$109;)V": "0e1c827e14e9",
 "m|com/starpilot/starview/SettingsActivity$Area|<init>(Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V": "2819dd6f4ca5",
@@ -1745,6 +1944,563 @@
 "getPlace()Ljava/lang/String;",
 "getTitle()Ljava/lang/String;",
 "getTranscript()Ljava/lang/String;"
+]
+},
+"com/starpilot/starview/CatalogPanel": {
+"f": [
+"Companion:Lcom/starpilot/starview/CatalogPanel$Companion;",
+"GM:Ljava/util/List;",
+"HIDDEN:Ljava/util/Set;",
+"HKG:Ljava/util/List;",
+"PREFIX_MAKES:Ljava/util/List;",
+"RADAR_REQUIRED:Ljava/util/Set;",
+"SPEED_RANGES_IMP:Ljava/util/List;",
+"SPEED_RANGES_MET:Ljava/util/List;",
+"VEHICLE_MAKES:Ljava/util/Map;",
+"act:Landroid/app/Activity;",
+"advanced:Z",
+"api:Lcom/starpilot/starview/GalaxyApi;",
+"byKey:Ljava/util/Map;",
+"children:Ljava/util/Map;",
+"col:Landroid/widget/LinearLayout;",
+"emptyNote:Landroid/view/View;",
+"lastSig:Ljava/lang/String;",
+"needsOffroad:Z",
+"openWeb:Lkotlin/jvm/functions/Function1;",
+"optionCache:Ljava/util/HashMap;",
+"params:Ljava/util/List;",
+"rows:Ljava/util/ArrayList;",
+"sectionName:Ljava/lang/String;",
+"syncing:Z",
+"ui:Lcom/starpilot/starview/CarUi;"
+],
+"m": [
+"<clinit>()V",
+"<init>(Landroid/app/Activity;Lcom/starpilot/starview/GalaxyApi;Ljava/util/List;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;)V",
+"<init>(Landroid/app/Activity;Lcom/starpilot/starview/GalaxyApi;Ljava/util/List;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+"addColor$lambda$70$lambda$69$lambda$68(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"addColor$lambda$70$lambda$69(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;Landroid/view/View;)V",
+"addColor$lambda$72(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Ljava/util/ArrayList;Ljava/util/List;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addColor(Lcom/starpilot/starview/GalaxyApi$Param;I)V",
+"addDropdown$lambda$64$lambda$62$lambda$60(Lcom/starpilot/starview/CatalogPanel;Lkotlin/text/MatchResult;)Ljava/lang/CharSequence;",
+"addDropdown$lambda$64$lambda$62$lambda$61(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/util/List;)Lkotlin/Unit;",
+"addDropdown$lambda$64(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$IntRef;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;)Lkotlin/Unit;",
+"addDropdown$rebuild$lambda$51$lambda$50(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"addDropdown$rebuild$lambda$51(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;I)Lkotlin/Unit;",
+"addDropdown$rebuild$lambda$55$lambda$54(Lkotlin/jvm/functions/Function1;Landroid/content/DialogInterface;I)V",
+"addDropdown$rebuild$lambda$55(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/functions/Function1;)Lkotlin/Unit;",
+"addDropdown$rebuild$lambda$59(Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;I)Lkotlin/Unit;",
+"addDropdown$rebuild(Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"addDropdown(Lcom/starpilot/starview/GalaxyApi$Param;I)V",
+"addLink$lambda$16(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"addLink$lambda$17(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;",
+"addLink(Ljava/lang/String;Ljava/lang/String;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;)V",
+"addNumeric$cur(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)D",
+"addNumeric$guard(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Z",
+"addNumeric$lambda$35(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;",
+"addNumeric$lambda$37(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;",
+"addNumeric$lambda$41$lambda$40(Landroid/widget/EditText;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/content/DialogInterface;I)V",
+"addNumeric$lambda$41(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)V",
+"addNumeric$lambda$42(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)Z",
+"addNumeric$lambda$43(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;)Z",
+"addNumeric$lambda$47(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addNumeric$write$lambda$34(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"addNumeric$write(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;D)V",
+"addNumeric(Lcom/starpilot/starview/GalaxyApi$Param;I)V",
+"addRow(Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"addRowUnsafe$lambda$18(Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$19(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$20(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$25$lambda$23$lambda$22(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;Lorg/json/JSONObject;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$25$lambda$23(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$25(Lcom/starpilot/starview/GalaxyApi$Param;Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$26(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addRowUnsafe$lambda$27(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addRowUnsafe(Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"addToggle$lambda$31$lambda$29(Lcom/starpilot/starview/CatalogPanel;ZLorg/json/JSONObject;)Lkotlin/Unit;",
+"addToggle$lambda$31$lambda$30(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"addToggle$lambda$31(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/CompoundButton;Z)V",
+"addToggle$lambda$32(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/TextView;)Lkotlin/Unit;",
+"addToggle(Lcom/starpilot/starview/GalaxyApi$Param;I)V",
+"build$lambda$15$lambda$14(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"build$lambda$15(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/CompoundButton;Z)V",
+"build$tree(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)V",
+"build()V",
+"buildLongitudinalMode$lambda$75$lambda$74(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)Lkotlin/Unit;",
+"buildLongitudinalMode$lambda$75(Lcom/starpilot/starview/CatalogPanel;I)Lkotlin/Unit;",
+"buildLongitudinalMode$lambda$76(Lkotlin/jvm/functions/Function1;Lcom/starpilot/starview/CatalogPanel;)Lkotlin/Unit;",
+"buildLongitudinalMode()V",
+"depthOf(Lcom/starpilot/starview/GalaxyApi$Param;)I",
+"fmt(DLcom/starpilot/starview/CatalogPanel$Num;)Ljava/lang/String;",
+"getNeedsOffroad()Z",
+"lock(Landroid/view/View;Landroid/widget/TextView;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"lockReason(Lcom/starpilot/starview/GalaxyApi$Param;)Ljava/lang/String;",
+"numeric(Lcom/starpilot/starview/GalaxyApi$Param;)Lcom/starpilot/starview/CatalogPanel$Num;",
+"onTick()V",
+"syncAll()V",
+"tierVisible(Lcom/starpilot/starview/GalaxyApi$Param;)Z",
+"toast(Ljava/lang/String;)V",
+"value()Landroid/widget/TextView;",
+"visible(Lcom/starpilot/starview/GalaxyApi$Param;)Z"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda1": {
+"f": [
+"f$0:Landroid/widget/LinearLayout;",
+"f$1:Lcom/starpilot/starview/CatalogPanel;",
+"f$2:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$3:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda2": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;",
+"f$1:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$2:Landroid/widget/TextView;",
+"f$3:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda22": {
+"f": [
+"f$0:Landroid/widget/LinearLayout;",
+"f$1:Lcom/starpilot/starview/CatalogPanel;",
+"f$2:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$3:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$4:Lkotlin/jvm/internal/Ref$IntRef;",
+"f$5:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$6:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$7:Landroid/widget/TextView;",
+"f$8:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$9:Landroid/widget/LinearLayout;"
+],
+"m": [
+"<init>(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$IntRef;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda26": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda27": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;",
+"f$1:Ljava/lang/String;",
+"f$2:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$3:Landroid/widget/LinearLayout;",
+"f$4:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$5:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;Lkotlin/jvm/internal/Ref$ObjectRef;Landroid/widget/LinearLayout;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda28": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;",
+"f$1:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$2:Lkotlin/jvm/internal/Ref$ObjectRef;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda29": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;",
+"f$1:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$2:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$3:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Lkotlin/jvm/functions/Function1;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda3": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda30": {
+"f": [
+"f$0:Landroid/widget/TextView;",
+"f$1:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"f$2:Lcom/starpilot/starview/CatalogPanel;",
+"f$3:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Landroid/widget/TextView;Lkotlin/jvm/internal/Ref$ObjectRef;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda35": {
+"f": [
+"f$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda36": {
+"f": [
+"f$0:Landroid/widget/LinearLayout;",
+"f$1:Lcom/starpilot/starview/CatalogPanel;",
+"f$2:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda37": {
+"f": [
+"f$0:Landroid/widget/LinearLayout;",
+"f$1:Lcom/starpilot/starview/CatalogPanel;",
+"f$2:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$3:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Landroid/widget/LinearLayout;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$$ExternalSyntheticLambda38": {
+"f": [
+"f$0:Lcom/starpilot/starview/GalaxyApi$Param;",
+"f$1:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyApi$Param;Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"onCheckedChanged(Landroid/widget/CompoundButton;Z)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$10": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$v:Z"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Z)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$11": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$12": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$13": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$14": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$15": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"onLongClick(Landroid/view/View;)Z"
+]
+},
+"com/starpilot/starview/CatalogPanel$16": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"onLongClick(Landroid/view/View;)Z"
+]
+},
+"com/starpilot/starview/CatalogPanel$17": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$descTv:Landroid/widget/TextView;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$r:Landroid/widget/LinearLayout;",
+"val$tv:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/LinearLayout;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/TextView;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$18": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$19": {
+"f": [
+"val$$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$$this$addNumeric_u24lambda_u2441_u24lambda_u2438:Landroid/widget/EditText;",
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Landroid/widget/EditText;Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$2": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$20": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$21": {
+"f": [
+"val$$pick:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lkotlin/jvm/functions/Function1;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$22": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$hex:Ljava/lang/String;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Ljava/lang/String;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$23": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$$this$addColor_u24lambda_u2465:Landroid/widget/LinearLayout;",
+"val$descTv2:Landroid/widget/TextView;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$paintedColor:Lkotlin/jvm/internal/Ref$ObjectRef;",
+"val$presets:Ljava/util/List;",
+"val$swatches:Ljava/util/ArrayList;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/LinearLayout;Lcom/starpilot/starview/GalaxyApi$Param;Lkotlin/jvm/internal/Ref$ObjectRef;Ljava/util/ArrayList;Ljava/util/List;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$24": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$25": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$26": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$paint:Lkotlin/jvm/functions/Function1;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lkotlin/jvm/functions/Function1;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$3": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$route:Ljava/lang/String;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Ljava/lang/String;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$4": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$r:Landroid/widget/LinearLayout;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/LinearLayout;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$5": {
+"f": [
+"val$$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$6": {
+"f": [
+"val$run:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$7": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/CatalogPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;)V",
+"invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$8": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$sw:Landroid/widget/Switch;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;)V",
+"onCheckedChanged(Landroid/widget/CompoundButton;Z)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$9": {
+"f": [
+"this$0:Lcom/starpilot/starview/CatalogPanel;",
+"val$descTv:Landroid/widget/TextView;",
+"val$p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"val$r:Landroid/widget/LinearLayout;",
+"val$sw:Landroid/widget/Switch;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/CatalogPanel;Landroid/widget/LinearLayout;Lcom/starpilot/starview/GalaxyApi$Param;Landroid/widget/Switch;Landroid/widget/TextView;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/CatalogPanel$Companion": {
+"f": [],
+"m": [
+"<init>()V",
+"<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V"
+]
+},
+"com/starpilot/starview/CatalogPanel$Num": {
+"f": [
+"desc:Ljava/lang/String;",
+"label:Ljava/lang/String;",
+"max:D",
+"min:D",
+"precision:I",
+"step:D",
+"unit:Ljava/lang/String;"
+],
+"m": [
+"<init>(DDDILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+"getDesc()Ljava/lang/String;",
+"getLabel()Ljava/lang/String;",
+"getMax()D",
+"getMin()D",
+"getPrecision()I",
+"getStep()D",
+"getUnit()Ljava/lang/String;"
+]
+},
+"com/starpilot/starview/CatalogPanel$Row": {
+"f": [
+"depth:I",
+"p:Lcom/starpilot/starview/GalaxyApi$Param;",
+"sync:Lkotlin/jvm/functions/Function0;",
+"view:Landroid/view/View;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/GalaxyApi$Param;Landroid/view/View;ILkotlin/jvm/functions/Function0;)V",
+"getDepth()I",
+"getP()Lcom/starpilot/starview/GalaxyApi$Param;",
+"getSync()Lkotlin/jvm/functions/Function0;",
+"getView()Landroid/view/View;"
 ]
 },
 "com/starpilot/starview/FastUpdate": {
@@ -5875,6 +6631,276 @@
 "run()V"
 ]
 },
+"com/starpilot/starview/OffroadHome": {
+"f": [
+"AMBIENT_MS:J",
+"Companion:Lcom/starpilot/starview/OffroadHome$Companion;",
+"actions:Lcom/starpilot/starview/OffroadHome$Actions;",
+"alertsBtn:Landroid/widget/TextView;",
+"allTime:Lcom/starpilot/starview/OffroadHome$StatBlock;",
+"ambClock:Landroid/widget/TextView;",
+"ambDate:Landroid/widget/TextView;",
+"ambLine:Landroid/widget/TextView;",
+"ambient:Landroid/widget/LinearLayout;",
+"d:F",
+"detailAction:Landroid/widget/TextView;",
+"detailBody:Landroid/widget/LinearLayout;",
+"detailContent:Landroid/widget/LinearLayout;",
+"detailTitle:Landroid/widget/TextView;",
+"devLines:Landroid/widget/TextView;",
+"devName:Landroid/widget/TextView;",
+"expBtn:Landroid/widget/TextView;",
+"homeContent:Landroid/widget/LinearLayout;",
+"lastDrive:Landroid/widget/TextView;",
+"lastDriveAt:J",
+"lastDriveLine:Ljava/lang/String;",
+"lastGen:I",
+"lastT:Lcom/starpilot/starview/Telemetry;",
+"lastTouch:J",
+"pastWeek:Lcom/starpilot/starview/OffroadHome$StatBlock;",
+"persBtns:Ljava/util/List;",
+"prevAlerts:Z",
+"prevUpdate:Z",
+"state:Lcom/starpilot/starview/OffroadHome$State;",
+"statsNote:Landroid/widget/TextView;",
+"storage:Lorg/json/JSONObject;",
+"updateBtn:Landroid/widget/TextView;",
+"version:Landroid/widget/TextView;"
+],
+"m": [
+"<clinit>()V",
+"<init>(Landroid/content/Context;Lcom/starpilot/starview/OffroadHome$Actions;)V",
+"_init_$lambda$22(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"_init_$lambda$23(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"_init_$lambda$32(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"_init_$lambda$34(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"_init_$lambda$47(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;",
+"_init_$lambda$48(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;",
+"_init_$lambda$49(Lcom/starpilot/starview/OffroadHome;)Lkotlin/Unit;",
+"alerts(Lcom/starpilot/starview/Telemetry;)Ljava/util/List;",
+"ambientTick(Lcom/starpilot/starview/Telemetry;)V",
+"dispatchTouchEvent(Landroid/view/MotionEvent;)Z",
+"dp(I)I",
+"fmt(D)Ljava/lang/String;",
+"gb(Lorg/json/JSONObject;Ljava/lang/String;)Ljava/lang/String;",
+"getStorage()Lorg/json/JSONObject;",
+"jobj(Ljava/lang/Object;)Lorg/json/JSONObject;",
+"lambda$41$lambda$40(Lcom/starpilot/starview/OffroadHome;Landroid/widget/TextView;Landroid/view/View;)V",
+"lambda$53$lambda$51$lambda$50(Lkotlin/jvm/functions/Function0;Landroid/view/View;)V",
+"lambda$62$lambda$61(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"num(Lorg/json/JSONObject;Ljava/lang/String;)D",
+"paintLastDrive()V",
+"refresh$cloudDist(Lcom/starpilot/starview/OffroadHome;ZDLorg/json/JSONObject;)D",
+"refresh$default(Lcom/starpilot/starview/OffroadHome;Lcom/starpilot/starview/Telemetry;ZILjava/lang/Object;)V",
+"refresh$lambda$83(Lcom/starpilot/starview/OffroadHome;Landroid/view/View;)V",
+"refresh(Lcom/starpilot/starview/Telemetry;Z)V",
+"rounded$default(Lcom/starpilot/starview/OffroadHome;IIILjava/lang/Object;)Landroid/graphics/drawable/GradientDrawable;",
+"rounded(II)Landroid/graphics/drawable/GradientDrawable;",
+"setState(Lcom/starpilot/starview/OffroadHome$State;)V",
+"setStorage(Lorg/json/JSONObject;)V",
+"toggleExperimental$lambda$86(Lcom/starpilot/starview/OffroadHome;Landroid/content/DialogInterface;I)V",
+"toggleExperimental()V",
+"tv$default(Lcom/starpilot/starview/OffroadHome;FIZILjava/lang/Object;)Landroid/widget/TextView;",
+"tv(FIZ)Landroid/widget/TextView;",
+"whenStr(D)Ljava/lang/String;"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda0": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda1": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda10": {
+"f": [
+"f$0:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lkotlin/jvm/functions/Function0;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda11": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda3": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda4": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda5": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda6": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;",
+"f$1:Landroid/widget/TextView;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;Landroid/widget/TextView;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda7": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda8": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/OffroadHome$$ExternalSyntheticLambda9": {
+"f": [
+"f$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/OffroadHome$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"compare(Ljava/lang/Object;Ljava/lang/Object;)I"
+]
+},
+"com/starpilot/starview/OffroadHome$2": {
+"f": [
+"this$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;)V",
+"onClick(Landroid/content/DialogInterface;I)V"
+]
+},
+"com/starpilot/starview/OffroadHome$Actions": {
+"f": [],
+"m": [
+"control(Lorg/json/JSONObject;)V",
+"openFiles()V",
+"openSettings(Ljava/lang/String;)V",
+"openTerminal()V"
+]
+},
+"com/starpilot/starview/OffroadHome$Alert": {
+"f": [
+"severity:I",
+"text:Ljava/lang/String;"
+],
+"m": [
+"<init>(Ljava/lang/String;I)V",
+"copy$default(Lcom/starpilot/starview/OffroadHome$Alert;Ljava/lang/String;IILjava/lang/Object;)Lcom/starpilot/starview/OffroadHome$Alert;",
+"copy(Ljava/lang/String;I)Lcom/starpilot/starview/OffroadHome$Alert;",
+"equals(Ljava/lang/Object;)Z",
+"getSeverity()I",
+"getText()Ljava/lang/String;",
+"hashCode()I",
+"toString()Ljava/lang/String;"
+]
+},
+"com/starpilot/starview/OffroadHome$Companion": {
+"f": [],
+"m": [
+"<init>()V",
+"<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V"
+]
+},
+"com/starpilot/starview/OffroadHome$StatBlock": {
+"f": [
+"dist:Landroid/widget/TextView;",
+"distUnit:Landroid/widget/TextView;",
+"drives:Landroid/widget/TextView;",
+"hours:Landroid/widget/TextView;",
+"this$0:Lcom/starpilot/starview/OffroadHome;",
+"view:Landroid/widget/LinearLayout;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/OffroadHome;Ljava/lang/String;I)V",
+"getDist()Landroid/widget/TextView;",
+"getDistUnit()Landroid/widget/TextView;",
+"getDrives()Landroid/widget/TextView;",
+"getHours()Landroid/widget/TextView;",
+"getView()Landroid/widget/LinearLayout;",
+"set(IDDZ)V"
+]
+},
+"com/starpilot/starview/OffroadHome$State": {
+"f": [
+"$ENTRIES:Lkotlin/enums/EnumEntries;",
+"$VALUES:[Lcom/starpilot/starview/OffroadHome$State;",
+"ALERTS:Lcom/starpilot/starview/OffroadHome$State;",
+"HOME:Lcom/starpilot/starview/OffroadHome$State;",
+"UPDATE:Lcom/starpilot/starview/OffroadHome$State;"
+],
+"m": [
+"$values()[Lcom/starpilot/starview/OffroadHome$State;",
+"<clinit>()V",
+"<init>(Ljava/lang/String;I)V",
+"getEntries()Lkotlin/enums/EnumEntries;",
+"valueOf(Ljava/lang/String;)Lcom/starpilot/starview/OffroadHome$State;",
+"values()[Lcom/starpilot/starview/OffroadHome$State;"
+]
+},
+"com/starpilot/starview/OffroadHome$WhenMappings": {
+"f": [
+"$EnumSwitchMapping$0:[I",
+"this$0:Lcom/starpilot/starview/OffroadHome;"
+],
+"m": [
+"<clinit>()V",
+"<init>(Lcom/starpilot/starview/OffroadHome;)V"
+]
+},
 "com/starpilot/starview/OverlayView": {
 "f": [
 "Companion:Lcom/starpilot/starview/OverlayView$Companion_;",
@@ -5961,6 +6987,182 @@
 "cscColor(F)I",
 "parseColor(Ljava/lang/String;I)I",
 "withAlpha(II)I"
+]
+},
+"com/starpilot/starview/QuickPanel": {
+"f": [
+"a:Lcom/starpilot/starview/QuickPanel$Actions;",
+"grid:Landroid/widget/GridLayout;",
+"ui:Lcom/starpilot/starview/CarUi;"
+],
+"m": [
+"<init>(Landroid/content/Context;Lcom/starpilot/starview/QuickPanel$Actions;)V",
+"_init_$lambda$1(Lcom/starpilot/starview/QuickPanel;Landroid/view/View;)V",
+"keepDrive()V",
+"lambda$5$lambda$4(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$14(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$17(Lcom/starpilot/starview/QuickPanel;I)Lkotlin/Unit;",
+"paint$lambda$18(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$19(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$20()Lkotlin/Unit;",
+"paint$lambda$21(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$22(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$23(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$24(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint$lambda$25(Lcom/starpilot/starview/QuickPanel;)Lkotlin/Unit;",
+"paint()V",
+"tile$lambda$13$lambda$12(Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;Lcom/starpilot/starview/QuickPanel;Landroid/view/View;)V",
+"tile(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlin/jvm/functions/Function0;)Landroid/view/View;",
+"toast(Ljava/lang/String;)V"
+]
+},
+"com/starpilot/starview/QuickPanel$$ExternalSyntheticLambda3": {
+"f": [
+"f$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/QuickPanel$$ExternalSyntheticLambda4": {
+"f": [
+"f$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$1": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;",
+"val$$this$tile_u24lambda_u2413:Landroid/widget/LinearLayout;",
+"val$onTap:Lkotlin/jvm/functions/Function0;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;Lkotlin/jvm/functions/Function0;Landroid/widget/LinearLayout;)V",
+"onClick(Landroid/view/View;)V"
+]
+},
+"com/starpilot/starview/QuickPanel$10": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$11": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$12": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$2": {
+"f": [
+"val$this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"run()V"
+]
+},
+"com/starpilot/starview/QuickPanel$3": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$4": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;",
+"val$p:I"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;I)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$5": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$6": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$7": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$8": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$9": {
+"f": [
+"this$0:Lcom/starpilot/starview/QuickPanel;"
+],
+"m": [
+"<init>(Lcom/starpilot/starview/QuickPanel;)V",
+"invoke()Ljava/lang/Object;"
+]
+},
+"com/starpilot/starview/QuickPanel$Actions": {
+"f": [],
+"m": [
+"close()V",
+"door(Ljava/lang/String;)V",
+"experimental()Z",
+"focus()Z",
+"listen()V",
+"mapOpen()Z",
+"personality()I",
+"saver()Z",
+"sceneOn()Z",
+"setPersonality(I)V",
+"toggleExperimental()V",
+"toggleFocus()V",
+"toggleMap()V",
+"toggleSaver()V",
+"toggleScene()V"
 ]
 },
 "com/starpilot/starview/SettingsActivity": {

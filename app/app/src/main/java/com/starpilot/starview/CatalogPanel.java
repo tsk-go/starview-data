@@ -1519,6 +1519,9 @@ public final class CatalogPanel extends ScrollView {
     }
 
     private final void buildLongitudinalMode() {
+        if (EndToEnd.modeChooserGone()) {
+            return;   // 2.97.0: End to End is always on (EndToEnd)
+        }
         LinearLayout outer = new LinearLayout(this.act);
         outer.setOrientation(1);
         outer.setBackground(this.ui.rowBg());

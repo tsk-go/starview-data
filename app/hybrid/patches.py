@@ -275,4 +275,30 @@ PATCHES = {
     ('    sget-boolean v3, Lcom/starpilot/starview/BlinkerTurn;->mapped:Z\n',
      '    invoke-static {}, Lcom/starpilot/starview/BlinkerHold;->mappedForNone()Z\n    move-result v3\n'),
   ],
+  ('MainActivity', 'wireControls$lambda$134(Lcom/starpilot/starview/MainActivity;Landroid/view/View;Landroid/view/MotionEvent;)Z'): [
+    ('    invoke-virtual {v4, v0}, Lcom/starpilot/starview/DataClient;->control(Lorg/json/JSONObject;)V\n',
+     '    invoke-static {p0}, Lcom/starpilot/starview/TorqueHistory;->hybWheelTap(Lcom/starpilot/starview/MainActivity;)V\n'),
+  ],
+  ('MainActivity', 'runVoice(Ljava/lang/String;)V'): [
+    ('    :goto_4\n    new-instance v4, Lorg/json/JSONObject;\n\n    invoke-static {v9, v8}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;\n\n    move-result-object v5\n\n    invoke-static {v5}, Lkotlin/collections/MapsKt;->mapOf(Lkotlin/Pair;)Ljava/util/Map;\n\n    move-result-object v5\n\n    invoke-direct {v4, v5}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V\n\n    invoke-virtual {v12, v4}, Lcom/starpilot/starview/DataClient;->control(Lorg/json/JSONObject;)V\n',
+     '    :goto_4\n    new-instance v4, Lorg/json/JSONObject;\n\n    invoke-static {v9, v8}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;\n\n    move-result-object v5\n\n    invoke-static {v5}, Lkotlin/collections/MapsKt;->mapOf(Lkotlin/Pair;)Ljava/util/Map;\n\n    move-result-object v5\n\n    invoke-direct {v4, v5}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V\n\n    nop\n'),
+    ('    const-string v4, "Chill mode"\n',
+     '    const-string v4, "End to End is always on now"\n'),
+    ('    :goto_5\n    new-instance v4, Lorg/json/JSONObject;\n\n    invoke-static {v9, v8}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;\n\n    move-result-object v5\n\n    invoke-static {v5}, Lkotlin/collections/MapsKt;->mapOf(Lkotlin/Pair;)Ljava/util/Map;\n\n    move-result-object v5\n\n    invoke-direct {v4, v5}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V\n\n    invoke-virtual {v12, v4}, Lcom/starpilot/starview/DataClient;->control(Lorg/json/JSONObject;)V\n',
+     '    :goto_5\n    new-instance v4, Lorg/json/JSONObject;\n\n    invoke-static {v9, v8}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;\n\n    move-result-object v5\n\n    invoke-static {v5}, Lkotlin/collections/MapsKt;->mapOf(Lkotlin/Pair;)Ljava/util/Map;\n\n    move-result-object v5\n\n    invoke-direct {v4, v5}, Lorg/json/JSONObject;-><init>(Ljava/util/Map;)V\n\n    nop\n'),
+    ('    const-string v4, "Experimental on"\n',
+     '    const-string v4, "End to End is always on now"\n'),
+  ],
+  ('QuickPanel', 'paint()V'): [
+    ('    invoke-static {v14}, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;\n',
+     '    invoke-static {v14}, Lcom/starpilot/starview/EndToEnd;->quickTiles([Landroid/view/View;)Ljava/util/List;\n'),
+  ],
+  ('OffroadHome', '<init>(Landroid/content/Context;Lcom/starpilot/starview/OffroadHome$Actions;)V'): [
+    ('    invoke-direct {v1, v6}, Lcom/starpilot/starview/OffroadHome$$ExternalSyntheticLambda5;-><init>(Lcom/starpilot/starview/OffroadHome;)V\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n',
+     '    invoke-direct {v1, v6}, Lcom/starpilot/starview/OffroadHome$$ExternalSyntheticLambda5;-><init>(Lcom/starpilot/starview/OffroadHome;)V\n\n    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V\n    invoke-static {v0}, Lcom/starpilot/starview/EndToEnd;->hide(Landroid/view/View;)V\n'),
+  ],
+  ('CatalogPanel', 'buildLongitudinalMode()V'): [
+    ('    new-instance v0, Landroid/widget/LinearLayout;\n',
+     '    invoke-static {}, Lcom/starpilot/starview/EndToEnd;->modeChooserGone()Z\n    move-result v0\n    if-eqz v0, :hyb_longmode\n    return-void\n    :hyb_longmode\n    new-instance v0, Landroid/widget/LinearLayout;\n'),
+  ],
 }

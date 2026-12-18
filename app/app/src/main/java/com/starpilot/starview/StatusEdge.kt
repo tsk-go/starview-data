@@ -86,11 +86,17 @@ half4 main(float2 fc) {
   private val strip: Bitmap by lazy { Bitmap.createBitmap(EdgeMath.SAMPLES, 1, Bitmap.Config.ARGB_8888) }
   private val paint = Paint()
   private val glowPaint = Paint()
+  const val BORDER_OFF = true
   private var uploaded: IntArray? = null
 
-  /** OverlayView.drawBorder's first line: true = drawn here (skip the old border). */
+  /**
+   * OverlayView.drawBorder's first line: true = drawn here (skip the old border). 2.97.0: no border at all (owner, Dec 17:
+   * "remove the border around the entire UI"; with End to End always on it was always orange) - neither this one nor the
+   * old one, nor the curve speed glow drawn with it. The rest of this file stays for its tests and in case it comes back.
+   */
   @JvmStatic
   fun hybDraw(v: OverlayView, c: Canvas): Boolean {
+    if (BORDER_OFF) return true
     if (Build.VERSION.SDK_INT < 33 || failed) return false
     val t = v.t ?: return false
     if (!t.s("edge_anim")) return false

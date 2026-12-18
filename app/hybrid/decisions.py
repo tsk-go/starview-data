@@ -13,7 +13,7 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
                 "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal",
-                "Bookmarks", "BlinkerTurn"}
+                "Bookmarks", "BlinkerTurn", "QuickPanel", "OffroadHome", "CatalogPanel"}
 
 DECISIONS = {
   "MainActivity": {
@@ -33,6 +33,8 @@ DECISIONS = {
     "stopHudEdit()V": ("patch", "82e40d3c8e1b"),
     "syncScene(Z)V": ("patch", "84864b415930"),
     "wireControls$lambda$136(": "build",
+    "wireControls$lambda$134(Lcom/starpilot/starview/MainActivity;Landroid/view/View;Landroid/view/MotionEvent;)Z": ("patch", "49ca44d30318"),
+    "runVoice(Ljava/lang/String;)V": ("patch", "dd814cbe36ed"),
   },
   "MainActivity$uiTick$1": {
     "run()V": ("patch", "31a71d26582e"),
@@ -131,5 +133,14 @@ DECISIONS = {
   "VoiceNote": {
     "start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": ("patch", "68e8f99ee3f0"),
     "wavHeader(Ljava/io/File;JI)V": ("orig", "1157c101540a"),
+  },
+  "QuickPanel": {
+    "paint()V": ("patch", "0b00457232fa"),
+  },
+  "OffroadHome": {
+    "<init>(Landroid/content/Context;Lcom/starpilot/starview/OffroadHome$Actions;)V": ("patch", "4564a2880e1a"),
+  },
+  "CatalogPanel": {
+    "buildLongitudinalMode()V": ("patch", "7478eed9911d"),
   },
 }

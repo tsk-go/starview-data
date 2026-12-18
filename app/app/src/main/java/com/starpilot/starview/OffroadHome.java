@@ -283,6 +283,7 @@ public final class OffroadHome extends FrameLayout {
         var117.setOrientation(1);
         var117.addView((View)this.expBtn, (android.view.ViewGroup.LayoutParams)(new android.widget.LinearLayout.LayoutParams(-1, this.dp(110))));
         this.expBtn.setOnClickListener(new OffroadHome$$ExternalSyntheticLambda5(this));
+        EndToEnd.hide(this.expBtn);   // 2.97.0: End to End is always on (EndToEnd)
         LinearLayout var60 = new LinearLayout(var1);
         var60.setOrientation(1);
         var60.setBackground((Drawable)rounded$default(this, Color.rgb(24, 24, 28), 0, 2, null));
