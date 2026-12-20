@@ -499,6 +499,13 @@ m = M("TurnSignal", "finish(Ljava/lang/String;J)V")
 m.insert_at_start([f"invoke-static {{p0, p1}}, {TSTOP}->veto({TS}Ljava/lang/String;)Z", "move-result v0",
                    "if-eqz v0, :hyb_finish", "return-void", ":hyb_finish"])
 
+# ---------------------------------------------------------------- 2.98.1: the route turn's blinker ~105 ft before the turn
+# (TurnLead.start answers for the whole method: 2.84.1's body is dropped, so no code is left unreachable)
+m = M("TurnSignal$Companion", "startDistance(DDZD)D")
+m.delete_range("invoke-virtual {p0, p1, p2}, Lcom/starpilot/starview/TurnSignal$Companion;->window(D)D", "return-wide v2",
+               ["invoke-static/range {p1 .. p7}, Lcom/starpilot/starview/TurnLead;->start(DDZD)D", "move-result-wide v0",
+                "return-wide v0"], keep_end=False)
+
 # ---------------------------------------------------------------- 2.96.0: the comma's logs in the bookmark export
 # (BookmarkLogs.hybExport does the whole export; null would fall through to 2.84.1's own)
 BOOK = "Lcom/starpilot/starview/Bookmarks;"

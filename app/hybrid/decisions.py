@@ -130,6 +130,9 @@ DECISIONS = {
     "update(Lcom/starpilot/starview/TurnSignal$In;)V": ("patch", "fcf278bd00de"),   # TurnStop.seen first
     "finish(Ljava/lang/String;J)V": ("patch", "31e4e0c900ef"),   # TurnStop.veto may refuse a "turned"
   },
+  "TurnSignal$Companion": {   # 2.98.1: the route turn's blinker ~105 ft before the turn (TurnLead)
+    "startDistance(DDZD)D": ("patch", "91a1f9ac4130"),   # TurnLead.start answers for it
+  },
   "VoiceNote": {
     "start(Ljava/io/File;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;": ("patch", "68e8f99ee3f0"),
     "wavHeader(Ljava/io/File;JI)V": ("orig", "1157c101540a"),

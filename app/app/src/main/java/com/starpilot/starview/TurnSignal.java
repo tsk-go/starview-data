@@ -298,14 +298,7 @@ public final class TurnSignal {
         }
 
         public final double startDistance(double v, double minLc, boolean useTurnDesires, double crossGap) {
-            double s = window(v) * 0.9d;
-            if (v < minLc && useTurnDesires) {
-                s = Math.min(s, Math.max(35.5d, (v * 5.0d) + 10.0d));
-            }
-            if (((Double.isInfinite(crossGap) || Double.isNaN(crossGap)) ? false : true) && crossGap - 5.0d >= 30.5d) {
-                s = Math.min(s, crossGap - 5.0d);
-            }
-            return Math.max(s, 31.5d);
+            return TurnLead.start(v, minLc, useTurnDesires, crossGap);   // 2.98.1: ~105 ft at every speed (TurnLead)
         }
     }
 
