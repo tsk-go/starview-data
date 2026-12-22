@@ -136,7 +136,8 @@ half4 main(float2 fc) {
   private fun draw(v: OverlayView, c: Canvas, t: Telemetry, color: Int) {
     val cue = t.info["edge"] as? String ?: ""
     render(c, v.width.toFloat(), v.height.toFloat(), v.resources.displayMetrics.density, color,
-           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0)
+           alertStops(t.alertSize != "none", cue), t.longActive, cue, SystemClock.uptimeMillis() / 1000.0,
+           t.info["edgeM"] as? String ?: "")   // the comma's border animations (Galaxy's Visuals, Dec 22): "" / reduce / off
     if (edge.animating) v.postInvalidateOnAnimation()               // smooth sweeps and pulses between ui ticks
   }
 
@@ -174,10 +175,10 @@ half4 main(float2 fc) {
   /** One frame of the border on `c` (w x h px). Also used by the picture test. */
   @androidx.annotation.RequiresApi(33)
   fun render(c: Canvas, w: Float, h: Float, density: Float, tabletColor: Int, warning: Boolean, longActive: Boolean,
-             cue: String, now: Double) {
+             cue: String, now: Double, motion: String = "") {
     if (w < 2 || h < 2) return
     val (stroke, outerR) = geometry(density)
-    val pulse = edge.frame(w, h, tabletColor, warning, longActive, cue, now)
+    val pulse = edge.frame(w, h, tabletColor, warning, longActive, cue, now, motion)
     val px = edge.sweep.pixels
     if (uploaded == null || !px.contentEquals(uploaded)) {
       strip.setPixels(px, 0, EdgeMath.SAMPLES, 0, 0, EdgeMath.SAMPLES, 1)

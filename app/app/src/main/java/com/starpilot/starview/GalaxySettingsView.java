@@ -478,6 +478,10 @@ public final class GalaxySettingsView extends FrameLayout {
             GalaxyMirror.INSTANCE.modeBar(this.col, page, page, mode -> { hybSetMode(mode); return Unit.INSTANCE; });
         } catch (Throwable e) {
         }
+        try {
+            GalaxyCards.begin(this, this.col, page, this.data);   // Dec 22 sync: Galaxy's cards, nested settings and rows
+        } catch (Throwable e) {
+        }
     }
 
     /** Nov 29 sync: Galaxy's Simple / Advanced chip on the root page too (hybrid patch in drawRoot) */

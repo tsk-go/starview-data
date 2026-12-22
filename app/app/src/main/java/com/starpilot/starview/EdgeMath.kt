@@ -140,6 +140,9 @@ object EdgeMath {
 
     fun advance(now: Double) { started?.let { sling(max(0.0, now - it)) } }
 
+    /** upstream's _update_sweep with animations off (Dec 22): no Slingshot, the new gradient at once */
+    fun settle() { started = null; stat.copyInto(pixels) }
+
     private fun mix(a: Int, b: Int, t: Double): Int {
       fun ch(s: Int) = ((a shr s) and 0xFF) + (((b shr s) and 0xFF) - ((a shr s) and 0xFF)) * t
       return rgb(ch(16).roundToInt().coerceIn(0, 255), ch(8).roundToInt().coerceIn(0, 255), ch(0).roundToInt().coerceIn(0, 255))
@@ -244,15 +247,20 @@ object EdgeMath {
     }
 
     /**
-     * One frame. tabletColor: the tablet's UiStatus color; cue: the comma's "edge" ("curve" / "boost" / "" / "off").
+     * One frame. tabletColor: the tablet's UiStatus color; cue: the comma's "edge" ("curve" / "boost" / "" / "off");
+     * motion: the comma's border animations ("edgeM", Galaxy's Visuals since the Dec 22 sync): "" all of them, "reduce"
+     * one sweep per change with the glows kept, "off" the gradient alone (upstream's status_edge.draw: off wins).
      * Returns the glow: > 0 the curve's warm pulse, < 0 Boost's green one, 0 none. `sweep.pixels` is the border.
      */
-    fun frame(w: Float, h: Float, tabletColor: Int, warning: Boolean, longActive: Boolean, cue: String, now: Double): Double {
+    fun frame(w: Float, h: Float, tabletColor: Int, warning: Boolean, longActive: Boolean, cue: String, now: Double,
+              motion: String = ""): Double {
       val resized = size != Pair(w, h)
       if (resized) { size = Pair(w, h); diag = diagonal(w, h) }
+      val animate = motion != "off"
       var (role, pulse) = glow(roleOf(tabletColor), warning, cue == "curve" && !warning, longActive, cue == "boost" && !warning,
                                cue != "off", now)
-      val (r2, single) = handoff(role, longActive && !warning, now)
+      var (r2, single) = handoff(role, longActive && !warning, now)
+      if (!animate) pulse = 0.0 else if (motion == "reduce") single = true
       role = r2
       if (warning || (role !in COLORS && role != OFF)) {
         if (warning || role != OVERRIDE) established = null
@@ -265,12 +273,16 @@ object EdgeMath {
         val fromOverride = solid == OVERRIDE
         solid = null
         sweep.select(role, diag, now, resized, single)
-        if (fromOverride && role in COLORS && established != null && established != role) sweep.started = now
+        if (!animate) sweep.settle()
+        else {
+          if (fromOverride && role in COLORS && established != null && established != role) sweep.started = now
+          sweep.advance(now)
+        }
         established = role
-        sweep.advance(now)
       }
-      animating = sweep.started != null || pulse != 0.0 || (cue == "curve" && curveStarted != null && now - curveStarted!! < CURVE_PULSES_S) ||
-                  (cue == "boost" && longActive) || boostStarted != null
+      animating = animate && (sweep.started != null || pulse != 0.0 ||
+                  (cue == "curve" && curveStarted != null && now - curveStarted!! < CURVE_PULSES_S) ||
+                  (cue == "boost" && longActive) || boostStarted != null)
       return pulse
     }
   }

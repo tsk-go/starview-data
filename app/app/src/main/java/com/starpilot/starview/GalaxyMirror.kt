@@ -168,10 +168,14 @@ object GalaxyMirror {
           }
         })
       }
+      line.tag = LINKS_TAG   // GalaxyCards keeps it with its row
       col.addView(line, ui.lp(0, ui.gap))
     } catch (e: Exception) {
     }
   }
+
+  /** the tag of a row's link strip (it is a view of its own in the page's column) */
+  const val LINKS_TAG = "galaxy-links"
 
   /** the learned value beside a slider's value (Galaxy's gx-setting-learned: small, secondary text) */
   @JvmStatic
