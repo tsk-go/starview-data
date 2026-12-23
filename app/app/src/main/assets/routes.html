@@ -21,6 +21,10 @@
     display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
   .sv-card { padding: 14px 16px; }
   #sv-panel > * { flex: none; }
+  #sv-refusal { position: fixed; left: 20px; bottom: 20px; z-index: 40; max-width: min(720px, calc(100vw - 430px));
+    display: flex; gap: 14px; align-items: center; background: var(--surface-solid-raised, var(--surface-solid, #1c1a24));
+    border-color: var(--danger, #e5484d); box-shadow: 0 8px 28px rgba(0,0,0,.55); }
+  #sv-refusal p { margin: 0; flex: 1; }
   .sv-card h2 { margin: 0; font-size: 17px; font-weight: 500; }
   .sv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0;
     border-bottom: 1px solid var(--outline-variant, #262a33); font-size: 15px; }
@@ -66,6 +70,7 @@
     }
     const realFetch = window.fetch.bind(window)
     window.fetch = async function (input, init) {
+      let watched = null
       try {
         const url = new URL(typeof input === "string" ? input : input.url, location.href)
         if (init && String(init.method).toUpperCase() === "POST" && sv.armFor &&
@@ -76,10 +81,17 @@
             return new Response(JSON.stringify({ error: "The tablet's screen is shown", code: "tablet_screen" }),
               { status: 409, headers: { "Content-Type": "application/json" } })
           }
+          watched = purpose
           await sv.armFor(body.routeId, purpose)
         }
       } catch (e) {}
-      return realFetch(input, init)
+      const resp = await realFetch(input, init)
+      // Galaxy's export client clears its own error at once (its refresh after a failed start), so a refusal - the car
+      // on, another viewer - left the page as it was: say it in the panel
+      if (watched && sv.answered) {
+        try { sv.answered(watched, resp.ok, resp.ok ? null : await resp.clone().json()) } catch (e) { sv.answered(watched, resp.ok, null) }
+      }
+      return resp
     }
   })()
 </script>
@@ -102,7 +114,7 @@ const state = reactive({
   pieces: { comma: null, tablet: null }, off: { comma: prefs.offComma || null, tablet: prefs.offTablet || null },
   piecesError: "", restarting: false,
   tablet: { on: false, active: false, t: 0, dur: 0, paused: false, speed: 1, loading: false, error: "" },
-  job: null, message: "",
+  job: null, message: "", refusal: "",
 })
 const live = { workspace: null, viewer: null }   // Galaxy's own component instances (not reactive)
 
@@ -159,6 +171,17 @@ sv.armFor = async (routeId, purpose) => {
   if (!state.pieces.comma) return
   const r = await sv.call("request", { action: "ui_export", op: "arm", route: routeId, purpose, off: offList("comma") }, 5000)
   if (!r?.ok) state.message = "The comma didn't take the pieces (" + (r?.error || "no answer") + "): Galaxy's own screen is used."
+}
+// Galaxy's own refusal texts, said for the tablet (its page shows none of them: see the fetch wrapper)
+const WHY = {
+  not_offroad: "with the car on, the comma replays only with Galaxy's Force Drive State on Offroad (and the comma's Dec 23 update); else turn the car off",
+  storage_low: "the comma is short of free space for the video (Galaxy keeps 10% of it free)",
+  busy: "the comma is busy with another replay or export",
+}
+sv.answered = (purpose, ok, body) => {    // exports only: Galaxy's viewer shows a preview's own refusal
+  if (purpose !== "export") return
+  if (ok) { state.refusal = ""; return }
+  state.refusal = "The export didn't start: " + (WHY[body?.code] || body?.error || "the comma didn't answer") + "."
 }
 
 // ---------------------------------------------------------------------------------------------- the comma's preview
@@ -293,6 +316,8 @@ const Root = {
     <button type="button" class="gx-btn gx-btn--tonal" @click="close"><i class="bi bi-arrow-left" aria-hidden="true"></i>StarView</button>
     <h1>Routes</h1><span class="sv-sub">Drives saved on the comma · Galaxy's Routes page</span>
   </header>
+  <div v-if="s.refusal" id="sv-refusal" class="gx-card sv-card" role="alert"><p class="sv-note">{{ s.refusal }}</p>
+    <button class="gx-btn gx-btn--tonal gx-btn--sm" aria-label="Close" @click="s.refusal = ''"><i class="bi bi-x-lg"></i></button></div>
   <div id="sv-main">
     <div id="sv-galaxy">
       <p v-if="s.auth === 'checking'" class="gx-note">Opening Galaxy…</p>

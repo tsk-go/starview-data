@@ -54,6 +54,9 @@ Galaxy's real web folder: `python3 server.py <openpilot>/openpilot/starpilot/gal
 Galaxy's replay start armed first with the pieces, the tablet's screen, back) and, with `HANG_START=1` on the server,
 `python3 pics.py OUT_DIR` (pictures with StarView's colours: `theme.py <app>/.../starview > theme.css` first). `bridge.js`
 stands in for RoutesPage's `StarViewRoutes`. The native side's own checks and pictures: `render/RoutesPicTest.kt`.
+`python3 check_exports.py <galaxy web> <routes.html>` (3.0.1; starts the stand-in itself) runs Galaxy's Export segment in
+three worlds: `EXPORT=1` (it renders 4 s, then Galaxy's MP4 link), `CAR_ON=1` and `STORAGE_LOW=1` (the comma refuses, as
+with the car on or a comma kept full; Galaxy's page clears its own error, the page's banner says why).
 
 ## `run_stubbed.py`: the comma's StarView tests on a PC
 

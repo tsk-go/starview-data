@@ -144,6 +144,8 @@ object RoutesPage {
       override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
         val u = request.url.toString()
         if (u.startsWith(base) && u.substring(base.length).let { it.isEmpty() || it.startsWith("#") }) return false
+        // a Galaxy file (an export's MP4, footage, logs) the page navigated to instead of handing to the download listener
+        if (u.startsWith(base + "api/")) { download(a, u, null, null); return true }
         // links out of the page (help, connect, relay setup) open in the browser
         try { a.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse(u))) } catch (e: Exception) {}
         return true
