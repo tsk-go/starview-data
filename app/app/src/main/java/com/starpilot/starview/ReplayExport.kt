@@ -63,6 +63,8 @@ object ReplayExport {
   private var panel: WeakReference<ExportPanel>? = null
   @Volatile var job: Job? = null
   @Volatile var lastMessage: String? = null
+  /** 3.0.0: the Routes tab steps aside while the tablet's screen is recorded (true), and comes back after (false). */
+  var onRecording: ((Boolean) -> Unit)? = null
 
   /** MainActivity.hybNavMapTick, every screen tick */
   @JvmStatic
@@ -79,7 +81,8 @@ object ReplayExport {
   // ---------------------------------------------------------------------------------------------- the chip
   private fun chipTick(act: MainActivity) {
     val bar = act.hybReplayBar()
-    val replaying = Replay.INSTANCE.active && bar != null && bar.visibility == View.VISIBLE && bar.isShown
+    // 3.0.0: the Routes tab (RoutesPage) replaces the chip; a job started there still shows on its own panel
+    val replaying = false && Replay.INSTANCE.active && bar != null && bar.visibility == View.VISIBLE && bar.isShown
     val recording = (job as? TabletJob)?.hiding == true
     var c = chip?.get()
     if (!replaying || recording) {
@@ -442,6 +445,7 @@ object ReplayExport {
     private fun hide(on: Boolean) {
       val hud = act.hybHud()
       if (on && !hiding) {
+        try { onRecording?.invoke(true) } catch (e: Exception) {}
         hiding = true
         val ui = act.hybSettings()
         for ((k, v) in roadOff) { held[k] = ui?.get(k) ?: true; UiSettings.hybHold(k, v) }
@@ -467,6 +471,7 @@ object ReplayExport {
         catcher?.let { (it.parent as? ViewGroup)?.removeView(it) }
         catcher = null
         act.hybTickNow()
+        try { onRecording?.invoke(false) } catch (e: Exception) {}
       }
     }
 

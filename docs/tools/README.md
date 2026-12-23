@@ -46,6 +46,15 @@ testImplementation("org.robolectric:robolectric:4.14.1")
 Maven Central rate-limits Robolectric's own downloader). Run `./gradlew :app:testDebugUnitTest --offline --tests
 com.starpilot.starview.PicTest`. The tablet is 1472 x 920 dp at density 2.0 (qualifiers `w1472dp-h920dp-land-xhdpi`).
 
+## `render/routes_page/`: the Routes tab's page (3.0.0) in Chrome
+
+`app/app/src/main/assets/routes.html` is Galaxy's own Routes page plus StarView's panel, so it runs in a browser against
+Galaxy's real web folder: `python3 server.py <openpilot>/openpilot/starpilot/galaxy/web <app>/app/src/main/assets/routes.html 8082 &`
+(a stand-in Galaxy: seven made-up drives, an idle replay owner), then `python3 check.py` (the list, a drive, the panel,
+Galaxy's replay start armed first with the pieces, the tablet's screen, back) and, with `HANG_START=1` on the server,
+`python3 pics.py OUT_DIR` (pictures with StarView's colours: `theme.py <app>/.../starview > theme.css` first). `bridge.js`
+stands in for RoutesPage's `StarViewRoutes`. The native side's own checks and pictures: `render/RoutesPicTest.kt`.
+
 ## `run_stubbed.py`: the comma's StarView tests on a PC
 
 `PYTHONPATH=<openpilot>:<openpilot>/opendbc_repo python3 run_stubbed.py -q <test file>` stubs the compiled modules a PC

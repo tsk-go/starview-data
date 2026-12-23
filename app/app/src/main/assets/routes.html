@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routes</title>
+<!-- StarView's Routes tab (RoutesPage.kt): Galaxy's own Routes page (record-history.js, route-workspace.js, replay.js),
+     loaded from the comma with Galaxy's origin, plus StarView's "Show in the video" panel. -->
+<link rel="stylesheet" href="./vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="./css/galaxy.css">
+<style>
+  html, body { margin: 0; background: var(--background, #0b0c0f); }
+  #sv-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 14px; height: 56px;
+    padding: 0 20px; background: var(--background, #0b0c0f); border-bottom: 1px solid var(--outline-variant, #262a33); }
+  #sv-top h1 { margin: 0; font-size: 19px; font-weight: 500; }
+  #sv-top .sv-sub { color: var(--text-muted, #8d93a0); font-size: 14px; }
+  #sv-main { display: flex; gap: 18px; align-items: flex-start; padding: 6px 20px 28px; }
+  #sv-galaxy { flex: 1; min-width: 0; }
+  #sv-galaxy .gx-view { max-width: none; margin: 0; }
+  #sv-panel { flex: none; width: 370px; position: sticky; top: 70px; max-height: calc(100vh - 84px); overflow: auto;
+    display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .sv-card { padding: 14px 16px; }
+  #sv-panel > * { flex: none; }
+  .sv-card h2 { margin: 0; font-size: 17px; font-weight: 500; }
+  .sv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0;
+    border-bottom: 1px solid var(--outline-variant, #262a33); font-size: 15px; }
+  .sv-row:last-child { border-bottom: 0; }
+  .sv-group { margin: 14px 0 2px; color: var(--text-muted, #8d93a0); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .sv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .sv-seg { display: flex; gap: 4px; margin-top: 10px; }
+  .sv-seg .gx-btn { flex: 1; justify-content: center; }
+  .sv-note { color: var(--text-muted, #8d93a0); font-size: 13px; margin: 6px 0 0; }
+  .sv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .sv-play { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .sv-play .gx-btn { white-space: nowrap; padding-inline: 12px; }
+  .sv-play input[type=range] { flex: 1; }
+  .sv-time { font-variant-numeric: tabular-nums; color: var(--text-muted, #8d93a0); font-size: 13px; min-width: 88px; text-align: right; }
+  progress.sv-progress { width: 100%; height: 6px; margin-top: 8px; }
+  /* the tablet's own screen: Galaxy's viewer makes room, StarView draws the tablet's screen over this box */
+  body.sv-tablet .gx-route-workspace__viewer > :not(.gx-route-workspace__toolbar) { display: none !important; }
+  body.sv-tablet .gx-route-workspace__viewer::after { content: "Tablet's screen"; display: flex; align-items: center;
+    justify-content: center; margin: 0 var(--sv-box-x, 14px) var(--sv-box-x, 14px); aspect-ratio: var(--sv-aspect, 1.6);
+    border-radius: 10px; background: #000; color: #555b66; font-size: 14px; }
+</style>
+<script>
+  // Before Galaxy's modules (they are deferred): StarView's bridge and Galaxy's replay requests armed with the pieces.
+  (function () {
+    const native = window.StarViewRoutes || null
+    const waiting = new Map()
+    let next = 1
+    const sv = window.sv = {
+      native,
+      // native -> page: the answer to a request
+      done(id, result) { const w = waiting.get(id); if (w) { waiting.delete(id); clearTimeout(w.timer); w.resolve(result) } },
+      call(method, args, timeout = 8000) {
+        return new Promise(resolve => {
+          if (!native) { resolve({ ok: false, error: "no StarView" }); return }
+          const id = next++
+          const timer = setTimeout(() => { waiting.delete(id); resolve({ ok: false, error: "timeout" }) }, timeout)
+          waiting.set(id, { resolve, timer })
+          try { native[method](id, JSON.stringify(args || {})) } catch (e) { waiting.delete(id); clearTimeout(timer); resolve({ ok: false, error: String(e) }) }
+        })
+      },
+      sync(method, ...args) { try { return native ? JSON.parse(native[method](...args) || "null") : null } catch (e) { return null } },
+      armFor: null,
+    }
+    const realFetch = window.fetch.bind(window)
+    window.fetch = async function (input, init) {
+      try {
+        const url = new URL(typeof input === "string" ? input : input.url, location.href)
+        if (init && String(init.method).toUpperCase() === "POST" && sv.armFor &&
+            (url.pathname === "/api/replay/start" || url.pathname === "/api/replay/export-start")) {
+          const body = JSON.parse(init.body || "{}")
+          const purpose = url.pathname.endsWith("export-start") ? "export" : "view"
+          if (purpose === "view" && sv.tabletScreen && sv.tabletScreen()) {     // the tablet's own screen is previewed instead
+            return new Response(JSON.stringify({ error: "The tablet's screen is shown", code: "tablet_screen" }),
+              { status: 409, headers: { "Content-Type": "application/json" } })
+          }
+          await sv.armFor(body.routeId, purpose)
+        }
+      } catch (e) {}
+      return realFetch(input, init)
+    }
+  })()
+</script>
+</head>
+<body>
+<div id="sv-app"></div>
+<script type="module">
+import { createApp, reactive, markRaw } from "./vendor/vue/vue.esm-browser.js"
+import { LocalRecordingsPage } from "./js/record-history.js"
+import { RouteWorkspace } from "./js/route-workspace.js"
+import { ReplayViewer } from "./js/replay.js"
+
+const sv = window.sv
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+const prefs = sv.sync("prefs") || {}
+const state = reactive({
+  routePath: "/recordings", auth: "checking", authError: "",
+  inRoute: false, replay: false, route: null, segment: null, routeReady: false,
+  screen: prefs.screen === "tablet" ? "tablet" : "comma", scene: !!prefs.scene,
+  pieces: { comma: null, tablet: null }, off: { comma: prefs.offComma || null, tablet: prefs.offTablet || null },
+  piecesError: "", restarting: false,
+  tablet: { on: false, active: false, t: 0, dur: 0, paused: false, speed: 1, loading: false, error: "" },
+  job: null, message: "",
+})
+const live = { workspace: null, viewer: null }   // Galaxy's own component instances (not reactive)
+
+// ---------------------------------------------------------------------------------------------- the pieces
+function offList(screen) { return (state.off[screen] || []).slice() }
+function save() {
+  sv.native?.savePrefs(JSON.stringify({ screen: state.screen, scene: state.scene, offComma: state.off.comma, offTablet: state.off.tablet }))
+}
+async function loadPieces() {
+  const t = sv.sync("tabletPieces")
+  if (t) {
+    state.pieces.tablet = t.pieces
+    if (!state.off.tablet) state.off.tablet = t.pieces.filter(p => !p.on).map(p => p.key)
+  }
+  const r = await sv.call("request", { action: "ui_export", op: "pieces" }, 10000)
+  if (r && r.ok && Array.isArray(r.pieces)) {
+    state.pieces.comma = r.pieces
+    if (!state.off.comma) state.off.comma = r.pieces.filter(p => !p.on).map(p => p.key)
+    state.piecesError = ""
+  } else state.piecesError = r?.carOn ? "The comma's screen can be replayed with the car off." : "The comma's pieces didn't load: " + (r?.error || "no answer")
+}
+function groups(screen) {
+  const out = []
+  for (const p of state.pieces[screen] || []) {
+    let g = out.find(x => x.name === p.group)
+    if (!g) { g = { name: p.group, items: [] }; out.push(g) }
+    g.items.push(p)
+  }
+  return out
+}
+function isOn(screen, key) { return !(state.off[screen] || []).includes(key) }
+function setPiece(screen, key, on) {
+  const off = new Set(state.off[screen] || [])
+  if (on) off.delete(key); else off.add(key)
+  state.off[screen] = [...off]
+  changed(screen)
+}
+function setAll(screen, on) { state.off[screen] = on ? [] : (state.pieces[screen] || []).map(p => p.key); changed(screen) }
+function likeScreen(screen) { state.off[screen] = (state.pieces[screen] || []).filter(p => !p.on).map(p => p.key); changed(screen) }
+let restartTimer = null
+function changed(screen) {
+  save()
+  if (screen === "tablet") { if (state.tablet.on) tabletHold(); return }
+  clearTimeout(restartTimer)
+  restartTimer = setTimeout(restartComma, 700)      // a few switches in a row: one restart
+}
+
+// Galaxy's replay requests (start, export-start) carry the comma's pieces: armed on the comma right before
+let piecesLoaded = null
+sv.tabletScreen = () => state.screen === "tablet"
+sv.armFor = async (routeId, purpose) => {
+  if (!routeId) return
+  if (!state.pieces.comma && piecesLoaded) await Promise.race([piecesLoaded, sleep(4000)])
+  if (!state.pieces.comma) return
+  const r = await sv.call("request", { action: "ui_export", op: "arm", route: routeId, purpose, off: offList("comma") }, 5000)
+  if (!r?.ok) state.message = "The comma didn't take the pieces (" + (r?.error || "no answer") + "): Galaxy's own screen is used."
+}
+
+// ---------------------------------------------------------------------------------------------- the comma's preview
+function replayClient() { try { return sessionStorage.getItem("galaxy-replay-client") } catch { return null } }
+async function restartComma() {
+  const ws = live.workspace, v = live.viewer
+  if (!ws || state.screen !== "comma" || ws.viewMode !== "replay" || !v || state.restarting) return
+  const position = v.replay?.position
+  state.restarting = true
+  try {
+    ws.replayMounted = false                       // Galaxy's viewer stops its session as it goes
+    const client = replayClient()
+    for (let i = 0; i < 40 && client; i++) {         // until the owner has let it go
+      await sleep(250)
+      try {
+        const s = await (await fetch("./api/replay/status?clientId=" + client, { credentials: "same-origin", cache: "no-store" })).json()
+        if (!s.sessionId || ["stopped", "ended", "failed", "idle"].includes(s.state)) break
+      } catch { break }
+    }
+    ws.replayMounted = true                        // a new start, armed with the new pieces
+    if (typeof position === "number") {
+      for (let i = 0; i < 80; i++) {
+        await sleep(250)
+        const nv = live.viewer
+        if (nv && nv !== v && nv.playing && nv.replay && ["playing", "paused"].includes(nv.replay.state) && !nv.controlsBusy) {
+          if (Math.abs(nv.replay.position - position) > 1) nv.seek(position)
+          break
+        }
+      }
+    }
+  } finally { state.restarting = false }
+}
+
+// ---------------------------------------------------------------------------------------------- the tablet's screen
+let lastRect = "", tabletSeg = null
+function tabletBox() {
+  const card = document.querySelector(".gx-route-workspace__viewer")
+  const bar = card?.querySelector(".gx-route-workspace__toolbar")
+  if (!card || !bar) return null
+  const c = card.getBoundingClientRect(), b = bar.getBoundingClientRect()
+  const pad = 14, w = c.width - 2 * pad, aspect = state.tablet.aspect || 1.6
+  return { x: c.left + pad, y: b.bottom, w, h: w / aspect, top: 56, viewH: window.innerHeight, dpr: window.devicePixelRatio || 1 }
+}
+function tabletHold() {
+  sv.native?.tablet(JSON.stringify({ op: "hold", off: offList("tablet"), scene: state.scene }))
+}
+function tabletStart(ws) {
+  state.tablet.on = true
+  tabletSeg = ws.segment?.number ?? 0
+  lastRect = ""
+  const info = sv.sync("tablet", JSON.stringify({ op: "start", route: ws.routeId, at: tabletSeg * 60, off: offList("tablet"), scene: state.scene }))
+  state.tablet.aspect = info?.aspect || 1.6
+  document.documentElement.style.setProperty("--sv-aspect", String(state.tablet.aspect))
+}
+function tabletStop() {
+  if (!state.tablet.on) return
+  state.tablet.on = false
+  sv.native?.tablet(JSON.stringify({ op: "stop" }))
+}
+function tabletControl(op, value = 0) { sv.native?.tablet(JSON.stringify({ op: "control", control: op, value })) }
+function tabletSeek(t) { tabletControl("seek", t) }
+
+// ---------------------------------------------------------------------------------------------- following Galaxy's page
+function follow() {
+  const ws = live.workspace
+  state.inRoute = !!ws
+  state.routeReady = !!ws && ws.status === "ready"
+  state.replay = !!ws && ws.viewMode === "replay"
+  state.route = ws?.routeId || null
+  state.segment = ws?.segment?.number ?? null
+  const wantTablet = state.replay && state.routeReady && state.screen === "tablet" && !!ws?.replayable
+  if (wantTablet && !state.tablet.on) {
+    if (ws.replayMounted) ws.replayMounted = false
+    tabletStart(ws)
+  } else if (!wantTablet && state.tablet.on) {
+    tabletStop()
+    if (ws && state.replay && state.screen === "comma" && ws.replayable && !ws.exports?.running) ws.replayMounted = true
+  }
+  document.body.classList.toggle("sv-tablet", state.tablet.on)
+  if (state.tablet.on) {
+    if (ws.replayMounted) ws.replayMounted = false
+    if (state.segment !== null && state.segment !== tabletSeg) { tabletSeg = state.segment; tabletSeek(tabletSeg * 60) }
+    const box = tabletBox()
+    const key = box ? [box.x, box.y, box.w, box.h, box.viewH].map(v => Math.round(v)).join(",") : "none"
+    if (key !== lastRect) { lastRect = key; sv.native?.tablet(JSON.stringify({ op: "rect", ...(box || {}) })) }
+    const s = sv.sync("tabletStatus")
+    if (s) Object.assign(state.tablet, s)
+  }
+  const j = sv.sync("job")
+  state.job = j && j.busy ? j : null
+  if (j?.message) state.message = j.message
+}
+function pickScreen(screen) {
+  if (state.screen === screen) return
+  state.screen = screen
+  save()
+  follow()
+}
+function setScene(on) { state.scene = on; save(); if (state.tablet.on) tabletHold() }
+function exportTablet(segment) {
+  const ws = live.workspace
+  if (!ws) return
+  const r = sv.sync("exportTablet", JSON.stringify({ route: ws.routeId, segment, off: offList("tablet"), scene: state.scene }))
+  if (r && !r.ok) state.message = r.error
+}
+function close() { tabletStop(); sv.native?.close() }
+sv.back = () => {                              // Android's back: Galaxy's back arrow first, then the tab closes
+  if (state.routePath !== "/recordings") { state.routePath = "/recordings"; return true }
+  close(); return true
+}
+sv.leave = () => { tabletStop() }
+
+// ---------------------------------------------------------------------------------------------- the app
+async function signIn() {
+  try {
+    const r = await fetch("./api/auth/session", { credentials: "same-origin", cache: "no-store" })
+    const a = await r.json()
+    state.auth = a.authenticated ? "ok" : "denied"
+    state.authError = a.authenticated ? "" : "Galaxy didn't let this tablet in (local access is off)."
+  } catch (e) { state.auth = "denied"; state.authError = "Galaxy can't be reached on the comma." }
+}
+const time = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") }
+
+const Root = {
+  components: { LocalRecordingsPage },
+  data: () => ({ s: state }),
+  methods: { groups, isOn, setPiece, setAll, likeScreen, pickScreen, setScene, exportTablet, close, time, tabletControl, tabletSeek,
+    go(path) { state.routePath = path; window.scrollTo(0, 0) },
+    unauthorized() { state.auth = "checking"; signIn() } },
+  template: `
+  <header id="sv-top">
+    <button type="button" class="gx-btn gx-btn--tonal" @click="close"><i class="bi bi-arrow-left" aria-hidden="true"></i>StarView</button>
+    <h1>Routes</h1><span class="sv-sub">Drives saved on the comma · Galaxy's Routes page</span>
+  </header>
+  <div id="sv-main">
+    <div id="sv-galaxy">
+      <p v-if="s.auth === 'checking'" class="gx-note">Opening Galaxy…</p>
+      <div v-else-if="s.auth === 'denied'" class="gx-card sv-card"><h2>Routes aren't available</h2><p class="sv-note">{{ s.authError }}</p>
+        <div class="sv-actions"><button class="gx-btn gx-btn--tonal" @click="unauthorized">Try again</button></div></div>
+      <LocalRecordingsPage v-else mode="local" :remote="false" :unauthorized="unauthorized" :route-path="s.routePath" :go="go" />
+    </div>
+    <aside id="sv-panel" v-if="s.inRoute && s.replay && s.routeReady">
+      <section class="gx-card sv-card">
+        <h2>Show in the video</h2>
+        <p class="sv-note">The preview shows what's on. Export segment or route makes the same video.</p>
+        <div class="gx-tabs gx-segmented sv-seg" role="group" aria-label="Screen">
+          <button class="gx-btn gx-btn--tonal" :aria-pressed="s.screen === 'comma'" @click="pickScreen('comma')">Comma's screen</button>
+          <button class="gx-btn gx-btn--tonal" :aria-pressed="s.screen === 'tablet'" @click="pickScreen('tablet')">Tablet's screen</button>
+        </div>
+        <template v-if="s.screen === 'tablet'">
+          <div class="sv-play">
+            <button class="gx-btn gx-btn--tonal" aria-label="Back ten seconds" @click="tabletSeek(s.tablet.t - 10)"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <button class="gx-btn gx-btn--tonal" @click="tabletControl(s.tablet.paused ? 'resume' : 'pause')"><i class="bi" :class="s.tablet.paused ? 'bi-play-fill' : 'bi-pause-fill'"></i>{{ s.tablet.paused ? 'Play' : 'Pause' }}</button>
+            <button class="gx-btn gx-btn--tonal" aria-label="Forward ten seconds" @click="tabletSeek(s.tablet.t + 10)"><i class="bi bi-arrow-clockwise"></i></button>
+            <span class="sv-time">{{ time(s.tablet.t) }} / {{ time(s.tablet.dur) }}</span>
+          </div>
+          <div class="sv-play"><input type="range" aria-label="Position" min="0" :max="s.tablet.dur || 60" step="1" :value="s.tablet.t" @change="tabletSeek(Number($event.target.value))"></div>
+          <p v-if="s.tablet.error" class="sv-note">{{ s.tablet.error }}</p>
+          <p v-else-if="s.tablet.loading" class="sv-note">Loading the drive…</p>
+          <div class="sv-actions"><span class="sv-time" style="text-align:left;min-width:0">Export</span>
+            <button class="gx-btn gx-btn--tonal" :disabled="!!s.job || s.segment === null" @click="exportTablet(s.segment)"><i class="bi bi-download"></i>Segment {{ s.segment }}</button>
+            <button class="gx-btn gx-btn--tonal" :disabled="!!s.job" @click="exportTablet(null)"><i class="bi bi-download"></i>Whole route</button>
+          </div>
+          <p class="sv-note">Recorded from this tablet's screen at normal speed · Download/StarView/Videos.</p>
+        </template>
+      </section>
+      <section v-if="s.job || s.message" class="gx-card sv-card" role="status">
+        <template v-if="s.job"><strong>{{ s.job.text }}</strong><progress class="sv-progress" :value="s.job.progress" max="1"></progress>
+          <div class="sv-actions"><button class="gx-btn gx-btn--tonal" @click="sv.native && sv.native.cancelJob()">Cancel</button></div></template>
+        <p v-else class="sv-note">{{ s.message }}</p>
+      </section>
+      <section class="gx-card sv-card">
+        <div v-if="s.screen === 'tablet'" class="gx-tabs gx-segmented sv-seg" role="group" aria-label="Background">
+          <button class="gx-btn gx-btn--tonal" :aria-pressed="!s.scene" @click="setScene(false)">Road camera</button>
+          <button class="gx-btn gx-btn--tonal" :aria-pressed="s.scene" @click="setScene(true)">Scene</button>
+        </div>
+        <div class="sv-chips">
+          <button class="gx-btn gx-btn--tonal gx-btn--sm" @click="setAll(s.screen, true)">All</button>
+          <button class="gx-btn gx-btn--tonal gx-btn--sm" @click="setAll(s.screen, false)">None</button>
+          <button class="gx-btn gx-btn--tonal gx-btn--sm" @click="likeScreen(s.screen)">Like my screen</button>
+        </div>
+        <p v-if="s.screen === 'comma' && s.piecesError" class="sv-note">{{ s.piecesError }}</p>
+        <p v-if="s.screen === 'comma' && s.restarting" class="sv-note">Restarting the preview with these pieces…</p>
+        <template v-for="g in groups(s.screen)" :key="g.name">
+          <div class="sv-group">{{ g.name }}</div>
+          <div v-for="p in g.items" :key="p.key" class="sv-row">
+            <span>{{ p.label }}</span>
+            <label class="gx-switch"><input type="checkbox" role="switch" :aria-label="p.label" :checked="isOn(s.screen, p.key)" @change="setPiece(s.screen, p.key, $event.target.checked)"><span class="gx-switch__track"></span><span class="gx-switch__thumb"></span></label>
+          </div>
+        </template>
+      </section>
+    </aside>
+  </div>`,
+}
+const app = createApp(Root)
+app.config.globalProperties.sv = sv
+app.mixin({
+  mounted() {
+    if (this.$.type === RouteWorkspace) live.workspace = markRaw(this)
+    else if (this.$.type === ReplayViewer) live.viewer = markRaw(this)
+  },
+  beforeUnmount() {
+    if (live.workspace === this) live.workspace = null
+    if (live.viewer === this) live.viewer = null
+  },
+})
+app.mount("#sv-app")
+setInterval(follow, 200)
+window.addEventListener("scroll", () => { if (state.tablet.on) follow() }, { passive: true })
+piecesLoaded = signIn().then(loadPieces)
+</script>
+</body>
+</html>

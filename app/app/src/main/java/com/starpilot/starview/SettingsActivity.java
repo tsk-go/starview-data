@@ -1552,7 +1552,13 @@ public final class SettingsActivity extends AppCompatActivity implements GxHost 
             all = all2;
             it = it2;
         }
+        hybRoutesTile(grid);   // 3.0.0: the Routes tab, the sixth tile (RoutesPage)
         return grid;
+    }
+
+    /** 3.0.0: Settings' home gets the Routes tab in its empty corner (RoutesPage.homeTile; ui is private in 2.84.1's code). */
+    final void hybRoutesTile(GridLayout grid) {
+        RoutesPage.homeTile(this, this.ui, grid);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
