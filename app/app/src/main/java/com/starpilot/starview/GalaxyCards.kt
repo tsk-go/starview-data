@@ -27,8 +27,8 @@ import org.json.JSONObject
  *   says it doesn't apply - unless it needs a repair, or works while its switch is blocked (it may be what unblocks it).
  * - the row: "Reset" (with its arrow) where StarView said "Default"; a slider's two ends under it, left and right, instead
  *   of "min to max · step"; Galaxy's sliders icon (AdvIcon; the "Adv" tag until Dec 23) beside settings Galaxy marks
- *   advanced; Galaxy's long explanations (BRIEF) start
- *   as their first sentence with "More".
+ *   advanced; our star (OursStar, 3.0.3) beside the settings that are ours or that we changed; Galaxy's long
+ *   explanations (BRIEF) start as their first sentence with "More".
  *
  * Hooked from GalaxySettingsView.hybGuide (ours, called by the hybrid patch in draw right after backBar): [begin] notes
  * where the page's own views start and posts [arrange], which runs once draw has added everything. Rows are found by
@@ -124,7 +124,8 @@ object GalaxyCards {
 
   /** one row of the page's answer, as Galaxy's setting-groups.js reads it */
   class Row(val index: Int, val id: String, val key: String, val label: String, val value: String, val available: Boolean, val repair: String,
-            val confirm: Boolean, val heading: Boolean, val collapsed: Boolean, val advanced: Boolean)
+            val confirm: Boolean, val heading: Boolean, val collapsed: Boolean, val advanced: Boolean,
+            val ours: OursStar.Mark? = null)
 
   fun rowsOf(data: JSONObject?): List<Row> {
     val a = data?.optJSONArray("rows") ?: return emptyList()
@@ -136,7 +137,7 @@ object GalaxyCards {
                      else o.optString("level") == "advanced"
       Row(i, o.optString("id"), o.optString("key"), o.optString("label"), o.optString("value"), o.optBoolean("available", true),
           o.optString("repairValue"), o.optBoolean("confirm"), o.optBoolean("heading") || o.optString("key").startsWith("heading:"),
-          o.optBoolean("collapsed"), advanced)
+          o.optBoolean("collapsed"), advanced, OursStar.of(o))
     }
   }
 
@@ -263,6 +264,9 @@ object GalaxyCards {
     for (v in children) {
       if (after.isNotEmpty()) { after.add(v); continue }
       if (v.tag == GalaxyMirror.LINKS_TAG && entries.isNotEmpty()) { entries.last().views.add(v); continue }
+      // the page's own title, not a row, when its first setting has the same name (Parked Power; until 3.0.3 it was taken
+      // for that setting and the page stayed without its cards)
+      if (entries.isEmpty() && v is TextView && v.text?.toString() == data.optString("title")) { before.add(v); continue }
       val k = (next until drawn.size).firstOrNull { holds(v, drawn[it]) }
       if (k == null) { if (entries.isEmpty()) before.add(v) else after.add(v); continue }
       entries.add(Entry(drawn[k], mutableListOf(v)))
@@ -347,23 +351,28 @@ object GalaxyCards {
       }
     }
     if (row == null) return
-    if (row.advanced) {
+    val marks = mutableListOf<Pair<View, LinearLayout.LayoutParams>>()
+    // our star (OursStar, 3.0.3), then Galaxy's sliders icon since Dec 23 (was the "Adv" text; AdvIcon), in Galaxy's order
+    row.ours?.let {
+      marks += OursStar.view(v.context, it, r.label, dp(22), dp(9)) to
+        LinearLayout.LayoutParams(dp(40), dp(40)).apply { leftMargin = dp(1); rightMargin = dp(-9); topMargin = dp(-9); bottomMargin = dp(-9) }
+    }
+    if (row.advanced) marks += ImageView(v.context).apply {
+      setImageDrawable(AdvIcon(dp(22)))
+      contentDescription = "Advanced control"
+    } to LinearLayout.LayoutParams(dp(22), dp(22)).apply { leftMargin = dp(10) }
+    if (marks.isNotEmpty()) {
       val label = texts.firstOrNull { it.text?.toString() == r.label }
       val holder = label?.parent as? LinearLayout
       if (label != null && holder != null) {
-        // Galaxy's sliders icon since Dec 23 (was the "Adv" text; AdvIcon), about the label's height as in Galaxy
-        val tag = ImageView(v.context).apply {
-          setImageDrawable(AdvIcon(dp(22)))
-          contentDescription = "Advanced control"
-        }
-        val lp = LinearLayout.LayoutParams(dp(22), dp(22)).apply { leftMargin = dp(10) }
-        if (holder.orientation == LinearLayout.HORIZONTAL) holder.addView(tag, holder.indexOfChild(label) + 1, lp)
-        else {
+        if (holder.orientation == LinearLayout.HORIZONTAL) {
+          marks.forEachIndexed { i, (m, lp) -> holder.addView(m, holder.indexOfChild(label) + 1 + i, lp) }
+        } else {
           val at = holder.indexOfChild(label)
           holder.removeView(label)
           val line = LinearLayout(v.context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
           line.addView(label, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-          line.addView(tag, lp)
+          for ((m, lp) in marks) line.addView(m, lp)
           holder.addView(line, at)
         }
       }

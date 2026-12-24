@@ -125,6 +125,13 @@ A film for the owner: `ffmpeg -framerate 10 -i OUT/<name>_before/%04d.png -frame
 The sliders icon (AdvIcon) at six moments of its 5.6 s drift, its plain colour, and the Simple / Advanced chip in both
 modes (`adv_phases.png`, `adv_chip.png`). Set up like PicTest.
 
+## `render/OursStarPicTest.kt`: our star beside Galaxy's settings (3.0.3)
+
+Draws pages from a file of rows (`picRows`, default `/tmp/ours_pages.json`: {page: [title, rows]}) made with the comma's own
+`galaxy/settings.py` `_projection` and `starview/ours.py` (import them with `raylib_nb`, `openpilot.starpilot.ui.raylib` and
+`pyray` stubbed): torque, lane, standard, power, lane_change, display, data. Set up like PicTest. Checks that every row the
+comma marks has its star and no other has one, and what a tap says; pictures `ours_<page>.png`.
+
 ## `render/GalaxyRowsTest.kt`: Galaxy's settings rows (2.90.1)
 
 GalaxyMirror on rows built the way Galaxy's `settings.py` `_projection` sends them: the global acceleration / deceleration
