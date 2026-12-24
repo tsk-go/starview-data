@@ -199,6 +199,9 @@ object GalaxyMirror {
   /** "simple" / "advanced" as the comma said last (a page's settingsMode); null: a comma without it - everything
    *  shows and there's no switch */
   @Volatile @JvmField var mode: String? = null
+  /** galaxy.css: `.gx-settings__mode button[aria-pressed="true"]:has(.gx-advanced-label)` (Dec 23) */
+  private val ADV_ON_BG = android.graphics.Color.parseColor("#382b59")
+  private val ADV_ON_TEXT = android.graphics.Color.parseColor("#cbb3ff")
   private val hiddenOn = HashMap<String, Int>()
 
   /** takes the mode from a page's answer (null or without it: nothing changes) */
@@ -246,7 +249,15 @@ object GalaxyMirror {
     val ui = CarUi(c, false)
     val line = LinearLayout(c).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
     val advanced = m == "advanced"
-    line.addView(ui.button(if (advanced) "▴  Advanced" else "▾  Simple", false) { switch(if (advanced) "simple" else "advanced") })
+    val chip = ui.button(if (advanced) "Advanced" else "▾  Simple", false) { switch(if (advanced) "simple" else "advanced") }
+    if (advanced) {
+      // Galaxy's Advanced button since Dec 23: purple while on, the sliders icon in its own colour (AdvIcon, solid)
+      chip.backgroundTintList = android.content.res.ColorStateList.valueOf(ADV_ON_BG)
+      chip.setTextColor(ADV_ON_TEXT)
+      chip.setCompoundDrawablesRelativeWithIntrinsicBounds(AdvIcon(ui.dp(20), ADV_ON_TEXT), null, null, null)
+      chip.compoundDrawablePadding = ui.dp(8)
+    }
+    line.addView(chip)
     val hidden = synchronized(hiddenOn) { hiddenOn[page ?: ""] } ?: 0
     val note = TextView(c).apply {
       text = when {

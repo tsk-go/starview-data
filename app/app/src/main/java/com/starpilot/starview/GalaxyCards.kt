@@ -26,7 +26,8 @@ import org.json.JSONObject
  * - nested settings (CHILDREN): a setting that belongs to a switch sits indented under it and is hidden while that switch
  *   says it doesn't apply - unless it needs a repair, or works while its switch is blocked (it may be what unblocks it).
  * - the row: "Reset" (with its arrow) where StarView said "Default"; a slider's two ends under it, left and right, instead
- *   of "min to max · step"; an "Adv" tag beside settings Galaxy marks advanced; Galaxy's long explanations (BRIEF) start
+ *   of "min to max · step"; Galaxy's sliders icon (AdvIcon; the "Adv" tag until Dec 23) beside settings Galaxy marks
+ *   advanced; Galaxy's long explanations (BRIEF) start
  *   as their first sentence with "More".
  *
  * Hooked from GalaxySettingsView.hybGuide (ours, called by the hybrid patch in draw right after backBar): [begin] notes
@@ -309,7 +310,7 @@ object GalaxyCards {
     bottomMargin = (v.layoutParams as? ViewGroup.MarginLayoutParams)?.bottomMargin ?: 0
   }
 
-  /** Reset for Default, the slider's two ends, the Adv tag, the brief explanation (galaxy-setting-row.js, Dec 22) */
+  /** Reset for Default, the slider's two ends, the advanced icon, the brief explanation (galaxy-setting-row.js, Dec 22 / 23) */
   private fun restyle(v: View, r: GalaxyRow, row: Row?, px: Float) {
     fun dp(x: Int) = (x * px + 0.5f).toInt()
     val texts = textViews(v)
@@ -350,12 +351,12 @@ object GalaxyCards {
       val label = texts.firstOrNull { it.text?.toString() == r.label }
       val holder = label?.parent as? LinearLayout
       if (label != null && holder != null) {
-        val tag = TextView(v.context).apply {
-          text = "Adv"; textSize = 12f; setTypeface(typeface, Typeface.BOLD); setTextColor(CarUi.Companion.getPAGE_EDGE())
-          setPadding(dp(7), dp(1), dp(7), dp(1))
-          background = GradientDrawable().apply { cornerRadius = dp(6).toFloat(); setStroke(dp(1), CarUi.Companion.getPAGE_EDGE()) }
+        // Galaxy's sliders icon since Dec 23 (was the "Adv" text; AdvIcon), about the label's height as in Galaxy
+        val tag = ImageView(v.context).apply {
+          setImageDrawable(AdvIcon(dp(22)))
+          contentDescription = "Advanced control"
         }
-        val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { leftMargin = dp(10) }
+        val lp = LinearLayout.LayoutParams(dp(22), dp(22)).apply { leftMargin = dp(10) }
         if (holder.orientation == LinearLayout.HORIZONTAL) holder.addView(tag, holder.indexOfChild(label) + 1, lp)
         else {
           val at = holder.indexOfChild(label)

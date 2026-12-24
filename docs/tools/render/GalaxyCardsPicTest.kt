@@ -23,7 +23,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Galaxy's Dec 22 settings layout on the tablet (GalaxyCards, 2.99.0): the Lane Changes page with the rows Galaxy
+ * Galaxy's Dec 22 settings layout on the tablet (GalaxyCards, 2.99.0; the advanced rows' sliders icon since Dec 23): the Lane Changes page with the rows Galaxy
  * sends for a 4th-gen Sienna (labels, ranges, levels and texts as feature_settings_owner gives them), automatic lane
  * changes on and off; the Display page's cards with the folded Border & Motion; a page with folded headings. Writes
  * picOut/cards_*.png (each page's column as the tablet draws it, 1472 dp wide at xhdpi like the tablet).
@@ -123,6 +123,12 @@ class GalaxyCardsPicTest {
     return out
   }
 
+  private fun icons(v: View, out: MutableList<android.widget.ImageView> = mutableListOf()): MutableList<android.widget.ImageView> {
+    if (v is android.widget.ImageView) out.add(v)
+    if (v is ViewGroup) for (i in 0 until v.childCount) icons(v.getChildAt(i), out)
+    return out
+  }
+
   private fun shown(v: View): Boolean {
     var p: View? = v
     while (p != null) { if (p.visibility != View.VISIBLE) return false; p = p.parent as? View }
@@ -139,7 +145,9 @@ class GalaxyCardsPicTest {
     assertFalse(anyText(col, "Default"))
     assertTrue("the slider's ends", shownText(col, "5 mph") && shownText(col, "100 mph"))
     assertFalse("no step line", texts(col).any { it.text.contains(" · step ") })
-    assertEquals("Adv beside the three advanced ones shown (the follow gap is hidden)", 3, texts(col).count { it.text.toString() == "Adv" && shown(it) && it.width > 0 })
+    assertEquals("Galaxy's sliders icon (Dec 23) beside the three advanced ones shown (the follow gap is hidden)", 3,
+      icons(col).count { it.drawable is AdvIcon && shown(it) && it.width > 0 })
+    assertFalse("no Adv text any more", anyText(col, "Adv"))
     assertTrue("brief", shownText(col, "Requires factory cruise or openpilot speed control to be engaged for a nudgeless start.  More ›"))
     assertTrue("nested rows show with the switch on", shownText(col, "Automatic lane-change delay"))
     assertFalse("the follow gap is hidden with Close lane-change gap off", shownText(col, "Lane-change follow gap"))

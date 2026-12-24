@@ -120,6 +120,11 @@ ahead was laid N times" (once, plus once per fork really taken the other way) an
 A film for the owner: `ffmpeg -framerate 10 -i OUT/<name>_before/%04d.png -framerate 10 -i OUT/<name>_anchor/%04d.png
 -filter_complex "[0]scale=960:600[a];[1]scale=960:600[b];[a][b]vstack" -pix_fmt yuv420p film.mp4`.
 
+## `render/AdvIconPicTest.kt`: Galaxy's advanced mark (3.0.2)
+
+The sliders icon (AdvIcon) at six moments of its 5.6 s drift, its plain colour, and the Simple / Advanced chip in both
+modes (`adv_phases.png`, `adv_chip.png`). Set up like PicTest.
+
 ## `render/GalaxyRowsTest.kt`: Galaxy's settings rows (2.90.1)
 
 GalaxyMirror on rows built the way Galaxy's `settings.py` `_projection` sends them: the global acceleration / deceleration
