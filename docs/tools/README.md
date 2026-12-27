@@ -97,6 +97,15 @@ steering settings; fast signals at 50 a second, columns per message (`services.c
 the comma keeps come from the EXTDATA stick: it takes the log archive's lock, mounts the stick read-only and unmounts it
 again. Writes `/data/starview/steer_NAME.json.gz`: no positions, but drive data - never in git.
 
+## `steer/sv_steer_train.py`: how the van really steers, for training its own steering network (Dec 27)
+
+`sv_steer_train.py [HOURS]` runs on the comma, parked (copied to `/data/sv_steer_train.py`; nice 19, 4 workers, stops when
+the car starts and goes on from there the next time): every drive on the comma, then those on the EXTDATA stick when it is
+there, newest first, until HOURS (12) of openpilot steering. Keeps only those stretches, 20 rows a second: speed, the curve
+driven and asked, the force sent / asked / measured by the EPS, the driver's hand, wheel angle and rate, road tilt, the
+model's planned sideways acceleration 0.3 - 1.5 s ahead. Writes `/data/starview/steer_train.npz` (25 MB at most, about 1.8 MB
+an hour): no positions, no dates, but drive data - never in git. `steer_train_parts/` beside it can be deleted afterwards.
+
 ## `render/SceneSeqTest.kt`: the Scene view as a film of a recorded drive (2.90.0)
 
 Pictures of single moments (LaneSceneTest) can't show a road that jumps; this replays whole stretches of a drive at 10
