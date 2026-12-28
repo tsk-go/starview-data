@@ -324,4 +324,23 @@ PATCHES = {
     ('    const-string v3, "Scan the StarView QR code on the comma (Settings \\u203a starview \\u203a show qr) so this tablet also works over Wi-Fi and after the comma\\\'s \\"usb needs key\\" is turned on."\n',
      '    const-string v3, "Scan the comma\\\'s code (on the comma: Settings \\u203a Device \\u203a StarView & StarLock), or show it here to pair a phone: StarLock, or StarView on a phone."\n'),
   ],
+  # 3.1.1: the camera view's path, its edges and the lead marks are new shapes in every frame (Fresh)
+  ('OverlayView', 'drawLead(Landroid/graphics/Canvas;Lcom/starpilot/starview/Lead;DIZ)V'): [
+    ('    invoke-virtual {v1, v2, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 338\n',
+     '    invoke-static {v1, v2, v5}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 338\n'),
+    ('    invoke-virtual {v1, v2, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 340\n',
+     '    invoke-static {v1, v2, v5}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 340\n'),
+  ],
+  ('OverlayView', 'drawPathEdges(Landroid/graphics/Canvas;[F[F)V'): [
+    ('    invoke-virtual {p1, v5, v6}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n',
+     '    invoke-static {p1, v5, v6}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n'),
+  ],
+  ('OverlayView', 'drawPoly(Landroid/graphics/Canvas;[FLandroid/graphics/Paint;)V'): [
+    ('    invoke-virtual {p1, v1, p3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n',
+     '    invoke-static {p1, v1, p3}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n'),
+  ],
+  ('MapPane$MapCanvas', 'stroke(Landroid/graphics/Canvas;Lcom/starpilot/starview/Nav$Line;IIFID)V'): [
+    ('    invoke-virtual {p1, v6, v9}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n',
+     '    invoke-static {p1, v6, v9}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n'),
+  ],
 }

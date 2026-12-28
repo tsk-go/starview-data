@@ -153,7 +153,7 @@ class ConfidencePaint(private val dp: Float) {
     if (on) {
       val xe = X0 + (X1 - X0) * value.coerceIn(0.04f, 1f)
       box.set(X0, YC - TH / 2, xe, YC + TH / 2)
-      glow(150, bottom, 4f); c.drawRoundRect(box, TH / 2, TH / 2, fill); plain()
+      glow(150, bottom, 4f); Fresh.roundRect(c, box, TH / 2, TH / 2, fill); plain()
       fill.shader = LinearGradient(X0, 0f, xe, 0f, bottom, top, Shader.TileMode.CLAMP)
       c.drawRoundRect(box, TH / 2, TH / 2, fill)
       fill.shader = null

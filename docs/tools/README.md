@@ -245,3 +245,9 @@ LaneSceneView draws cars, people, signs and the van from pictures of the old Sce
 model from 3 heights and 21 turns, the van from the chase camera at 12-48 deg; `gen.sh` runs it through Playwright
 (`run.js`), `pack.py OUT` packs WebP sheets and `sprites.json`; `sheet.py` makes a contact sheet to look at. truck.glb and
 bus.glb face backwards in their files (`flip=1`).
+
+## `skia_memory/bench.py`: what a shape leaves behind in the renderer's memory (3.1.1)
+
+Draws each kind of shape the app uses 200 times, a little different each time, with Skia's own GPU renderer (what Android
+draws with) and prints what stays behind per frame: 0 is right, anything else fills the tablet's graphics memory. Setup in
+the file. `render/FreshPicTest.kt` checks that Fresh's drawing looks the same.

@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.DashPathEffect
+import android.graphics.PathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -215,8 +215,8 @@ class TorqueHistoryView(ctx: Context, private val log: TorqueLog) : View(ctx) {
   private val rect = RectF()
   private val clock = SimpleDateFormat("h:mm:ss a", Locale.US)
   private val clockShort = SimpleDateFormat("h:mm a", Locale.US)
-  private val dash = DashPathEffect(floatArrayOf(5 * ctx.resources.displayMetrics.density, 4 * ctx.resources.displayMetrics.density), 0f)
-  private val dots = DashPathEffect(floatArrayOf(3 * ctx.resources.displayMetrics.density, 4 * ctx.resources.displayMetrics.density), 0f)
+  private val dash = Fresh.dash(floatArrayOf(5 * ctx.resources.displayMetrics.density, 4 * ctx.resources.displayMetrics.density), 0f)
+  private val dots = Fresh.dash(floatArrayOf(3 * ctx.resources.displayMetrics.density, 4 * ctx.resources.displayMetrics.density), 0f)
 
   var range = 1; private set                // 0: 1 min, 1: 5 min, 2: the drive
   private var cursor = 0L                   // wall ms of the moment read, 0 = none
@@ -341,7 +341,7 @@ class TorqueHistoryView(ctx: Context, private val log: TorqueLog) : View(ctx) {
     c.drawText(s, x, y, text)
   }
 
-  private fun hline(c: Canvas, box: RectF, y: Float, col: Int, effect: DashPathEffect?) {
+  private fun hline(c: Canvas, box: RectF, y: Float, col: Int, effect: PathEffect?) {
     line.pathEffect = effect; line.strokeWidth = dp; line.color = col
     c.drawLine(box.left, y, box.right, y, line)
     line.pathEffect = null
@@ -392,11 +392,11 @@ class TorqueHistoryView(ctx: Context, private val log: TorqueLog) : View(ctx) {
    * broken where the recording has a gap of more than a second or the value is unknown.
    */
   private fun series(c: Canvas, box: RectF, t0: Long, t1: Long, v: FloatArray, scale: (Float) -> Float, col: Int, wDp: Float,
-                     effect: DashPathEffect?) {
+                     effect: PathEffect?) {
     if (!buildPath(box, t0, t1, v, scale)) return
     line.pathEffect = effect; line.strokeWidth = wDp * dp; line.color = col
     c.save(); c.clipRect(box.left - 2 * dp, box.top - 4 * dp, box.right + 2 * dp, box.bottom + 4 * dp)
-    c.drawPath(path, line)
+    Fresh.path(c, path, line)
     c.restore()
     line.pathEffect = null
   }
@@ -415,7 +415,7 @@ class TorqueHistoryView(ctx: Context, private val log: TorqueLog) : View(ctx) {
         c.save()
         val y0 = box.centerY() + s * a; val y1 = box.centerY() + s * b
         c.clipRect(box.left - 2 * dp, min(y0, y1) - (if (a == 0f) 0f else 0f), box.right + 2 * dp, max(y0, y1))
-        c.drawPath(path, line)
+        Fresh.path(c, path, line)
         c.restore()
       }
     }

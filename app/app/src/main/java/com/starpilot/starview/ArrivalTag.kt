@@ -75,7 +75,7 @@ class ArrivalTag(private val dp: Float) {
     p.color = argb(240.0, 30, 110, 245)
     c.drawRoundRect(rect, rad, rad, p)
     path.rewind(); path.moveTo(tx - ptr, ty - ptr - 1); path.lineTo(tx + ptr, ty - ptr - 1); path.lineTo(tx, ty); path.close()
-    c.drawPath(path, p)
+    Fresh.path(c, path, p)
     p.style = Paint.Style.STROKE; p.strokeWidth = 2 * dp; p.color = argb(235.0, 255, 255, 255)
     c.drawRoundRect(rect, rad, rad, p)
     p.style = Paint.Style.FILL; p.color = argb(255.0, 255, 255, 255)

@@ -69,15 +69,15 @@ class AetherGaugeView(ctx: Context, attrs: AttributeSet? = null) : View(ctx, att
     path.quadTo(cx + wt / 2 + bend * 0.5f, (roadTop + roadBot) / 2, cx + wt / 2 - bend, roadTop)
     path.lineTo(cx - wt / 2 - bend, roadTop)
     path.quadTo(cx - wt / 2 + bend * 0.5f, (roadTop + roadBot) / 2, cx - wb / 2, roadBot); path.close()
-    p.style = Paint.Style.FILL; p.color = OverlayView.Companion.withAlpha(src.color, 90); c.drawPath(path, p)
-    p.style = Paint.Style.STROKE; p.strokeWidth = dpf(2f); p.color = src.color; c.drawPath(path, p)
+    p.style = Paint.Style.FILL; p.color = OverlayView.Companion.withAlpha(src.color, 90); Fresh.path(c, path, p)
+    p.style = Paint.Style.STROKE; p.strokeWidth = dpf(2f); p.color = src.color; Fresh.path(c, path, p)
     for (i in 0 until 4) {
       val f = 0.15f + i * 0.22f
       val y = roadBot - (roadBot - roadTop) * f
       val hw = (wb + (wt - wb) * f) * 0.28f
       val x = cx - bend * f * f
       path.rewind(); path.moveTo(x - hw, y + dpf(3f)); path.lineTo(x, y - dpf(3f)); path.lineTo(x + hw, y + dpf(3f))
-      p.strokeWidth = dpf(1.5f); p.color = OverlayView.Companion.withAlpha(Color.WHITE, 160); c.drawPath(path, p)
+      p.strokeWidth = dpf(1.5f); p.color = OverlayView.Companion.withAlpha(Color.WHITE, 160); Fresh.path(c, path, p)
     }
     // text
     tp.color = Color.WHITE

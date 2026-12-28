@@ -246,7 +246,7 @@ class WipersPaint(private val dp: Float) {
       val xe = X0 + (X1 - X0) * (wet / span).coerceIn(0.03, 1.0).toFloat()
       box.set(X0, 43f, xe, 49f)
       val deep = if (s.role() == ON) Color.rgb(26, 143, 255) else Color.rgb(110, 110, 110)
-      glow(110, colour, 3f); c.drawRoundRect(box, 3f, 3f, fill); plain()
+      glow(110, colour, 3f); Fresh.roundRect(c, box, 3f, 3f, fill); plain()
       fill.shader = LinearGradient(X0, 0f, xe, 0f, deep, colour, Shader.TileMode.CLAMP)
       c.drawRoundRect(box, 3f, 3f, fill)
       fill.shader = null

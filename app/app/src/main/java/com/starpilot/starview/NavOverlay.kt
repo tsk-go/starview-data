@@ -411,7 +411,7 @@ class NavCardView(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs) 
     p.style = Paint.Style.FILL; p.color = NavOverlay.FILL
     c.drawCircle(pcx, pcy, pr, p)
     pin.rewind(); pin.moveTo(pcx - pr * 0.8f, pcy + pr * 0.55f); pin.lineTo(pcx + pr * 0.8f, pcy + pr * 0.55f); pin.lineTo(pcx, pcy + pr * 2.0f); pin.close()
-    c.drawPath(pin, p)
+    Fresh.path(c, pin, p)
     p.color = Color.WHITE; c.drawCircle(pcx, pcy, pr * 0.38f, p)
     val x = pad + iconS + 14 * u
     val textW = w - pad - x
@@ -648,14 +648,14 @@ class NavMapView(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs) {
         pathOf(s.pts)
         if (pass == 0) { road.color = Color.argb(80, 0, 0, 0); road.strokeWidth = (if (s.major) 6f else 4.5f) * u }
         else { road.color = Color.argb(if (s.major) 185 else 140, 255, 255, 255); road.strokeWidth = (if (s.major) 2.6f else 1.6f) * u }
-        c.drawPath(path, road)
+        Fresh.path(c, path, road)
       }
     }
     labels(c, w, h, u, cx, cy, routePts)
     if (routePts != null && routePts.size >= 4) {
       pathOf(routePts)
-      route.color = NavOverlay.ROUTE_CASE; route.strokeWidth = 9 * u; c.drawPath(path, route)
-      route.color = NavOverlay.ROUTE; route.strokeWidth = 5 * u; c.drawPath(path, route)
+      route.color = NavOverlay.ROUTE_CASE; route.strokeWidth = 9 * u; Fresh.path(c, path, route)
+      route.color = NavOverlay.ROUTE; route.strokeWidth = 5 * u; Fresh.path(c, path, route)
     }
     car(c, cx, cy, u)
     // fade every edge out: the shade, the streets and the names melt into the road view
@@ -767,7 +767,7 @@ class NavMapView(ctx: Context, attrs: AttributeSet? = null) : View(ctx, attrs) {
     fill.style = Paint.Style.FILL; fill.color = Color.WHITE
     path.rewind()
     path.moveTo(cx, cy - 8 * u); path.lineTo(cx + 6 * u, cy + 6 * u); path.lineTo(cx, cy + 3 * u); path.lineTo(cx - 6 * u, cy + 6 * u); path.close()
-    c.drawPath(path, fill)
+    Fresh.path(c, path, fill)
   }
 
   /** What the widget looks like, for the screen editor when there is no position yet: a few named streets and a route,

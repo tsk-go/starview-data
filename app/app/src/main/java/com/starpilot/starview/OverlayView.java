@@ -558,7 +558,7 @@ public final class OverlayView extends View {
             this.path.lineTo(pts[i], pts[i + 1]);
         }
         this.path.close();
-        c.drawPath(this.path, p);
+        Fresh.path(c, this.path, p);
     }
 
     private final RectF polyBounds(float[] pts) {
@@ -688,7 +688,7 @@ public final class OverlayView extends View {
             this.path.lineTo(inner[i3], inner[i3 + 1]);
         }
         this.path.close();
-        c.drawPath(this.path, this.fill);
+        Fresh.path(c, this.path, this.fill);
         this.path.setFillType(Path.FillType.WINDING);
         this.fill.setShader(null);
     }
@@ -931,14 +931,14 @@ public final class OverlayView extends View {
             this.path.close();
             this.fill.setShader(null);
             this.fill.setColor(Color.rgb(218, 202, 37));
-            var1.drawPath(this.path, this.fill);
+            Fresh.path(var1, this.path, this.fill);
             this.path.rewind();
             this.path.moveTo(var12 * 1.25F + var20, var11 + var12);
             this.path.lineTo(var20, var11);
             this.path.lineTo(var20 - 1.25F * var12, var11 + var12);
             this.path.close();
             this.fill.setColor(Companion.withAlpha(var5, MathKt.roundToInt(var18)));
-            var1.drawPath(this.path, this.fill);
+            Fresh.path(var1, this.path, this.fill);
         }
     }
 

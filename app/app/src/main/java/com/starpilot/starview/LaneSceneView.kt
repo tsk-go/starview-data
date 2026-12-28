@@ -189,7 +189,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
   private fun grad(c: Canvas, ya: Float, yb: Float, ca: Int, cb: Int) {
     pFill.color = -0x1000000
     pFill.shader = LinearGradient(0f, ya, 0f, yb, ca, cb, Shader.TileMode.CLAMP)
-    c.drawPath(path, pFill)
+    Fresh.path(c, path, pFill)
     pFill.shader = null
   }
 
@@ -579,7 +579,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
     path.rewind()
     for (w in ways) strip(w.left, w.leftY, w.right, w.rightY, pose)
     pFill.color = pal.road
-    c.drawPath(path, pFill)
+    Fresh.path(c, path, pFill)
     // lines, fading in where the camera's own lines fade out (25 - 40 m)
     val ya = yAt(25.0); val yb = yAt(40.0)
     val dim = if (night) 0xFF78808C.toInt() else 0xFF98A1AC.toInt()      // the other direction's lines (LaneRibbon)
@@ -588,7 +588,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
       for (covered in listOf(true, false)) {
         path.rewind()
         for (w in ways) for (ln in w.lines) if (ln.style == style && coveredBy(ln, pose, covL, covR) == covered) mapLine(ln, pose, styleAt)
-        if (covered) grad(c, ya, yb, color and 0x00FFFFFF, color) else { pFill.color = color; c.drawPath(path, pFill) }
+        if (covered) grad(c, ya, yb, color and 0x00FFFFFF, color) else { pFill.color = color; Fresh.path(c, path, pFill) }
       }
     }
     // turn arrows on the turn lanes
@@ -599,7 +599,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
     path.rewind()
     var any = false
     for (w in ways) for (pg in w.paint) any = paintPoly(pg, pose) || any
-    if (any) { pFill.color = pal.white; c.drawPath(path, pFill) }
+    if (any) { pFill.color = pal.white; Fresh.path(c, path, pFill) }
   }
 
   /** one painted shape into [path]; false when part of it is behind the camera (then left out) */

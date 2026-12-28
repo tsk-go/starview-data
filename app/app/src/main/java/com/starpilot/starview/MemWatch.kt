@@ -12,14 +12,13 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * 2.98.0: the app's memory, to find what made it grow to 3.7 GB (Dec 17: RSS 310 MB on Dec 15, 1.5 GB on Dec 16, 3.7 GB
- * on Dec 17 when Android closed it; at 20:55 the native heap alone was 872 MB, 5 screens alive).
+ * 2.98.0: the app's memory. It grew to 3.7 GB by Dec 17 (an update closed it then) and StarView crashed at 3.4 GB of
+ * native memory on Dec 23 and Dec 28. This log showed how: 300 MB a minute in town, only while driving, in the graphics
+ * driver. 3.1.1 fixed the cause ([Fresh]: the Scene's shapes were kept by the renderer); the log stays to see it hold.
  *
- * The owner's Java heap snapshot (Dec 18, taken parked) held 65 MB of Java objects and 53 MB of pictures - the growth
- * isn't Java's: it is native memory (video decoding, the car detector, drawing, the Galaxy web page), which a Java
- * snapshot doesn't show. It did show one leak: the shared Galaxy web page (GalaxyWebPool) kept the first settings
- * screen it was made in, destroyed, with all its views - Chromium's autofill keeps the context the WebView was built
- * with. Built on the app's context now ([appContext], one smali patch in GalaxyWebPool.get); the screen using it is
+ * The owner's Java heap snapshot (Dec 18) showed one more leak: the shared Galaxy web page (GalaxyWebPool) kept the first
+ * settings screen it was made in, destroyed, with all its views - Chromium's autofill keeps the context the WebView was
+ * built with. Built on the app's context now ([appContext], one smali patch in GalaxyWebPool.get); the screen using it is
  * still set as its base each time, as before.
  *
  * [tick] (MainActivity.hybNavMapTick) writes one line a minute to the app's own folder on the tablet

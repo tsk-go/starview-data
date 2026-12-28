@@ -3729,7 +3729,7 @@ public final class MapPane extends FrameLayout {
             }
             this.lineP.setStrokeWidth(width);
             this.lineP.setColor(color);
-            c.drawPath(this.path, this.lineP);
+            Fresh.path(c, this.path, this.lineP);
         }
 
         private final void car(Canvas c, float x, float y, float rot) {

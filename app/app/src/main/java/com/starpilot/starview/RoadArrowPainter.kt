@@ -73,20 +73,20 @@ class RoadArrowPainter(private val dp: Float) {
       // a faint glow on the road around it, and a tight contact shadow under it
       paint.maskFilter = glowBlur
       paint.color = alpha(RoadArrowStyle.mix(near, far, 0.5f), 45)
-      c.drawPath(base, paint)
+      Fresh.path(c, base, paint)
       paint.maskFilter = shadowBlur
       paint.color = Color.argb(150, 0, 0, 0)
-      c.save(); c.translate(2 * dp, 3 * dp); c.drawPath(base, paint); c.restore()
+      c.save(); c.translate(2 * dp, 3 * dp); Fresh.path(c, base, paint); c.restore()
       paint.maskFilter = null
       paint.pathEffect = round
       // its sides: the outline on the road, darker, under the top
       paint.color = RoadArrowStyle.mix(far, Color.BLACK, 0.45f)
-      c.drawPath(base, paint)
+      Fresh.path(c, base, paint)
       // the top: light at the van, deep at the arrowhead
       proj.at(sh.r[0], sh.f[0], H, p); val x0 = p[0]; val y0 = p[1]
       proj.at(sh.r[sh.size - 1], sh.f[sh.size - 1], H, p); val x1 = p[0]; val y1 = p[1]
       paint.shader = LinearGradient(x0, y0, x1, y1, near, far, Shader.TileMode.CLAMP)
-      c.drawPath(top, paint)
+      Fresh.path(c, top, paint)
       paint.shader = null
       c.save()
       c.clipPath(top)
@@ -94,7 +94,7 @@ class RoadArrowPainter(private val dp: Float) {
       paint.style = Paint.Style.STROKE; paint.strokeWidth = 8 * dp
       paint.maskFilter = edgeBlur
       paint.color = Color.argb(85, 6, 28, 95)
-      c.drawPath(top, paint)
+      Fresh.path(c, top, paint)
       paint.style = Paint.Style.FILL
       // the running light: a band of light from the van to the arrowhead, twice a second
       var flare = 0.0
@@ -103,7 +103,7 @@ class RoadArrowPainter(private val dp: Float) {
         if (outline(tmp, sh, proj, W * 1.05, H, sp - 1.6, sp + 1.6, false)) {
           paint.maskFilter = edgeBlur
           paint.color = Color.argb(150, 205, 240, 255)
-          c.drawPath(tmp, paint)
+          Fresh.path(c, tmp, paint)
         }
         if (head) flare = 1 - min(1.0, abs(sh.length - HEAD_LEN - sp) / 4.0)
       }
@@ -112,13 +112,13 @@ class RoadArrowPainter(private val dp: Float) {
       // a thin light line on the top's edge
       paint.style = Paint.Style.STROKE; paint.strokeWidth = 1.3f * dp
       paint.color = alpha(RoadArrowStyle.mix(near, Color.WHITE, 0.45f), 185)
-      c.drawPath(top, paint)
+      Fresh.path(c, top, paint)
       paint.style = Paint.Style.FILL
       // the arrowhead lights up as the light arrives
       if (flare > 0 && outline(tmp, sh, proj, W, H, sh.length - HEAD_LEN - 1.7)) {
         paint.maskFilter = flareBlur
         paint.color = Color.argb((150 * flare).toInt(), 110, 200, 255)
-        c.drawPath(tmp, paint)
+        Fresh.path(c, tmp, paint)
         paint.maskFilter = null
       }
       raisedArrows(c, sh, proj, near, if (head) HEAD_LEN else 0.0)
@@ -203,11 +203,11 @@ class RoadArrowPainter(private val dp: Float) {
       if (chevAt(tmp, H)) {
         paint.maskFilter = chevBlur
         paint.color = Color.argb(140, 6, 28, 95)
-        c.save(); c.translate(1.5f * dp, 2.5f * dp); c.drawPath(tmp, paint); c.restore()
+        c.save(); c.translate(1.5f * dp, 2.5f * dp); Fresh.path(c, tmp, paint); c.restore()
         paint.maskFilter = null
         paint.color = side
-        c.drawPath(tmp, paint)
-        if (chevAt(tmp, H + up)) { paint.color = Color.WHITE; c.drawPath(tmp, paint) }
+        Fresh.path(c, tmp, paint)
+        if (chevAt(tmp, H + up)) { paint.color = Color.WHITE; Fresh.path(c, tmp, paint) }
       }
       s += 1.7 * stretch(sh.f[i])      // as far apart as they are long
     }

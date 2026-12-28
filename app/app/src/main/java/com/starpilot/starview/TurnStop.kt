@@ -52,6 +52,7 @@ object TurnStop {
   @JvmStatic
   fun seen(t: TurnSignal?, i: TurnSignal.In?) {
     if (t == null || i == null) return
+    TurnAway.seen(t, i)            // 3.1.1: the turn must be ahead of us
     val s = synchronized(all) { all.getOrPut(t) { S() } }
     val signaling = t.state == TurnSignal.State.SIGNALING
     if (signaling && !s.signaling) {

@@ -18,6 +18,7 @@ object TurnLead {
 
     @JvmStatic
     fun start(v: Double, minLc: Double, useTurnDesires: Boolean, crossGap: Double): Double {
+        if (TurnAway.blocked) return -1.0   // 3.1.1: never for a turn we are driving away from
         var s = START_M
         if (crossGap.isFinite() && crossGap - 5.0 >= TurnSignal.LAW_M) s = minOf(s, crossGap - 5.0)
         return maxOf(s, FLOOR_M)

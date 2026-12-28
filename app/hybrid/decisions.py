@@ -52,6 +52,7 @@ DECISIONS = {
   "MapPane$MapCanvas": {
     "onDraw(Landroid/graphics/Canvas;)V": ("patch", "fa7dff4d661f"),
     "style()Ljava/lang/String;": ("patch", "974f6617827e"),
+    "stroke(Landroid/graphics/Canvas;Lcom/starpilot/starview/Nav$Line;IIFID)V": ("patch", "553cb97b7c92"),   # 3.1.1: Fresh
   },
   "SettingsActivity": {
     "areas()Ljava/util/List;": ("patch", "daa27f5f3019"),
@@ -120,6 +121,9 @@ DECISIONS = {
   },
   "OverlayView": {
     "drawBorder(Landroid/graphics/Canvas;)V": ("patch", "5d522bdc6b61"),   # 2.92.0: StatusEdge.hybDraw first
+    "drawLead(Landroid/graphics/Canvas;Lcom/starpilot/starview/Lead;DIZ)V": ("patch", "c1d6498d8994"),   # 3.1.1: Fresh
+    "drawPathEdges(Landroid/graphics/Canvas;[F[F)V": ("patch", "3f855ccfc7e4"),
+    "drawPoly(Landroid/graphics/Canvas;[FLandroid/graphics/Paint;)V": ("patch", "79c997c108e8"),
   },
   "Bookmarks": {   # 2.96.0: the comma's logs in each bookmark's folder (BookmarkLogs)
     "export(Landroid/content/Context;Z)Lkotlin/Pair;": ("patch", "46b456f55cad"),   # BookmarkLogs.hybExport does it all
