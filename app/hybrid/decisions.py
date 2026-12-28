@@ -13,7 +13,11 @@ guard.py stops the build until the decision (and the patch) are looked at again.
 
 METHOD_LEVEL = {"MainActivity", "SettingsActivity", "MapPane", "HudEditor", "WheelButton", "UiSettings", "LaneSuggest",
                 "VoiceNote", "LaneBrain", "GalaxyRow", "GalaxySettingsView", "FastUpdate", "OverlayView", "TurnSignal",
-                "Bookmarks", "BlinkerTurn", "QuickPanel", "OffroadHome", "CatalogPanel", "GalaxyWebPool", "DevicePanel"}
+                "Bookmarks", "BlinkerTurn", "QuickPanel", "OffroadHome", "CatalogPanel", "GalaxyWebPool", "DevicePanel",
+                "AetherGaugeView", "WeatherView", "SlcSourcesView", "ExtraViewsKt"}
+
+# a source file that holds several classes: guard.py wants all of them in METHOD_LEVEL
+FILE_CLASSES = {"ExtraViews": ("AetherGaugeView", "WeatherView", "SlcSourcesView", "ExtraViewsKt")}
 
 DECISIONS = {
   "MainActivity": {
@@ -118,6 +122,9 @@ DECISIONS = {
   # Nov 20 sync: the update's AGNOS step shows its own percent (hybPct)
   "FastUpdate": {
     "from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": ("patch", "e392bb7d8a07"),
+  },
+  "AetherGaugeView": {
+    "onDraw(Landroid/graphics/Canvas;)V": ("patch", "003c00db4812"),   # 3.1.1: Fresh
   },
   "OverlayView": {
     "drawBorder(Landroid/graphics/Canvas;)V": ("patch", "5d522bdc6b61"),   # 2.92.0: StatusEdge.hybDraw first

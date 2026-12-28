@@ -281,6 +281,31 @@
 "l|com/starpilot/starview/OffroadHome|53$lambda$51$lambda(": "d76674760b9f",
 "l|com/starpilot/starview/OffroadHome|62$lambda(": "aa9164f3a2ee",
 "l|com/starpilot/starview/QuickPanel|5$lambda(": "1e02127b2cbd",
+"m|com/starpilot/starview/AetherGaugeView$Src|<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V": "1f3eeeb6f13d",
+"m|com/starpilot/starview/AetherGaugeView$Src|component1()Ljava/lang/String;": "fc120ff8389f",
+"m|com/starpilot/starview/AetherGaugeView$Src|component2()Ljava/lang/String;": "d4593ca6c340",
+"m|com/starpilot/starview/AetherGaugeView$Src|component3()Ljava/lang/String;": "c775a1abba2d",
+"m|com/starpilot/starview/AetherGaugeView$Src|component4()I": "ac26ed00e4cc",
+"m|com/starpilot/starview/AetherGaugeView$Src|component5()Z": "c75f56e231f4",
+"m|com/starpilot/starview/AetherGaugeView$Src|copy$default(Lcom/starpilot/starview/AetherGaugeView$Src;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZILjava/lang/Object;)Lcom/starpilot/starview/AetherGaugeView$Src;": "01a0eb1537ac",
+"m|com/starpilot/starview/AetherGaugeView$Src|copy(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)Lcom/starpilot/starview/AetherGaugeView$Src;": "f2a23de6b02d",
+"m|com/starpilot/starview/AetherGaugeView$Src|equals(Ljava/lang/Object;)Z": "a6343a0f867a",
+"m|com/starpilot/starview/AetherGaugeView$Src|getColor()I": "f965b878b7c6",
+"m|com/starpilot/starview/AetherGaugeView$Src|getCurve()Z": "8e6090eebae5",
+"m|com/starpilot/starview/AetherGaugeView$Src|getLabel()Ljava/lang/String;": "b85cb1b1a305",
+"m|com/starpilot/starview/AetherGaugeView$Src|getUnit()Ljava/lang/String;": "16296098ce02",
+"m|com/starpilot/starview/AetherGaugeView$Src|getValue()Ljava/lang/String;": "47988738e464",
+"m|com/starpilot/starview/AetherGaugeView$Src|hashCode()I": "8fdd3691550f",
+"m|com/starpilot/starview/AetherGaugeView$Src|toString()Ljava/lang/String;": "ac3eb665613c",
+"m|com/starpilot/starview/AetherGaugeView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V": "50d3991dec98",
+"m|com/starpilot/starview/AetherGaugeView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V": "9c9e40c755fc",
+"m|com/starpilot/starview/AetherGaugeView|conv(F)F": "4c2425b9d86c",
+"m|com/starpilot/starview/AetherGaugeView|dist(F)Ljava/lang/String;": "c3dafa47bd35",
+"m|com/starpilot/starview/AetherGaugeView|getActive()Z": "fd7068a05771",
+"m|com/starpilot/starview/AetherGaugeView|getT()Lcom/starpilot/starview/Telemetry;": "8bac8b20c09e",
+"m|com/starpilot/starview/AetherGaugeView|onDraw(Landroid/graphics/Canvas;)V": "31b22ba702d4",
+"m|com/starpilot/starview/AetherGaugeView|setT(Lcom/starpilot/starview/Telemetry;)V": "8d8763235ed9",
+"m|com/starpilot/starview/AetherGaugeView|source()Lcom/starpilot/starview/AetherGaugeView$Src;": "e295dcf6c9f3",
 "m|com/starpilot/starview/BlinkerTurn$Corner|<init>(DDDILjava/lang/String;)V": "371a2a79dd97",
 "m|com/starpilot/starview/BlinkerTurn$Corner|getAhead()D": "54f24e48a386",
 "m|com/starpilot/starview/BlinkerTurn$Corner|getE()D": "b231afeae973",
@@ -647,6 +672,8 @@
 "m|com/starpilot/starview/DevicePanel|toggle$lambda$8()Z": "d5c68e0c8c1f",
 "m|com/starpilot/starview/DevicePanel|toggle$lambda$9()Z": "724af89a30da",
 "m|com/starpilot/starview/DevicePanel|toggle(Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;)Landroid/widget/LinearLayout;": "00e8983773b8",
+"m|com/starpilot/starview/ExtraViewsKt|access$dpf(Landroid/view/View;F)F": "873abdd1129b",
+"m|com/starpilot/starview/ExtraViewsKt|dpf(Landroid/view/View;F)F": "5506323d792a",
 "m|com/starpilot/starview/FastUpdate|<clinit>()V": "ad1063be47d1",
 "m|com/starpilot/starview/FastUpdate|<init>()V": "7bc70f2043bb",
 "m|com/starpilot/starview/FastUpdate|from70(Lorg/json/JSONObject;)Lorg/json/JSONObject;": "792cfe16a79c",
@@ -2036,6 +2063,11 @@
 "m|com/starpilot/starview/SettingsActivity|uiGroupPage$lambda$157(Lcom/starpilot/starview/UiSettings;)F": "4a48774b170a",
 "m|com/starpilot/starview/SettingsActivity|uiGroupPage$lambda$158(Lcom/starpilot/starview/UiSettings;F)Lkotlin/Unit;": "90e4b52b2611",
 "m|com/starpilot/starview/SettingsActivity|uiGroupPage(Ljava/lang/String;)Landroid/view/View;": "e52608502245",
+"m|com/starpilot/starview/SlcSourcesView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V": "b439f322fc8f",
+"m|com/starpilot/starview/SlcSourcesView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V": "06e211aee57a",
+"m|com/starpilot/starview/SlcSourcesView|getT()Lcom/starpilot/starview/Telemetry;": "768b4f16f18e",
+"m|com/starpilot/starview/SlcSourcesView|onDraw(Landroid/graphics/Canvas;)V": "e856b6329a42",
+"m|com/starpilot/starview/SlcSourcesView|setT(Lcom/starpilot/starview/Telemetry;)V": "eb615e2bc22f",
 "m|com/starpilot/starview/TurnSignal$Companion|<init>()V": "7bc70f2043bb",
 "m|com/starpilot/starview/TurnSignal$Companion|<init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V": "dc83b699c60e",
 "m|com/starpilot/starview/TurnSignal$Companion|lastCrossGap(Ljava/util/List;DLjava/lang/String;)D": "d5892b898770",
@@ -2110,6 +2142,13 @@
 "m|com/starpilot/starview/VoiceNote|wavHeader$lambda$5$le16(I)[B": "bf754ee6907b",
 "m|com/starpilot/starview/VoiceNote|wavHeader$lambda$5$le32(J)[B": "5bb4703aa788",
 "m|com/starpilot/starview/VoiceNote|wavHeader(Ljava/io/File;JI)V": "bcf3cad31cb1",
+"m|com/starpilot/starview/WeatherView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V": "47ad762373c4",
+"m|com/starpilot/starview/WeatherView|<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V": "5683697de168",
+"m|com/starpilot/starview/WeatherView|getT()Lcom/starpilot/starview/Telemetry;": "915fa3f1bc38",
+"m|com/starpilot/starview/WeatherView|onDraw$cloud(Lcom/starpilot/starview/WeatherView;Landroid/graphics/Canvas;FFFI)V": "a69fe01a094d",
+"m|com/starpilot/starview/WeatherView|onDraw$sunOrMoon(Lcom/starpilot/starview/WeatherView;Landroid/graphics/Canvas;FFF)V": "1ba1b0794053",
+"m|com/starpilot/starview/WeatherView|onDraw(Landroid/graphics/Canvas;)V": "2381f35e9bca",
+"m|com/starpilot/starview/WeatherView|setT(Lcom/starpilot/starview/Telemetry;)V": "cdae6fcdab59",
 "m|com/starpilot/starview/WheelButton|<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V": "a7fb3fdc9967",
 "m|com/starpilot/starview/WheelButton|<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V": "de6e1d2f7f71",
 "m|com/starpilot/starview/WheelButton|getIsDown()Z": "e9cd99eeec42",
@@ -2120,6 +2159,54 @@
 "m|com/starpilot/starview/WheelButton|setT(Lcom/starpilot/starview/Telemetry;)V": "0b807113c0e6"
 },
 "members": {
+"com/starpilot/starview/AetherGaugeView": {
+"f": [
+"active:Z",
+"lastActiveNs:J",
+"p:Landroid/graphics/Paint;",
+"path:Landroid/graphics/Path;",
+"t:Lcom/starpilot/starview/Telemetry;",
+"tp:Landroid/graphics/Paint;"
+],
+"m": [
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+"conv(F)F",
+"dist(F)Ljava/lang/String;",
+"getActive()Z",
+"getT()Lcom/starpilot/starview/Telemetry;",
+"onDraw(Landroid/graphics/Canvas;)V",
+"setT(Lcom/starpilot/starview/Telemetry;)V",
+"source()Lcom/starpilot/starview/AetherGaugeView$Src;"
+]
+},
+"com/starpilot/starview/AetherGaugeView$Src": {
+"f": [
+"color:I",
+"curve:Z",
+"label:Ljava/lang/String;",
+"unit:Ljava/lang/String;",
+"value:Ljava/lang/String;"
+],
+"m": [
+"<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)V",
+"component1()Ljava/lang/String;",
+"component2()Ljava/lang/String;",
+"component3()Ljava/lang/String;",
+"component4()I",
+"component5()Z",
+"copy$default(Lcom/starpilot/starview/AetherGaugeView$Src;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZILjava/lang/Object;)Lcom/starpilot/starview/AetherGaugeView$Src;",
+"copy(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)Lcom/starpilot/starview/AetherGaugeView$Src;",
+"equals(Ljava/lang/Object;)Z",
+"getColor()I",
+"getCurve()Z",
+"getLabel()Ljava/lang/String;",
+"getUnit()Ljava/lang/String;",
+"getValue()Ljava/lang/String;",
+"hashCode()I",
+"toString()Ljava/lang/String;"
+]
+},
 "com/starpilot/starview/BlinkerTurn": {
 "f": [
 "AHEAD_M:D",
@@ -4799,6 +4886,13 @@
 "m": [
 "<init>(Lorg/json/JSONObject;Lcom/starpilot/starview/DevicePanel;Lcom/starpilot/starview/DevicePanel$fastPoll$1;)V",
 "run()V"
+]
+},
+"com/starpilot/starview/ExtraViewsKt": {
+"f": [],
+"m": [
+"access$dpf(Landroid/view/View;F)F",
+"dpf(Landroid/view/View;F)F"
 ]
 },
 "com/starpilot/starview/FastUpdate": {
@@ -12820,6 +12914,20 @@
 "run()V"
 ]
 },
+"com/starpilot/starview/SlcSourcesView": {
+"f": [
+"p:Landroid/graphics/Paint;",
+"t:Lcom/starpilot/starview/Telemetry;",
+"tp:Landroid/graphics/Paint;"
+],
+"m": [
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+"getT()Lcom/starpilot/starview/Telemetry;",
+"onDraw(Landroid/graphics/Canvas;)V",
+"setT(Lcom/starpilot/starview/Telemetry;)V"
+]
+},
 "com/starpilot/starview/TurnSignal": {
 "f": [
 "ARM_M:D",
@@ -13086,6 +13194,21 @@
 "m": [
 "<init>(Lcom/starpilot/starview/VoiceNote;Ljava/lang/String;)V",
 "run()V"
+]
+},
+"com/starpilot/starview/WeatherView": {
+"f": [
+"p:Landroid/graphics/Paint;",
+"t:Lcom/starpilot/starview/Telemetry;"
+],
+"m": [
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+"<init>(Landroid/content/Context;Landroid/util/AttributeSet;ILkotlin/jvm/internal/DefaultConstructorMarker;)V",
+"getT()Lcom/starpilot/starview/Telemetry;",
+"onDraw$cloud(Lcom/starpilot/starview/WeatherView;Landroid/graphics/Canvas;FFFI)V",
+"onDraw$sunOrMoon(Lcom/starpilot/starview/WeatherView;Landroid/graphics/Canvas;FFF)V",
+"onDraw(Landroid/graphics/Canvas;)V",
+"setT(Lcom/starpilot/starview/Telemetry;)V"
 ]
 },
 "com/starpilot/starview/WheelButton": {

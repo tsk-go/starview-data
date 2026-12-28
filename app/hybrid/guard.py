@@ -21,7 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import changes  # noqa: E402
-from decisions import DECISIONS, METHOD_LEVEL  # noqa: E402
+from decisions import DECISIONS, FILE_CLASSES, METHOD_LEVEL  # noqa: E402
 from merge import FEATURES  # noqa: E402
 from patches import PATCHES  # noqa: E402
 
@@ -38,10 +38,13 @@ def files_check():
   if not base:
     return []
   # modified files only: a file added since then holds new classes, which always come from the build
-  changed = git("diff", "--name-only", "--diff-filter=MR", f"{base[-1]}..HEAD", "--", SRC).split()
+  # against the working tree, not HEAD: a local run before the commit must see the same as the release does
+  changed = git("diff", "--name-only", "--diff-filter=MR", base[-1], "--", SRC).split()
   bad = []
   for path in changed:
     stem = os.path.splitext(os.path.basename(path))[0].split("$", 1)[0]
+    if all(c in METHOD_LEVEL for c in FILE_CLASSES.get(stem, (None,))):
+      continue
     if stem not in FEATURES and stem not in METHOD_LEVEL and os.path.exists(path):
       bad.append(f"{path}: its class ships as 2.84.1's code (not in FEATURES in merge.py, not in decisions.METHOD_LEVEL)")
   return bad

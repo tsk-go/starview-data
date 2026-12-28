@@ -339,6 +339,15 @@ PATCHES = {
     ('    invoke-virtual {p1, v1, p3}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n',
      '    invoke-static {p1, v1, p3}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n'),
   ],
+  # the curve / stop / lead gauge's little road bends with the real one
+  ('AetherGaugeView', 'onDraw(Landroid/graphics/Canvas;)V'): [
+    ('    invoke-virtual {v1, v4, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 73\n',
+     '    invoke-static {v1, v4, v5}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 73\n'),
+    ('    invoke-virtual {v1, v4, v5}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 74\n',
+     '    invoke-static {v1, v4, v5}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 74\n'),
+    ('    invoke-virtual {v1, v3, v6}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 74\n',
+     '    invoke-static {v1, v3, v6}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n\n    .line 74\n'),
+  ],
   ('MapPane$MapCanvas', 'stroke(Landroid/graphics/Canvas;Lcom/starpilot/starview/Nav$Line;IIFID)V'): [
     ('    invoke-virtual {p1, v6, v9}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V\n',
      '    invoke-static {p1, v6, v9}, Lcom/starpilot/starview/Fresh;->path(Landroid/graphics/Canvas;Landroid/graphics/Path;Landroid/graphics/Paint;)V\n'),
