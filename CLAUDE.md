@@ -2,6 +2,8 @@
 
 - Every commit is authored and committed as `tsk-go <cmc686@gmail.com>`.
 - Never mention Claude or Anthropic in commits: no `Co-Authored-By` trailer, no session links, no attribution lines.
+- Commit messages (owner, Dec 28): short and plain, the way a person types them - one simple title, a second line only when it's
+  really needed. No long explanations; details go in this file.
 - Every commit is signed with one of the owner's two SSH signing keys - no other key - so GitHub shows it as Verified.
   Both are Signing Keys on the tsk-go account, the same two as tsk-go/openpilot:
   - main key: private key in the environment variable `GIT_SIGNING_KEY_B64` (Claude Code cloud sessions), written to
