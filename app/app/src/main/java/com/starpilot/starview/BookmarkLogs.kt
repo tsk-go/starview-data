@@ -29,12 +29,17 @@ import java.util.zip.ZipOutputStream
  * zip, beside its picture, voice and bookmark.json. The comma refuses while the car is on (the download shares the
  * USB hub with the eGPU): then the zip is made as before, and those bookmarks are exported once more, with their logs,
  * by themselves as soon as the car is off (checked every 30 s while any are waiting).
+ *
+ * 3.1.0: the ones made by themselves when he steers by hand (TakeoverMark) can be many in one drive, minutes apart, so
+ * they ask for less (from 20 s before, `short`) and each log piece goes into the zip once: a folder whose piece is
+ * already in another one gets a logs.txt that says where. His own keep every piece in their own folder, as before.
  */
 object BookmarkLogs {
   private const val PREFS = "starview"
   private const val PENDING = "bookmark_logs_pending"
   private const val PORT = Link.DAEMON_PORT
   private const val CHECK_MS = 30_000L
+  private const val BATCH = 100
 
   class Piece(val name: String, val path: String, val size: Long)
 
@@ -76,14 +81,15 @@ object BookmarkLogs {
       val os = ctx.contentResolver.openOutputStream(uri) ?: throw IllegalStateException("couldn't write $name")
       os.use {
         ZipOutputStream(it).use { z ->
-          for (item in items) {
+          val put = HashMap<String, String>()     // log piece -> the folder it is in
+          for (item in items.sortedBy { i -> TakeoverMark.isAuto(i) }) {     // his own first
             for (f in item.dir.listFiles() ?: emptyArray()) {
               if (f.name.endsWith(".tmp") || !f.isFile) continue
               z.putNextEntry(ZipEntry(item.id + "/" + f.name))
               f.inputStream().use { s -> s.copyTo(z, 8192) }
               z.closeEntry()
             }
-            logs += write(z, item, found)
+            logs += write(z, item, found, put)
           }
         }
       }
@@ -99,12 +105,19 @@ object BookmarkLogs {
     val data = Link.data
     val host = Link.host
     if (data == null || host == null || !data.connected) return Found(null, false, "comma not connected", null)
+    val asked = items.filter { it.atMs > 0 }
+    if (asked.isEmpty()) return Found(emptyMap(), false, null, host)
+    if (asked.size > BATCH) {     // the comma answers at most 100 at a time
+      val all = HashMap<String, List<Piece>>()
+      for (part in asked.chunked(BATCH)) all.putAll(find(part).let { f -> f.logs ?: return f })
+      return Found(all, false, null, host)
+    }
     val times = JSONArray()
-    for (it in items) if (it.atMs > 0) times.put(it.atMs)
-    if (times.length() == 0) return Found(emptyMap(), false, null, host)
+    val short = JSONArray()
+    for (it in asked) { times.put(it.atMs); if (TakeoverMark.isAuto(it)) short.put(it.atMs) }
     val latch = CountDownLatch(1)
     var answer: JSONObject? = null
-    data.request("bookmark_logs", mapOf("times" to times)) { r -> answer = r; latch.countDown() }
+    data.request("bookmark_logs", mapOf("times" to times, "short" to short)) { r -> answer = r; latch.countDown() }
     if (!latch.await(20, TimeUnit.SECONDS)) return Found(null, false, "the comma didn't answer", host)
     val r = answer ?: return Found(null, false, "the comma didn't answer", host)
     if (!r.optBoolean("ok")) return Found(null, r.optBoolean("carOn"), r.optString("error").ifBlank { "refused" }, host)
@@ -125,7 +138,7 @@ object BookmarkLogs {
 
   /** A toast while the logs download (they can take a minute): how much is coming. */
   fun announce(ctx: Context, found: Found) {
-    val total = found.logs?.values?.flatten()?.sumOf { it.size } ?: 0L
+    val total = found.logs?.values?.flatten()?.distinctBy { it.path }?.sumOf { it.size } ?: 0L
     if (total <= 0) return
     val mb = Math.max(1L, Math.round(total / 1_000_000.0))
     val app = ctx.applicationContext
@@ -137,12 +150,19 @@ object BookmarkLogs {
       .connectTimeout(5, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build()
   }
 
-  /** Downloads this bookmark's pieces into its folder in the zip. Returns how many made it. */
-  fun write(z: ZipOutputStream, item: Bookmarks.Item, found: Found): Int {
+  /** Downloads this bookmark's pieces into its folder in the zip. Returns how many made it (or are in it already). */
+  fun write(z: ZipOutputStream, item: Bookmarks.Item, found: Found, put: MutableMap<String, String> = HashMap()): Int {
     val pieces = found.logs?.get(item.id) ?: return 0
     val host = found.host ?: return 0
     var n = 0
+    val elsewhere = ArrayList<String>()
     for (p in pieces) {
+      val there = put[p.name]
+      if (there != null && TakeoverMark.isAuto(item)) {
+        elsewhere.add("${p.name} is in $there")
+        n++
+        continue
+      }
       try {
         val url = "http://$host:$PORT/fs/get?path=" + Uri.encode(p.path)
         http.newCall(Request.Builder().url(url).build()).execute().use { r ->
@@ -151,12 +171,18 @@ object BookmarkLogs {
             z.putNextEntry(ZipEntry(item.id + "/" + p.name))
             body.byteStream().use { it.copyTo(z, 256 * 1024) }
             z.closeEntry()
+            put.putIfAbsent(p.name, item.id)
             n++
           }
         }
       } catch (e: Exception) {
         // a piece that fails is left out; the rest still go in (a half-written entry is closed by the next one)
       }
+    }
+    if (elsewhere.isNotEmpty()) {
+      z.putNextEntry(ZipEntry(item.id + "/logs.txt"))
+      z.write((elsewhere.joinToString("\n") + "\n").toByteArray())
+      z.closeEntry()
     }
     return n
   }

@@ -7714,6 +7714,50 @@ public final class MainActivity extends AppCompatActivity {
         RoutesPage.INSTANCE.tick(this, this.telemetry);   // 3.0.0: the Routes tab over the drive screen
         MemWatch.tick(this, this.telemetry);  // 2.98.0: the app's memory once a minute (memlog.csv)
         PhoneMode.keep(this);                 // 2.98.0: a phone's size back after a rotation
+        TakeoverMark.tick(this, this.telemetry);   // 3.1.0: a bookmark by itself when he steers by hand
+    }
+
+    /** 3.1.0: a bookmark made now without its card on the screen (TakeoverMark); bookmarkNow shows it on the card in
+     *  this field, so for that moment the field holds one that is on no screen. */
+    private BookmarkCard quietCard;
+
+    final Bookmarks.Item hybQuietBookmark() {
+        BookmarkCard shown = this.bookmarkCard;
+        if (shown == null) {
+            return null;
+        }
+        if (this.quietCard == null) {
+            this.quietCard = new BookmarkCard(this, new Function0() {
+                @Override
+                public Object invoke() {
+                    return Boolean.FALSE;
+                }
+            }, new Function0() {
+                @Override
+                public Object invoke() {
+                    return Unit.INSTANCE;
+                }
+            });
+        }
+        long since = System.currentTimeMillis();
+        this.bookmarkCard = this.quietCard;
+        try {
+            bookmarkNow();
+        } finally {
+            this.bookmarkCard = shown;
+        }
+        return TakeoverMark.INSTANCE.newest(this, since);
+    }
+
+    /** 3.1.0: that bookmark's card ("Hold to talk", 10 s), once he let go - unless his own bookmark's card is up. */
+    final void hybShowBookmark(File dir, String title) {
+        BookmarkCard card = this.bookmarkCard;
+        Bookmarks.Item item = Bookmarks.INSTANCE.load(dir);
+        if (card == null || item == null || card.getVisibility() == View.VISIBLE) {
+            return;
+        }
+        card.show(item);
+        ((TextView) card.getChildAt(0)).setText(title);
     }
 
     /** 2.98.0: whether the map is open, for MemWatch (getMapOpen is private in 2.84.1's code). */

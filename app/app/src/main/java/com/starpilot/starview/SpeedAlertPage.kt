@@ -45,6 +45,7 @@ object SpeedAlertPage {
   /** SettingsActivity.buildPageUnsafe: our page for [key], or null for every other page */
   @JvmStatic
   fun hybPage(a: Activity, key: String?): View? {
+    if (key == "bookmarks") return BookmarksPage(a, CarUi(a, false))   // 3.1.0: his own and the ones made by themselves
     if (key != PAGE) return null
     val ui = CarUi(a, false)
     val col = LinearLayout(a).apply {
