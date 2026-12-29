@@ -8517,6 +8517,7 @@ public final class SettingsActivity extends AppCompatActivity implements GxHost 
             carUi3 = null;
         }
         col.addView(note, CarUi.lp$default(carUi3, 0, 0, 3, null));
+        RoutePrompt.hybRow(this, col);   // 3.2.0: the switch "Follow StarPilot's prompts"
         CarUi carUi4 = this.ui;
         if (carUi4 == null) {
             Intrinsics.throwUninitializedPropertyAccessException("ui");

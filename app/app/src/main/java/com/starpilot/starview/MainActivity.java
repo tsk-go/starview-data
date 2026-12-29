@@ -7715,6 +7715,7 @@ public final class MainActivity extends AppCompatActivity {
         MemWatch.tick(this, this.telemetry);  // 2.98.0: the app's memory once a minute (memlog.csv)
         PhoneMode.keep(this);                 // 2.98.0: a phone's size back after a rotation
         TakeoverMark.tick(this, this.telemetry);   // 3.1.0: a bookmark by itself when he steers by hand
+        RoutePrompt.INSTANCE.tick(this, this.telemetry);   // 3.2.0: StarPilot's own route prompts, in the lane card's place
     }
 
     /** 3.1.0: a bookmark made now without its card on the screen (TakeoverMark); bookmarkNow shows it on the card in

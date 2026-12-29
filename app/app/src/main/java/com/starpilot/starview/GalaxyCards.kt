@@ -66,7 +66,7 @@ object GalaxyCards {
       card("offsets", "Offsets", "slider", listOf("slc:offset:*", "slc_reset"),
         desc = "Drive this much above or below the accepted limit in each speed range.", terse = true)),
     "profiles" to listOf(
-      card("stopping", "Stopping", "stop", listOf("ForceStops", "ForceStopDistanceOffset", "conditional:cem:stop_lights",
+      card("stopping", "Stopping", "stop", listOf("ForceStops", "AutoResumeStopSigns", "ForceStopDistanceOffset", "conditional:cem:stop_lights",
         "conditional:cem:model_stop_s", "profile:stopped_gap")),
       card("feel", "Driving Feel", "gauge2", listOf("LeadApproachBuffer", "FasterLeadTakeoff", "ConvergeToSetSpeed", "CoastDownhills",
         "DownhillSpeedSurplus", "LowSpeedCruiseOnSet", "DisengageOnAccelerator")),
@@ -105,7 +105,7 @@ object GalaxyCards {
       Rule("DisableBorderAnimations", "On", listOf("ReduceBorderAnimations"))),
     "slc" to listOf(Rule("SpeedLimitController", "Off", listOf("SLCOnEngage", "SLCConfirmation", "SLCOverrideMode", "SLCWheelOverride",
       "SLCAdvanceHigherSeconds", "SLCAdvanceLowerSeconds", "slc:offset:*", "slc_reset"))),
-    "profiles" to listOf(Rule("ForceStops", "Off", listOf("ForceStopDistanceOffset")), Rule("CoastDownhills", "Off", listOf("DownhillSpeedSurplus"))),
+    "profiles" to listOf(Rule("ForceStops", "Off", listOf("AutoResumeStopSigns", "ForceStopDistanceOffset")), Rule("CoastDownhills", "Off", listOf("DownhillSpeedSurplus"))),
     "sounds" to listOf(Rule("LoudBlindspotAlertWhenDisengaged", "Off", listOf("LoudBlindspotAlertMuteAtStandstill"))),
     "lane_change" to listOf(
       Rule("lane_change:auto", "Off", listOf("lane_change:require_cruise", "lane_change:delay", "lane_change:width")),
