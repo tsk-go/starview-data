@@ -20,8 +20,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 /**
- * 2.96.0: the comma's drive logs in every exported bookmark's folder (owner, Dec 17: "the same zip file as we had till
- * now for each bookmark but that folder should also contain the logs", "the less clicking I have to do the better").
+ * 2.96.0: the comma's drive logs in every exported bookmark's folder (Dec 17; in the zip there already was, without
+ * more taps).
  *
  * 2.84.1's Bookmarks.export hands the whole export to `hybExport` (a hybrid patch; our source makes the same call).
  * It asks the comma which one-minute log pieces cover each bookmark (starviewd action "bookmark_logs": 90 s before

@@ -14,8 +14,8 @@ import android.widget.ImageView
 import org.json.JSONObject
 
 /**
- * The star beside a Galaxy setting that is ours (3.0.3; the owner, Dec 24: "something that should mark which is our own
- * switches and not upstream's", "the same way when advanced is turned on it shows a tiny logo on each one"): StarView's
+ * The star beside a Galaxy setting that is ours (3.0.3; Dec 24; which switches are ours, marked like the advanced
+ * ones): StarView's
  * own logo, solid for a switch we added, hollow for StarPilot's own that our code changes. Galaxy's page draws the same
  * (galaxy/web/js/starview-ours.js). The comma says which (starview/ours.py, the row's `ours` {kind, note}); an older
  * comma sends nothing and no star shows. A tap says what is different.

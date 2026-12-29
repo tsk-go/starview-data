@@ -15,8 +15,8 @@ import java.lang.ref.WeakReference
 import kotlin.math.min
 
 /**
- * 2.98.0: StarView on a phone (owner, Dec 18: "make it phone friendly if I install it on the phone everything is big and
- * doesn't look right nothing should get changed the way it looks on the tablet only on the phone").
+ * 2.98.0: StarView on a phone (Dec 18; everything was too big there; the tablet stays as it
+ * is).
  *
  * Every screen of StarView is laid out in dp for the tablet: 1472 x 920 dp. A phone is about 900 x 410 dp, so every
  * widget, card, panel and font kept its tablet size and filled the screen. On a phone (the screen's short side under

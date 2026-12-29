@@ -1,6 +1,6 @@
 # Comma-Grand-Orchestra
 
-Comma-Piano-Grand-Full with more instruments (owner, Nov 23: "What I meant add more instruments"): French horns,
+Comma-Piano-Grand-Full with more instruments (Nov 23): French horns,
 flute, oboe, a solo violin and timpani join the grand piano, the harp and the cello, viola and violin sections.
 Same chords as Grand (G/D to D for engage) and StarPilot's pace for the warnings. Made by
 `docs/tools/sounds/make_orchestra_pack.py`.

@@ -16,8 +16,8 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * 2.89.0: Galaxy's Google navigation (StarPilot's Nov 16 update) on the tablet - the owner: "whatever was added to Galaxy
- * should be added also automatically to the app". All of it lives on the comma (nav_link.py, action nav_google), the same
+ * 2.89.0: Galaxy's Google navigation (StarPilot's Nov 16 update) on the tablet (what Galaxy gains comes to the app
+ * too). All of it lives on the comma (nav_link.py, action nav_google), the same
  * settings Galaxy › Navigation changes:
  *  - Map: Google's map with live traffic. The tablet's map asks the comma for the styles trafficGoogleLight / -Dark
  *    (style(), patched into MapPane.MapCanvas.style()); the comma joins Google's tiles inside upstream's free allowance

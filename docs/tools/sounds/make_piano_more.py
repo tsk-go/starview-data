@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""More Comma-Piano packs, paced like StarPilot's own sounds (owner, Nov 23: "Give me more I think the high is too
-fast check out Starpilot's sounds").
+"""More Comma-Piano packs, paced like StarPilot's own sounds (Nov 23; the first pack was too high and too
+fast).
 
 StarPilot's built-in sounds (selfdrive/assets/sounds_starpilot): piano-like notes in the middle of the keyboard (the
 engage ~D#4-G#4, warnings around G4), engage / disengage four notes ~80 ms apart then a long ring; the warnings one
@@ -136,8 +136,8 @@ GRAND = {
              maxed=("F#4", "A4", "D5", "F#5"), bed_notes=("A4", "D5")),
 }
 
-# ---------------------------------------------------------------- Grand, full body (owner, Nov 23: "I like the Comma
-# Piano Grand. Make it more full body"): the piano's left hand (a bass octave under every chord and burst), chords
+# ---------------------------------------------------------------- Grand, full body (Nov 23): the piano's left hand (a
+# bass octave under every chord and burst), chords
 # spread over both hands, cellos and violas under the violins, a warmer tone (low-mids up, the very top down) and a
 # bigger hall. The warnings keep StarPilot's pace; each burst note is doubled an octave down, the first with a bass.
 from scipy.signal import lfilter  # noqa: E402

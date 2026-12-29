@@ -216,7 +216,7 @@ class LaneAnchorTest {
 
   @Test fun theLaneCardFollowsUnlessTheCameraShowsTheMapOff() {
     // 2.90.6: with a fix under 2 ft the lane card is given our lane - also with the camera seeing no lines at all (at
-    // night in traffic: the owner, Nov 18, "Scene view is correct but the card doesn't even know"); the camera putting
+    // night in traffic: the Scene was right and the card had no lane, Nov 18); the camera putting
     // us 4 ft from where the fix is in our lane on the map: no longer, until it shows the map right again
     val st = LaneAnchor.State()
     var t = 0.0

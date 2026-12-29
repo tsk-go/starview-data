@@ -26,8 +26,8 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * 2.97.0: the torque history (owner, Dec 17: "when pressing the wheel on the tablet, it shows the history of the
- * torque"; of the mock-ups "I like the look", with the model's part too - "all of them"). A tap on the torque wheel
+ * 2.97.0: the torque history (Dec 17; the force over time on a tap of the wheel, the model's part too). A tap on the
+ * torque wheel
  * opens it over the driving screen, another tap (or its X) closes it. It used to flip the End to End switch, which
  * StarPilot no longer has (EndToEnd).
  *

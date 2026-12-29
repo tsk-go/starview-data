@@ -6,8 +6,8 @@ import android.widget.TextView
 import android.widget.Toast
 
 /**
- * 2.90.9 (owner, Nov 19: "a button where to for navigation that goes away once there is a destination, instead of it
- * going away it should turn into end"): the driving screen's "Where to?" button stays while a route is on and reads
+ * 2.90.9 (Nov 19): the driving screen's "Where to?" button stays while a route is on and
+ * reads
  * "End"; a tap asks "End the route to <place>?" (End / Keep), like the map's own End, so a bump can't end a trip.
  * Back to "Where to?" when the route ends. Called every screen tick (MainActivity.hybWhereTick, patched into 2.84.1's
  * tick right after it set the button's visibility - which it hid with a route on).

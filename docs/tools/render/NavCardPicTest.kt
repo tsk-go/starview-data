@@ -45,37 +45,37 @@ class NavCardPicTest {
   @Test fun theStreetWithoutTheWordsTheArrowSays() {
     fun s(t: String) = NavOverlay.street(t)
     assertEquals("86th St" to "", s("Turn left onto 86th St"))
-    assertEquals("Belt Pkwy" to "toward Verrazzano Br", s("Merge onto Belt Pkwy toward Verrazzano Br"))
-    assertEquals("Exit 11S" to "toward Flatbush Ave", s("Take exit 11S toward Flatbush Ave"))
-    assertEquals("Rockaway Blvd" to "toward JFK Airport", s("Take exit 7B onto Rockaway Blvd toward JFK Airport"))
-    assertEquals("Belt Pkwy" to "", s("Continue straight to stay on Belt Pkwy"))
+    assertEquals("Main Pkwy" to "toward River Br", s("Merge onto Main Pkwy toward River Br"))
+    assertEquals("Exit 11S" to "toward Center Ave", s("Take exit 11S toward Center Ave"))
+    assertEquals("Lake Blvd" to "toward City Airport", s("Take exit 7B onto Lake Blvd toward City Airport"))
+    assertEquals("Main Pkwy" to "", s("Continue straight to stay on Main Pkwy"))
     assertEquals("I-278 W" to "", s("Keep left to take I-278 W"))
-    assertEquals("Ocean Pkwy" to "", s("Head north on Ocean Pkwy"))
+    assertEquals("Garden Pkwy" to "", s("Head north on Garden Pkwy"))
     assertEquals("Keep right at the fork" to "", s("Keep right at the fork"))
     assertEquals("Make a U-turn" to "", s("Make a U-turn"))
   }
 
   @Test fun theMainRoadsOfAGoogleRoute() {
     val steps = googleSteps().map { Triple("", it.first, it.second) }
-    assertEquals("Belt Pkwy · Beach Channel Dr · Seagirt Blvd", NavVia.fromSteps(steps))
+    assertEquals("Main Pkwy · Beach Dr · Shore Blvd", NavVia.fromSteps(steps))
     // Mapbox names its steps' roads: those are used as they are
-    assertEquals("Belt Parkway · Marine Parkway", NavVia.fromSteps(listOf(Triple("Avenue U", "", 400.0),
-      Triple("Belt Parkway", "", 9000.0), Triple("Marine Parkway", "", 1400.0), Triple("", "Arrive", 0.0))))
+    assertEquals("Main Parkway · Harbor Parkway", NavVia.fromSteps(listOf(Triple("Avenue Z", "", 400.0),
+      Triple("Main Parkway", "", 9000.0), Triple("Harbor Parkway", "", 1400.0), Triple("", "Arrive", 0.0))))
   }
 
   private fun googleSteps() = listOf(
-    "Head east on Avenue U toward West 7th St" to 450.0, "Turn right onto Stillwell Ave" to 900.0,
-    "Use the right lane to merge onto Belt Pkwy" to 9200.0, "Take exit 11S toward Rockaway" to 600.0,
-    "Merge onto Flatbush Ave" to 1100.0, "Continue onto Marine Pkwy Bridge" to 1300.0,
-    "Turn left onto Beach Channel Dr" to 7800.0, "Continue onto Seagirt Blvd" to 2600.0,
-    "Turn left onto Rockaway Tpke" to 1200.0, "Turn right onto Burnside Ave" to 300.0, "Arrive at your destination" to 0.0)
+    "Head east on Avenue Z toward West 9th St" to 450.0, "Turn right onto Garden Ave" to 900.0,
+    "Use the right lane to merge onto Main Pkwy" to 9200.0, "Take exit 11S toward Lakeside" to 600.0,
+    "Merge onto Center Ave" to 1100.0, "Continue onto Harbor Pkwy Bridge" to 1300.0,
+    "Turn left onto Beach Dr" to 7800.0, "Continue onto Shore Blvd" to 2600.0,
+    "Turn left onto Lake Tpke" to 1200.0, "Turn right onto Hill Ave" to 300.0, "Arrive at your destination" to 0.0)
 
   @Test fun pictures() {
     val ctx = RuntimeEnvironment.getApplication()
     for ((name, text, mod) in listOf(
       Triple("card_86th", "Turn left onto 86th St", "left"),
-      Triple("card_exit", "Take exit 7B onto Rockaway Blvd toward JFK Airport", "slightRight"),
-      Triple("card_long", "Turn right onto Shore Parkway Service Road", "right"),
+      Triple("card_exit", "Take exit 7B onto Lake Blvd toward City Airport", "slightRight"),
+      Triple("card_long", "Turn right onto Long Example Parkway Service Road", "right"),
       Triple("card_fork", "Keep right at the fork", "slightRight"))) {
       val nav = JSONObject(NavOverlay.SAMPLE.toString()).put("maneuverPrimaryText", text).put("maneuverModifier", mod)
         .put("maneuverType", if (name == "card_exit") "off ramp" else if (name == "card_fork") "fork" else "turn")
@@ -106,8 +106,8 @@ class NavCardPicTest {
     val stepsA = JSONArray(); var at = 0.0
     for ((txt, m) in googleSteps()) { stepsA.put(JSONObject().put("text", txt).put("type", "turn").put("road", "").put("startMeters", at).put("distanceMeters", m)); at += m }
     val stepsB = JSONArray(); at = 0.0
-    for ((txt, m) in listOf("Head east on Avenue U" to 450.0, "Turn left onto Ocean Pkwy" to 3000.0, "Use the right lane to merge onto Belt Pkwy" to 11000.0,
-      "Take exit 17S onto Cross Bay Blvd toward Rockaway" to 9500.0, "Turn left onto Beach Channel Dr" to 5200.0, "Turn left onto Rockaway Tpke" to 1500.0,
+    for ((txt, m) in listOf("Head east on Avenue Z" to 450.0, "Turn left onto Garden Pkwy" to 3000.0, "Use the right lane to merge onto Main Pkwy" to 11000.0,
+      "Take exit 17S onto Bay Blvd toward Lakeside" to 9500.0, "Turn left onto Beach Dr" to 5200.0, "Turn left onto Lake Tpke" to 1500.0,
       "Arrive at your destination" to 0.0)) {
       stepsB.put(JSONObject().put("text", txt).put("type", "turn").put("road", "").put("startMeters", at).put("distanceMeters", m)); at += m
     }

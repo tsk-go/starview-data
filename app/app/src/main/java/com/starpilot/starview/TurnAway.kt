@@ -3,7 +3,7 @@ package com.starpilot.starview
 import java.util.WeakHashMap
 
 /**
- * 3.1.1 (owner's bookmark Dec 28, "Almost drove me into a car"): the route turn's blinker only for a turn we are coming to.
+ * 3.1.1 (Dec 28, a near miss): the route turn's blinker only for a turn we are coming to.
  *
  * He had made the route's last left turn, turned around and come back out the other way. The route still said "turn left"
  * at the corner beside him, and its distance grew: 9 ft, 14, 20, 30 ... TurnSignal (2.84.1's code) only looks at how far

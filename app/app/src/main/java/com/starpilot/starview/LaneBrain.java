@@ -1023,7 +1023,7 @@ public final class LaneBrain {
     /** 2.89.3: a road edge farther out than the road's lanes reach is a wide shoulder, not more lanes. With a sure lane
      *  count for our way (your count, or HPMS on a highway or ramp, with the map's exit / merge lanes added), the edge's
      *  "lo-hi lanes away" keeps only the counts that fit the road beside the lanes on the other side; when none fit, the
-     *  edge says nothing (a shoulder wider than 12 ft). Belt Parkway, Nov 16: a right shoulder as wide as a lane read
+     *  edge says nothing (a shoulder wider than 12 ft). A parkway, Nov 16: a right shoulder as wide as a lane read
      *  "right road edge 2 lanes away" again and again, and the card and the Scene stayed on 4 lanes for minutes on a
      *  3-lane road you had counted yourself. Cars driving in a lane still count it, as before. */
     final Integer hybEdgeRoom(Integer v, int side) {
@@ -1060,8 +1060,8 @@ public final class LaneBrain {
 
     /** 2.90.7: the road model as the card counts it (roadModel's result): a ramp the route takes that opens straight
      *  off the edge lane on that side, with no exit lane before it (ExitTake.opening, from the RTK fix and the map), is
-     *  no exit lane beside us - the card counted one on the owner's exit on Nov 17 and 18 ("there is no exit lane from
-     *  lane 3, there's an opening") and asked to change lanes into it. */
+     * no exit lane beside us - the card counted one on the owner's exit on Nov 17 and 18 (an opening, not a lane) and
+     *  asked to change lanes into it. */
     final RoadModel hybModel(RoadModel m) {
         try {
             int op = ExitTake.INSTANCE.getOpening();
@@ -1092,7 +1092,7 @@ public final class LaneBrain {
 
     /** 2.90.6: with the RTK fix placing us on a stretch with turn lanes (the map's turn arrows: a lane on the left edge
      *  for left turns only, on the right edge for right turns only), the through lanes are counted and the turn lanes
-     *  added after them, as the card does for exit lanes - owner, Nov 18: "Lane 1 of 3 + turn lane", not "Lane 2 of 4";
+     *  added after them, as the card does for exit lanes - Nov 18: "Lane 1 of 3 + turn lane", not "Lane 2 of 4";
      *  in a turn lane, which one. null otherwise: the card's own title. */
     final String hybLabel() {
         try {
@@ -1127,11 +1127,11 @@ public final class LaneBrain {
      *  between lanes, and the road has 1 to 6 lanes our way. How hard it pulls goes with how well the map lines up. */
     final void hybAnswer() {
         try {
-            // 2.90.5: our lane by the RTK fix (under 2 ft) on the map: it decides. Owner, Nov 18: "you know already how
-            // many lanes there are ... instead of relying on the camera". 2.90.6: the lanes on our right too, as strongly
+            // 2.90.5: our lane by the RTK fix (under 2 ft) on the map: it decides. (Nov 18; the map knows how many
+            // lanes there are.) 2.90.6: the lanes on our right too, as strongly
             // (the count is the Scene's, hybCount) - and whether the camera has shown the map right here or not, unless
-            // it has shown it off (LaneAnchor): the owner, Nov 18 at night in traffic, "Scene view is correct but the
-            // card doesn't even know", four stops in a row.
+            // it has shown it off (LaneAnchor): Nov 18 at night in traffic the Scene was right and the card had no
+            // lane, four stops in a row.
             int[] rl = LaneAnchor.INSTANCE.getRtkLane();
             if (rl != null && System.currentTimeMillis() - LaneAnchor.INSTANCE.getRtkLaneMs() < 1500L) {
                 // 2.90.7: an exit / merge lane the card has from the map's ramps or the route, that the Scene's road

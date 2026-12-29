@@ -1,8 +1,8 @@
 package com.starpilot.starview
 
 /**
- * 2.90.9 (owner, Nov 19: "before clicking on it underneath it should say major highways where it's going to take me"):
- * the main roads of a route for the route list's "via ..." line. Mapbox sends its own summary ("Belt Parkway, Marine
+ * 2.90.9 (Nov 19; which way a route goes, seen before choosing it):
+ * the main roads of a route for the route list's "via ..." line. Mapbox sends its own summary ("Main Parkway, Harbor
  * Parkway"), which is kept; Google's routes come without one (and their steps without road names), so then it is made
  * from the route's steps: each step's road - its name, else the road its instruction leads onto ("Turn left onto
  * 86th St" -> 86th St) - with the distance driven on it; the three longest (at least half a mile or a twentieth of the

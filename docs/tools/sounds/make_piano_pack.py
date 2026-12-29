@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Comma-Piano: the comma's alerts as short Yanni-style phrases on real recorded instruments (owner, Nov 22: "I love
-the first 5 minutes" of a Yanni collection - grand piano over lush strings, harp sweeps, a warm hall).
+"""Comma-Piano: the comma's alerts as short Yanni-style phrases on real recorded instruments (Nov 22; in the style of a
+Yanni collection: grand piano over lush strings, harp sweeps, a warm hall).
 
 Instruments (downloaded on first run into CACHE, not kept in git):
   grand piano   Salamander Grand Piano by Alexander Holm, CC-BY 3.0 (the Tone.js mp3 set of it)

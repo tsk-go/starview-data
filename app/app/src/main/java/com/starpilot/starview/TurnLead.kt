@@ -1,8 +1,8 @@
 package com.starpilot.starview
 
 /**
- * 2.98.1 (Dec 20, owner: "I don't want turn signals to be turned on so early it should turn on right before the turn";
- * on the law: "Yes"): where the route turn's blinker comes on.
+ * 2.98.1 (Dec 20, the blinker came on too early; the law asks for about 100 ft): where the route turn's blinker comes
+ * on.
  *
  * 2.84.1's rule (TurnSignal.Companion.startDistance) signalled up to 12 s plus 15 m before the turn (at 20 mph about
  * 360 ft), so at a red light with cars ahead the blinker was on 150 - 200 ft back from the corner, and the comma's

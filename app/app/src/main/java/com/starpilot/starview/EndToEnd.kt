@@ -6,8 +6,8 @@ import android.view.View
  * 2.97.0: StarPilot took out the driving-mode choice on Dec 16 ("We'll Always Have WD40": Chill, End to End and the
  * automatic switching between them, Conditional Mode). End to End is always on whenever openpilot drives the pedals
  * (selfdrived: not Safe Mode and openpilot longitudinal), and nothing that drives the car reads ExperimentalMode any
- * more. The tablet's switches for it only flipped that leftover param (owner, Dec 17: the wheel "doesn't do anything",
- * "remove anything related"), so they go:
+ * more. The tablet's switches for it only flipped that leftover param (Dec 17; a tap on the wheel did nothing), so they
+ * go:
  *  - tapping the wheel: opens the torque history instead (TorqueHistory.hybWheelTap)
  *  - the voice command "experimental" / "chill": says End to End is always on (MainActivity.runVoice)
  *  - the Quick menu's End to End tile ([quickTiles])

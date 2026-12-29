@@ -7,8 +7,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * 2.90.0 (owner, Nov 17, a video of 41 s on a boulevard: "car shifting the roads jumping ... nice and smooth like
- * Tesla"): what keeps the Scene view still. Until now every frame was drawn from that instant's best guess, so every
+ * 2.90.0 (Nov 17, a video of 41 s on a boulevard: the car shifted and the road jumped): what keeps the Scene view
+ * still. Until now every frame was drawn from that instant's best guess, so every
  * change of mind snapped onto the screen: the lane card went 1 of 3, 2 of 3, 1 of 3, 1 of 2, 2 of 3, 1 of 2 in those
  * 41 s and each time the lines changed kind or vanished, the map came and went, and the road moved over by a lane.
  *
@@ -145,8 +145,8 @@ object SceneSteady {
    */
   /**
    * 2.90.5: we crossed a line - told by the camera (our lane's line came out on our other side: [Lines.shift]) or by
-   * openpilot's own lane change (its state turning to "finishing": it is across). Owner, Nov 18: "you don't see right
-   * away that I switched lanes, it takes a few seconds, the lane card you do see it right away" - openpilot changed
+   * openpilot's own lane change (its state turning to "finishing": it is across). Nov 18: it showed seconds late -
+   * openpilot changed
    * lanes, the camera's lines never showed the crossing, and the Scene moved over only 10 s later on what lasts (the
    * lane card had it at once from openpilot). One crossing told by both counts once: what one tells within 6 s after
    * the other told the same way is the same crossing.
@@ -266,8 +266,8 @@ object SceneSteady {
 
   /**
    * Which way a car faces. The camera's detector guesses a heading for every car in every frame, and the guess flickers:
-   * drawn as it came, cars spun around in the middle of the road (owner, Nov 17: "have you ever seen a car flipping
-   * around"). A car on the road faces along it - our way, or toward us - and which of the two changes only on evidence
+   * drawn as it came, cars spun around in the middle of the road (Nov 17). A car on the road faces along it - our way,
+   * or toward us - and which of the two changes only on evidence
    * that lasts: how it moves over the ground (its place from frame to frame plus our own speed), and, standing still,
    * what the detector says most of the time. It is drawn across the road only while it is seen moving across.
    */
@@ -282,8 +282,8 @@ object SceneSteady {
 
     /** [r] / [f]: where it is now (m right / ahead, as reported); [vEgo]: our speed; [road]: the road's direction there;
      *  [hint]: the detector's heading (NaN = none); [farSide]: it is past the yellow line on our left - the other
-     *  direction's side, so it faces us unless it is seen driving our way (owner, Nov 17: "a car going the wrong
-     *  direction, it's after the yellow line"). Returns the direction to draw (radians, right = positive). */
+     * direction's side, so it faces us unless it is seen driving our way (Nov 17; one past the yellow line faced the
+     *  wrong way). Returns the direction to draw (radians, right = positive). */
     fun update(r: Double, f: Double, vEgo: Double, road: Double, hint: Double, dt: Double, farSide: Boolean = false): Double {
       if (pr.isFinite() && dt > 1e-3 && abs(r - pr) < 6 && abs(f - pf) < 12) {
         val k = 1 - exp(-dt / 0.8)

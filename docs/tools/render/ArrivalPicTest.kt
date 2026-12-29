@@ -37,12 +37,12 @@ class ArrivalPicTest {
     val ctx = RuntimeEnvironment.getApplication()
     val field = Nav::class.java.getDeclaredField("destination").apply { isAccessible = true }
     for ((name, dest, m, mod) in listOf(
-      Quad("arrive_home", JSONObject().put("name", "Home").put("address", "1525 E 3rd St, Brooklyn, NY 11230, USA"), 30.5, "right"),
-      Quad("arrive_address", JSONObject().put("name", "1525 East 3rd Street").put("address", "1525 East 3rd Street, Brooklyn, New York 11230, United States"), 120.0, "right"),
-      Quad("arrive_arrived", JSONObject().put("name", "1525 East 3rd Street").put("address", "1525 East 3rd Street, Brooklyn, New York 11230, United States"), 8.0, ""),
-      Quad("arrive_business", JSONObject().put("name", "Joe's Pizza").put("address", "Joe's Pizza, 4210 Main St, Queens, NY 11355, USA"), 75.0, "left"),
-      Quad("arrive_long", JSONObject().put("name", "2211 Shore Parkway Service Road").put("address", "2211 Shore Parkway Service Road, Brooklyn, NY 11214"), 140.0, "right"),
-      Quad("arrive_noNumber", JSONObject().put("name", "JFK Airport").put("address", "Queens, NY 11430, USA"), 90.0, "left"))) {
+      Quad("arrive_home", JSONObject().put("name", "Home").put("address", "100 Example St, Sampletown, NY 10000, USA"), 30.5, "right"),
+      Quad("arrive_address", JSONObject().put("name", "100 Example Street").put("address", "100 Example Street, Sampletown, New York 10000, United States"), 120.0, "right"),
+      Quad("arrive_arrived", JSONObject().put("name", "100 Example Street").put("address", "100 Example Street, Sampletown, New York 10000, United States"), 8.0, ""),
+      Quad("arrive_business", JSONObject().put("name", "Joe's Pizza").put("address", "Joe's Pizza, 4210 Main St, Sampletown, NY 10000, USA"), 75.0, "left"),
+      Quad("arrive_long", JSONObject().put("name", "2200 Long Example Parkway Service Road").put("address", "2200 Long Example Parkway Service Road, Sampletown, NY 10000"), 140.0, "right"),
+      Quad("arrive_noNumber", JSONObject().put("name", "City Airport").put("address", "Sampletown, NY 10000, USA"), 90.0, "left"))) {
       field.set(null, dest)
       val nav = JSONObject(NavOverlay.SAMPLE.toString()).put("maneuverType", "arrive").put("maneuverModifier", mod)
         .put("maneuverPrimaryText", "Your destination is on the $mod").put("maneuverDistance", m).put("distanceRemaining", m)

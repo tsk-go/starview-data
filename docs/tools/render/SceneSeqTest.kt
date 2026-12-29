@@ -331,7 +331,7 @@ class SceneSeqTest {
             if (arriveFrom.isNaN() && t >= t0) arriveFrom = fr.travelled
             val ahead = arriveP[0].toDouble() - (if (arriveFrom.isNaN()) 0.0 else fr.travelled - arriveFrom)
             v.arrivalForTest = Arrival.Now(ahead, ahead < Arrival.ARRIVED_M, arriveP[1].toInt(),
-              Arrival.Address(arriveP.getOrElse(2) { "1525" }, "", "", ""), Double.NaN, Double.NaN)
+              Arrival.Address(arriveP.getOrElse(2) { "100" }, "", "", ""), Double.NaN, Double.NaN)
           }
           if (t >= t0) {
             v.draw(cv)

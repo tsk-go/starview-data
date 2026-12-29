@@ -18,7 +18,7 @@ instrument recordings it needs on first run).
 
 ## More, paced like StarPilot's own sounds (Nov 23)
 
-Owner: "I think the high is too fast check out Starpilot's sounds". StarPilot's built-in sounds are piano-like notes
+The first pack was too high and too fast. StarPilot's built-in sounds are piano-like notes
 in the middle of the keyboard; their warnings are one quick burst that rings out, every 0.65 s (prompt), 0.75 s
 (distracted, take control) and 0.8 s (take control now). `docs/tools/sounds/make_piano_more.py` makes three packs at
 that pace and register, same instruments:
@@ -29,7 +29,7 @@ that pace and register, same instruments:
 
 The last "take control" step plays its burst twice per 0.8 s over quiet tremolo violins.
 
-**Comma-Piano-Grand-Full** (owner: "I like the Comma Piano Grand. Make it more full body"): Grand with the piano's
+**Comma-Piano-Grand-Full** (a fuller Grand): Grand with the piano's
 left hand (a bass octave under every chord, and under the first note of every warning burst, each burst note doubled
 an octave down), chords spread over both hands, cello and viola sections under the violins, a warmer tone (+3.5 dB
 around 250 Hz, nothing under 110 Hz - the comma's speaker can't play it) and a bigger hall. The warnings keep

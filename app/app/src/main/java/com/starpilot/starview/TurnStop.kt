@@ -3,9 +3,9 @@ package com.starpilot.starview
 import java.util.WeakHashMap
 
 /**
- * 2.95.3 (owner's bookmark Dec 16, stopped for someone crossing in the middle of a right turn: "If it takes more than a
- * few seconds I guess the model forgets what he's doing. And he's not turning anymore and it's straightening out the
- * wheel"): **a stop in the middle of a turn is not the end of the turn.**
+ * 2.95.3 (Dec 16; stopped for a few seconds in the middle of a right turn, the turn was
+ * forgotten and the wheel straightened): **a stop in the middle of a turn is not the end of the
+ * turn.**
  *
  * TurnSignal (2.84.1's code) lets the route turn's blinker go when the turn looks done: the van has turned 63 degrees
  * and its yaw rate fell to a third of its peak, or 54 degrees and the yaw rate calm for half a second. Standing still,

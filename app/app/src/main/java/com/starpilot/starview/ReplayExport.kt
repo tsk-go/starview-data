@@ -40,9 +40,9 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * 2.98.0: a drive's video with a screen on it, from the replay (owner: "In Galaxy in routes you have the option to
- * download segments with UI, I want to have the same option on the tablet but 1 you can select device UI or tablet UI
- * 2 you can select what part of the UI u want to export every single icon should be able to add or remove").
+ * 2.98.0: a drive's video with a screen on it, from the replay (Dec 18; Galaxy has the comma's
+ * screen on an exported segment, here it is the comma's or the tablet's screen, with each piece on
+ * or off).
  *
  * While a drive replays, an "Export" chip sits above the replay bar; it opens the panel: the part (this minute, a
  * bookmark's 90 s before to 15 s after, the whole drive), the screen (the comma's or the tablet's), and every piece of

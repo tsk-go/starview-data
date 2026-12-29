@@ -22,16 +22,16 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * 2.95.0: the steering wheel button as a torque wheel (owner, Dec 15: "Now that we have 2250 I would like to have a
- * widget that shows me the torque how much torque it's using, maybe redo the steering wheel. make something nice"; of
- * the mock-ups, 4C - the LED rim - with "the center of the steering wheel ... even when it rotates it should still be
- * centered so the numbers in it look nice", in place of the wheel button).
+ * 2.95.0: the steering wheel button as a torque wheel (Dec 15; to see how
+ * much of the 2250 is in use; of the mock-ups, 4C - the LED rim, its
+ * numbers upright in the middle while the rim turns - in place of the wheel
+ * button).
  *
  * A dark steering wheel turns with the steering around a round hub fixed at the centre; the hub's number stays upright.
  * LEDs on the rim, fixed on screen, light from the top toward the side openpilot pushes: blue up to 1500 (stock), amber
  * to 2000, red above - the van's EPS is flashed to 2250. Dim LEDs: what openpilot asked for that the motor is still
  * ramping up to (15 a frame). A white tick: the strongest push of the last 5 s. Small marks at 1500 and 2000. 2.97.0: no
- * ring around it (owner, Dec 17: "remove the border around the steering wheel"; it was the mode colour, and with End to
+ * ring around it (Dec 17; it was the mode colour, and with End to
  * End always on it was always orange), and a tap opens the torque history (TorqueHistory) instead of the old End to End
  * switch.
  *

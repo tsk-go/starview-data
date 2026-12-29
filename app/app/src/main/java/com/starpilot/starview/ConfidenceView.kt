@@ -18,9 +18,9 @@ import kotlin.math.roundToInt
 
 /**
  * 2.93.0: "Model confidence" - the comma four's confidence ball (how sure the driving model is of the road), as a
- * screen-editor widget drawn the tablet's way (owner, Dec 9: the ball "is too tiny and it doesn't look good"; "a toggle
- * in the cards ... so I can reposition it resize it like the rest of them"; of the mock-ups, the smooth bar: "Number 4
- * is looking great build it").
+ * screen-editor widget drawn the tablet's way (Dec 9; not a ball, and to be moved and sized like the other cards; of
+ * the mock-ups, the smooth
+ * bar).
  *
  * The comma works out what its rail ball shows and sends it in the "i" block (openpilot starview/confidence.py, patch 92):
  * confLv - "hi" green (sure), "mid" yellow, "lo" red (very unsure), "off" grey (openpilot not steering), "over" white

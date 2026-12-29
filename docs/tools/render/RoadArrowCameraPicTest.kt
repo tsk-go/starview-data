@@ -91,7 +91,7 @@ class RoadArrowCameraPicTest {
       val r = 7.2; val f = 36.0
       cam.proj.at(r, f, 0.0, o); val gx = o[0]; val gy = o[1]
       cam.proj.at(r, f, ArrivalTag.STICK, o)
-      tag.paint(c, "1525", gx, gy, o[0], o[1], cam.f / f, cam.f / f, 1.0)
+      tag.paint(c, "100", gx, gy, o[0], o[1], cam.f / f, cam.f / f, 1.0)
     }
   }
 }

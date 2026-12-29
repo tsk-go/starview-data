@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Comma-Grand-Orchestra: Comma-Piano-Grand-Full with more instruments (owner, Nov 23: "What I meant add more
-instruments") - French horns, flute, oboe, a solo violin and timpani join the grand piano, harp and the string
+"""Comma-Grand-Orchestra: Comma-Piano-Grand-Full with more instruments (Nov 23): French horns, flute, oboe, a solo
+violin and timpani join the grand piano, harp and the string
 sections, Yanni-style. Same chords (G/D to D for engage), same StarPilot pace for the warnings.
 
   engage        a soft timpani roll into the D chord's downbeat (timpani hit); piano G/D then D with its left hand;

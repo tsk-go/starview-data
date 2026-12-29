@@ -624,7 +624,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
   private var besideFit: LaneFit.Fit? = null
   private var besideWays: BooleanArray? = null
 
-  /** 2.89.2 (owner, Nov 16, on the highway: "lines the other side ... make it look good"): roads we can't drive onto from
+  /** 2.89.2 (Nov 16; lines on the other side of a highway): roads we can't drive onto from
    *  here were left out, so the highway's other side (and a road running beside it) was bare ground with its cars
    *  floating on it. Also drawn now: a road on our level (OSM layer) running alongside ours (within 25 degrees) within
    *  70 m sideways somewhere from 30 m behind to 220 m ahead. A road on another level (a viaduct's street below) stays
@@ -916,7 +916,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
   }
 
   /**
-   * 2.90.0 (owner, Nov 17, on the first try of this version: "the yellow line is jumping ... take a look at Tesla"):
+   * 2.90.0 (Nov 17; the yellow line jumped):
    * the paint belongs to the line. Until now the lane card's count said which of the camera's lines is the road's left
    * edge, and that one was painted yellow - so each time the count changed its mind the yellow hopped a lane over, or
    * went from single to double. Now a line is painted the way the camera's line reader sees it (yellow or white, solid,
@@ -1263,7 +1263,7 @@ class LaneSceneView(ctx: Context) : View(ctx) {
     val fade = ((200 - th.f) / 60).coerceIn(0.0, 1.0) * th.alpha.coerceIn(0.0, 1.0)
     if (vehicle) shadow(c, th.r, th.f, th.psi, mdl.L + 1.0, mdl.W + 0.7, pal, (0x80 * fade).toInt())
     // 2.89.2: a traffic light hangs over the road from a mast arm (it stood in the lane like a post before). 2.90.2
-    // (owner, Nov 18: "the traffic lights don't look right"): drawn as a signal head - a dark housing with its three
+    // (Nov 18; the traffic lights looked wrong): drawn as a signal head - a dark housing with its three
     // lenses, facing us - under the arm, instead of a picture of two heads side by side
     if (th.model == "traffic_light") { mast(c, th, HANG + LIGHT_H + 0.15, fade); signal(c, th, fade, pal); return }
     val lift = 0.0

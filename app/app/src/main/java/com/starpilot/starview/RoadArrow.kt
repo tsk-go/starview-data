@@ -6,9 +6,9 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * 2.90.14 (owner, Nov 25: "on scene view and also in camera view a blue arrow when I need to make a turn ... on the
- * actual road"; "on the highway if I need to do a slide right or an actual ride there should be a flashing arrow on the
- * lane the one I need to take"): the road arrow's shape. The look (agreed from mock-ups, project doc
+ * 2.90.14 (Nov 25; an arrow on the road itself for a turn, and on the lane to take
+ * on a highway): the road arrow's shape. The look (agreed from mock-ups, project
+ * doc
  * road-arrow-design.md) is drawn by LaneSceneView; this is where it goes:
  *  - a city turn (left / right / sharp, from 500 ft): from just ahead of the van along our lane, then round into the
  *    street the route turns onto (the route's own line there, a lane's half width right of it);

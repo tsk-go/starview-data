@@ -3,8 +3,8 @@ package com.starpilot.starview
 import kotlin.math.hypot
 
 /**
- * 2.96.0: the street check works at a red light (owner's Dec 17 drive: turns from a red light or behind cars not taken,
- * "it forgets or something"). BlinkerTurn looks for a street on the blinker's side only with a heading, and the GPS
+ * 2.96.0: the street check works at a red light (owner's Dec 17 drive: turns from a red light or behind cars not
+ * taken). BlinkerTurn looks for a street on the blinker's side only with a heading, and the GPS
  * gives one only above 2 m/s (4.5 mph). A blinker put on at a stop or crawling behind cars found no street, so the
  * tablet told the comma "none" (no street there) and the comma held its turn back until the van passed 4.5 mph - about
  * 1.5 s after pulling away, already in the intersection (12:29 and 12:31 that day). Turning the blinker off and on at

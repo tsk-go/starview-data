@@ -7,7 +7,7 @@ import android.view.View
 import kotlin.math.abs
 
 /**
- * 2.90.14 (owner, Nov 25: "on scene view and also in camera view a blue arrow when I need to make a turn"): the road
+ * 2.90.14 (Nov 25; the same arrow on the camera picture): the road
  * arrow and the arrival's house number on the camera's own picture, just over the road view's drawing (OverlayView),
  * through the same camera projection as openpilot's path there. Placed like in the Scene - on the anchored map's road
  * (LaneAnchor), the van on it by the camera's lines and the RTK fix - but only while that fix is better than 2 ft: on

@@ -187,7 +187,7 @@ object LaneFit {
     val prevPose = livePose ?: anc?.let { carry(it.pose, it.odo, odo) }
     val allowed = if (live) prev!!.reachIds else null
     if (samples.size < 3 || !gps.h.isFinite()) {
-      // 2.89.2 (owner, Nov 16: "intersection doesn't look good"): inside an intersection there's no paint, so the camera
+      // 2.89.2 (Nov 16; crossings looked wrong): inside an intersection there's no paint, so the camera
       // sees too little and the map was hidden - the Scene showed bare ground with the cars on it, stopped at a light too
       // (no GPS heading standing still). The last fit carries on by the car's own motion for up to BLIND_M of driving.
       val from = prev?.blindFrom?.takeIf { it.isFinite() } ?: prev?.odo?.getOrNull(3) ?: Double.NaN

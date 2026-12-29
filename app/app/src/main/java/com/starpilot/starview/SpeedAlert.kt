@@ -6,15 +6,15 @@ import android.util.Log
 import kotlin.math.roundToInt
 
 /**
- * 2.88.0: the speed limit warning. How far over the posted limit is fine is the owner's own list (owner: "when I drive
- * 30 mph it should only alert me plus five or 40 plus 7, I want to be able to add my own limits"): rows of (limit,
+ * 2.88.0: the speed limit warning. How far over the posted limit is fine is the owner's own list (a small amount in
+ * town, more on a highway): rows of (limit,
  * amount); a limit uses the first row at or above it (2.88.2: above every row, the last row; no rows, no warning - the
- * "Higher limits" line is gone, owner: "just remove the line higher limits"). Past it the speed
+ * "Higher limits" line is gone). Past it the speed
  * sign flashes red (SpeedSignView) and the chosen sound (AlertSounds) plays once, [Conf.times] in a row. It plays again
  * only after the speed was back under for WAIT_UNDER_MS, or when the limit drops to a lower one. Edited in Settings >
  * Widgets (SpeedAlertPage); kept in SharedPreferences "speed_alert", per unit (mph / km/h).
  * Before 2.88.0 it was a fixed 9 mph (15 km/h) and no sound.
- * 2.88.2 (owner: "there should always be a sign ... if there is zero from map and vision, a minimum of 20"): while no
+ * 2.88.2 (so there is always a sign, 20 at least): while no
  * limit is known yet (none read this drive) the sign shows Conf.fallback (20 mph / 30 km/h; 0 = no sign) and the
  * warning uses it too. A limit read once stays for the drive (SpeedSignView.postedMps), so this is the drive's start.
  */

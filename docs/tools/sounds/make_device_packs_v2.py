@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Comma sound packs, second round (owner, Nov 22: "Come up with something better"): designed sounds, not single
+"""Comma sound packs, second round (Nov 22): designed sounds, not single
 tones - each alert is layered (a noise sweep, a chord through a moving filter, a short attack) - and still nothing
 like the tablet's (no sine beeps, bells, marimba, chirps, no A-major bells with discrete echoes).
 

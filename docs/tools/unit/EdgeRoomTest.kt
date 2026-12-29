@@ -4,8 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** 2.89.3 a road edge past a sure lane count is a wide shoulder (LaneBrain.hybEdgeRoom), on the Nov 16 Belt Parkway
- *  drive: 3 lanes our way (your count), in the middle lane, a right shoulder about as wide as a lane. */
+/** 2.89.3 a road edge past a sure lane count is a wide shoulder (LaneBrain.hybEdgeRoom), on a Nov 16 parkway drive: 3
+ *  lanes our way, in the middle lane, a right shoulder about as wide as a lane. */
 class EdgeRoomTest {
   private val b = LaneBrain()
   private fun field(name: String) = LaneBrain::class.java.getDeclaredField(name).apply { isAccessible = true }

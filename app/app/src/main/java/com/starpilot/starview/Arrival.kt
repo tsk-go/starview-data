@@ -3,8 +3,8 @@ package com.starpilot.starview
 import org.json.JSONObject
 
 /**
- * 2.90.14 (owner, Nov 25: "a hundred feet before the destination I should see the address that I put in so I can look
- * for the house number"; then "500 ft" and "keep both"): from 500 ft before the destination the turn card shows the
+ * 2.90.14 (Nov 25; to find the house number, on the card and at the curb): from 500 ft before the destination the turn
+ * card shows the
  * address with the house number big ([NavCardView]), and the Scene stands the number on a stick at the curb where the
  * destination is ([LaneSceneView]). Both start when the comma's current instruction is the arrival (so a last turn
  * inside those 500 ft still shows as the turn first) and the address is the destination the tablet already has from the
@@ -14,7 +14,7 @@ object Arrival {
   const val SHOW_M = 152.4           // 500 ft
   const val ARRIVED_M = 12.0         // "Arrived" only at the house (40 ft): before that the feet count down
 
-  /** [number] the house number ("" when the place has none), [street] without it, [town] ("Brooklyn, New York"),
+  /** [number] the house number ("" when the place has none), [street] without it, [town] ("Sampletown, New York"),
    *  [name] the place's own name when it isn't just its address ("Home", "Joe's Pizza"), else "" */
   data class Address(val number: String, val street: String, val town: String, val name: String) {
     /** what the Scene's tag says: the house number, else a short name */
@@ -30,7 +30,7 @@ object Arrival {
   private val STREET = Regex("(?i)\\b(street|st|avenue|ave|road|rd|boulevard|blvd|parkway|pkwy|place|pl|drive|dr|lane|ln|" +
     "court|ct|way|terrace|ter|highway|hwy|expressway|expy|turnpike|tpke|plaza|square|sq|circle|cir|loop|row|walk)\\b")
 
-  /** "1525 East 3rd Street, Brooklyn, New York 11230, United States" -> 1525 / East 3rd Street / Brooklyn, New York */
+  /** "100 Example Street, Sampletown, New York 10000, United States" -> 100 / Example Street / Sampletown, New York */
   fun parse(name: String?, address: String?): Address {
     val n = name?.trim().orEmpty()
     val a = address?.trim().orEmpty()
@@ -43,7 +43,7 @@ object Arrival {
     } else {
       number = ""
       // no house number: the first part (not the place's own name) is its street only when it reads like one, else
-      // it is already the town ("Queens, New York 11430" for an airport)
+      // it is already the town ("Sampletown, New York 10000" for an airport)
       val others = parts.filter { !it.equals(n, ignoreCase = true) }
       street = others.firstOrNull()?.takeIf { STREET.containsMatchIn(it) } ?: ""
       rest = if (street.isEmpty()) others else others.drop(1)

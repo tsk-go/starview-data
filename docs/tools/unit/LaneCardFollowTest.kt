@@ -11,8 +11,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * 2.90.6: the lane card shows what the Scene shows with a fix under 2 ft (owner, Nov 18 at night in traffic: "Scene
- * view is correct but the card doesn't even know"), and counts through lanes, the turn lanes added after them ("Lane 1
+ * 2.90.6: the lane card shows what the Scene shows with a fix under 2 ft (Nov 18, at night in traffic only the Scene
+ * was right), and counts through lanes, the turn lanes added after them ("Lane 1
  * of 3 + turn lane").
  */
 @RunWith(RobolectricTestRunner::class)
@@ -80,7 +80,7 @@ class LaneCardFollowTest {
   }
 
   @Test fun aRampThatOpensOffOurLaneIsNoLane() {
-    // 2.90.7: owner, Nov 18: "there is no exit lane from lane 3, there's an opening" - the route's exit leaves straight
+    // 2.90.7: Nov 18, an opening and no exit lane: the route's exit leaves straight
     // from the edge lane (ExitTake.opening): the map's ramp is no lane beside us
     val c = LaneBrain()
     val m = LaneBrain.RoadModel(3, "HPMS", 0.9, 0, 1, "", "exit", false, false)

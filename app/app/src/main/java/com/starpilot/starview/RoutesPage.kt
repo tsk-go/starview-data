@@ -37,8 +37,8 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * The Routes tab (3.0.0, Dec 22; owner: "I want it to be the same layout as in Galaxy so I can preview and to be able to
- * select what I want from the UI and it should be in a new tab").
+ * The Routes tab (3.0.0, Dec 22; Galaxy's own layout with a preview, in a tab of its
+ * own).
  *
  * Settings' home gets a sixth tile, "Device · Routes" (the grid's empty corner). It opens this page over the drive
  * screen: Galaxy's own Routes page (assets/routes.html loads Galaxy's record-history.js, route-workspace.js and replay.js

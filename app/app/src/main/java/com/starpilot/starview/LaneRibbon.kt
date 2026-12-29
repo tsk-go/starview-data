@@ -10,8 +10,8 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * 2.90.0 (owner, Nov 17, on the map drawn as it is at an exit and on a ramp: "still looks horrible ... rebuild the
- * entire thing", then, on two mock-ups of this: "definitely looks much better"): the road is generated, not traced.
+ * 2.90.0 (Nov 17; the map drawn as it is looked wrong at an exit and on a ramp): the road is generated, not
+ * traced.
  *
  * The map's own lines (LaneMap: every road piece with its lanes, offset from OpenStreetMap's centre line) are fine on
  * a straight road and a tangle wherever roads meet: pieces that don't join, lines crossing lines, every ramp of an
@@ -229,7 +229,7 @@ object LaneRibbon {
    * Our lane on a piece of road as a line of its own: the map's line down the middle of the road, moved over by the
    * lane's distance from it. LaneMap's own lane lines are not followed: near the ends of a piece it bends them to meet
    * the next piece's lanes (its tapers), and followed one after the other those bends were S-bends in the thread
-   * (owner, Nov 17: "fix the S-bends"). The distance is taken at the middle of the piece, away from those ends. In
+   * (Nov 17; S-bends). The distance is taken at the middle of the piece, away from those ends. In
    * the direction we drive.
    */
   private fun laneLine(w: LaneMap.BWay, dir: Int, lane: LaneMap.MLane, offset: Double = Double.NaN): Pair<FloatArray, FloatArray> {
@@ -324,7 +324,7 @@ object LaneRibbon {
    *
    * How the thread passes from one piece of road to the next ([State.jKind], set when the next piece is chosen). The
    * map draws a road as a line down its middle and its lanes are worked out from that line, which is wrong near every
-   * joint in one of three ways (the S-bends of the first version, owner Nov 17: "fix the S-bends"):
+   * joint in one of three ways (the S-bends of the first version, Nov 17):
    *  - the same road going on with a lane more or fewer ([J_SAME]): the middle line shifts half a lane, the lanes do
    *    not. Our lane stays our lane - counted from the left edge, where lanes rarely change (from the right edge when
    *    the new lane is a left-turn lane) - and the few feet between the two pieces' lines are let out over 800 ft;
@@ -337,7 +337,7 @@ object LaneRibbon {
    */
   private fun extend(b: LaneMap.Built, st: State) {
     val idx = wayIndex(b, st)
-    // 2.90.10 (owner, Nov 19: "it loses part of the road for a few seconds, maybe a second"): the thread ends where the
+    // 2.90.10 (Nov 19; part of the road went missing for a second): the thread ends where the
     // map it was laid on ends - and a long piece takes it there: on the owner's avenue one piece runs half a mile, its far
     // end past the 3/4 mile built around us, so the road after it wasn't on that map yet. That end used to stay for good:
     // the map built again a few seconds later had the road, but the thread never asked again, the road drawn ended
@@ -914,7 +914,7 @@ object LaneRibbon {
     }
     fun twoWay(s: Smp) = !s.oneway
     // a small street with no painted lanes: no line down its middle. 2.90.4: only when the map doesn't count its lanes
-    // (owner, Nov 18, on a two-way residential street with a double yellow line: "No lines" - its map has lanes=2)
+    // (Nov 18, no lines on a two-way residential street with a double yellow line: its map has lanes=2)
     fun plain(s: Smp) = twoWay(s) && s.hw in MINOR && s.n <= 1 && !s.marked
     val left = { s: Smp -> -(s.nl + 0.5) * LW }
     // (no edge line beside a parking lane: the street's own paint has none there either)
@@ -964,7 +964,7 @@ object LaneRibbon {
       val a = at(i); val z = at(i + 1)
       return doubleArrayOf(a[0] + (z[0] - a[0]) * t, a[1] + (z[1] - a[1]) * t)
     }
-    // 2.90.2 (owner, Nov 18: "the corners are not sharp edges, it's a little bit rounded"): where a street's kerb meets
+    // 2.90.2 (Nov 18; street corners are rounded): where a street's kerb meets
     // ours the corner is rounded off - 15 ft - and the asphalt fills it. Per side, the stretches of our kerb left out:
     // the street's mouth and the parts that bend round into it [from station, to station]
     val cut = arrayOf(ArrayList<DoubleArray>(), ArrayList<DoubleArray>())        // left, right
@@ -1180,8 +1180,8 @@ object LaneRibbon {
 
   // ---------------------------------------------------------------- 2.91.0: what is painted where streets meet ours
   /**
-   * 2.91.0 (owner, Dec 1, with a photo of a crosswalk at a red light and the Scene showing none: "add to scene view
-   * arrows on the road, turning arrows, crosswalks, and a line"). Made like the rest of the road - from the map's facts,
+   * 2.91.0 (Dec 1; a real crosswalk at a red light, none in the Scene). Made like the rest of the road - from the map's
+   * facts,
    * not traced: at every street crossing ours (a run of the thread's [Smp.gap] steps)
    *  - crosswalks where the map has painted crossings ([LaneMap.MK_CROSSING]: across our road at the point mapped, across
    *    a street that meets ours where its own crossing is). A junction with traffic lights and no crossings mapped at
@@ -1301,7 +1301,7 @@ object LaneRibbon {
         if (side < 0) nearStart = a0
       }
       // across the streets meeting ours: where their crossings are mapped, else (lights, none mapped) just outside our
-      // road. 2.91.0 (owner, on the first pictures: "why do the two crosswalks on the right side look crooked"): a street
+      // road. 2.91.0 (two crosswalks looked crooked on the first pictures): a street
       // in two carriageways (one each way) got a crosswalk on each, each from its own junction point with our kerb
       // measured from the map's middle line rather than from the road as drawn, so the two halves stood out of line and
       // reached into the rounded corners. Now all the streets on one side share one line parallel to our road: its

@@ -21,8 +21,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * 2.94.0: "Wipers" - the comma's automatic wipers as a screen-editor widget (owner, Dec 15: "should be a widget like the
- * rest should be adjustable whatever it needs"; of the mock-ups, the pill). openpilot patches 98 - 99: the comma's road
+ * 2.94.0: "Wipers" - the comma's automatic wipers as a screen-editor widget (Dec 15; movable and sizable like the
+ * others; of the mock-ups, the pill). openpilot patches 98 - 99: the comma's road
  * camera sees each wiper pass and how wet the glass gets between wipes; in Auto it wipes by itself (single wipes 20 /
  * 12 / 7 / 4 s apart, then LO, then HI), in Watch only it says what it would do, and the stalk always wins.
  *

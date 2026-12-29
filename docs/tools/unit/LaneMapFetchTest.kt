@@ -21,8 +21,8 @@ import kotlin.concurrent.thread
 @Config(sdk = [35])
 class LaneMapFetchTest {
   private val servers = ArrayList<ServerSocket>()
-  private val good = """{"version":0.6,"generator":"Overpass API","elements":[{"type":"way","id":1,"tags":{"highway":"primary"},"geometry":[{"lat":40.58,"lon":-73.83},{"lat":40.581,"lon":-73.831}]}]}"""
-  private val q = "[out:json];way(40.58,-73.84,40.59,-73.83);out tags geom;"
+  private val good = """{"version":0.6,"generator":"Overpass API","elements":[{"type":"way","id":1,"tags":{"highway":"primary"},"geometry":[{"lat":40.58,"lon":-53.83},{"lat":40.581,"lon":-53.831}]}]}"""
+  private val q = "[out:json];way(40.58,-53.84,40.59,-53.83);out tags geom;"
 
   /** a map server answering [code] / [body] after [delayMs]; its address (a bare socket: the test classpath is
    *  Android's, without the JDK's own little web server) */
@@ -93,14 +93,14 @@ class LaneMapFetchTest {
   }
 
   @Test fun theSquareNearestTheCarComesFirstAndOnesFarBehindAreLetGo() {
-    // the car at 40.5838, -73.8312 (square 4058_-7384); squares asked before, along the way it came
-    val keys = listOf("4058_-7389", "4058_-7388", "4058_-7386", "4058_-7385", "4058_-7384", "4058_-7383")
-    val (best, gone) = LaneMap.pick(keys, 40.5838, -73.8312, emptySet())
-    assertEquals("4058_-7384", best)
-    assertEquals("more than 1.5 miles behind", listOf("4058_-7389", "4058_-7388"), gone)
+    // the car at 40.5838, -53.8312 (square 4058_-5384); squares asked before, along the way it came
+    val keys = listOf("4058_-5389", "4058_-5388", "4058_-5386", "4058_-5385", "4058_-5384", "4058_-5383")
+    val (best, gone) = LaneMap.pick(keys, 40.5838, -53.8312, emptySet())
+    assertEquals("4058_-5384", best)
+    assertEquals("more than 1.5 miles behind", listOf("4058_-5389", "4058_-5388"), gone)
     // a square of the route is never let go
-    val (_, gone2) = LaneMap.pick(keys, 40.5838, -73.8312, setOf("4058_-7389"))
-    assertEquals(listOf("4058_-7388"), gone2)
+    val (_, gone2) = LaneMap.pick(keys, 40.5838, -53.8312, setOf("4058_-5389"))
+    assertEquals(listOf("4058_-5388"), gone2)
   }
 
   @Test fun theRouteBringsEverySquareAlongIt() {
@@ -108,12 +108,12 @@ class LaneMapFetchTest {
     LaneMap.urls = listOf(server(0, 504, "busy"))        // (nothing is downloaded here)
     // a route 6 km due east along 40.5845 (0.0055 inside its row of squares, 450 ft from the next row)
     val nav = Nav.INSTANCE
-    val lons = doubleArrayOf(-73.900, -73.830)
+    val lons = doubleArrayOf(-53.900, -53.830)
     val line = Nav.Line(DoubleArray(2) { nav.mercX(lons[it]) }, DoubleArray(2) { nav.mercY(40.5845) }, doubleArrayOf(0.0, 5900.0),
       DoubleArray(0), DoubleArray(0), IntArray(0), emptyList(), emptyList(), DoubleArray(0), emptyList())
     LaneMap.onRoute(line)
     val sq = LaneMap.routeSquares
-    for (tx in -7390..-7383) assertTrue("square 4058_$tx along the route: $sq", "4058_$tx" in sq)
+    for (tx in -5390..-5383) assertTrue("square 4058_$tx along the route: $sq", "4058_$tx" in sq)
     assertTrue("nothing 650 ft away from it: $sq", sq.none { it.startsWith("4057_") || it.startsWith("4059_") })
     LaneMap.onRoute(null)
     assertTrue(LaneMap.routeSquares.isEmpty())

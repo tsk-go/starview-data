@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Comma-Signature: the comma's own sound - a four-note signature every alert is made from (owner, Nov 22: "Come up
-with something amazing!!!").
+"""Comma-Signature: the comma's own sound - a four-note signature every alert is made from (Nov
+22).
 
 The signature: D5 - A5 - E6 - F#6 (up a fifth, up a fifth, up a step: open, rising, landing on the bright ninth),
 played by an FM brass section over strings, opened by a harp sweep, with a shimmer above and a smooth hall

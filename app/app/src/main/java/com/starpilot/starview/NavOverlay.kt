@@ -86,10 +86,10 @@ object NavOverlay {
   private val TOWARD = Regex("""\s(?:toward|towards)\s""", RegexOption.IGNORE_CASE)
 
   /**
-   * 2.90.9 (owner: "no need for turn onto, the arrow is enough ... where to should be bigger"): the street the comma's
+   * 2.90.9 (less text, a bigger street): the street the comma's
    * instruction leads onto, without the words the arrow already says - "Turn left onto 86th St" -> "86th St", "Take exit
-   * 7B toward JFK" -> "Exit 7B" + "toward JFK", "Merge onto Belt Pkwy toward Verrazzano Br" -> "Belt Pkwy" + "toward
-   * Verrazzano Br". An instruction with no street ("Keep right at the fork", "Make a U-turn") is kept as it is.
+   * 7B toward City" -> "Exit 7B" + "toward City", "Merge onto Main Pkwy toward River Br" -> "Main Pkwy" + "toward
+   * River Br". An instruction with no street ("Keep right at the fork", "Make a U-turn") is kept as it is.
    * Returns (big line, small line or "").
    */
   fun street(text: String): Pair<String, String> {

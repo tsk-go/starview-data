@@ -78,7 +78,7 @@ object LaneMap {
   /** One OSM way as downloaded. */
   class OsmWay(val id: Long, val tags: Map<String, String>, val lat: DoubleArray, val lon: DoubleArray)
 
-  // 2.91.0 (owner, Dec 1: "add to scene view arrows on the road, turning arrows, crosswalks, and a line"): the map's
+  // 2.91.0 (Dec 1; road arrows, crosswalks, stop lines): the map's
   // points that say what is painted where streets meet - crossings (OSM highway=crossing, with crossing /
   // crossing:markings saying whether and how it is painted), traffic lights and stop / yield signs (where the stop lines
   // go: no map has the stop lines themselves). Downloaded per square next to its roads ([MARKS_Q], "<square>.marks.json").
@@ -707,8 +707,8 @@ object LaneMap {
   /** A ramp or side road is drawn up to its junction node, which OSM puts on the bigger road's centre line: its lines
    *  would run across the bigger road's lanes. They stop where they enter its carriageway (within 120 m of the shared
    *  node; the same road going on is left alone). */
-  /** Lines inside the surface of a road they meet are left out. 2.89.2 (owner, Nov 16: "intersection doesn't look good,
-   *  yellow lines doesn't look right"): before, only a smaller road's lines gave way to a bigger road's surface, so where
+  /** Lines inside the surface of a road they meet are left out. 2.89.2 (Nov 16; crossings and yellow lines looked
+   *  wrong): before, only a smaller road's lines gave way to a bigger road's surface, so where
    *  two roads of the same class crossed (or the smaller one was the wider), the other road's yellow centre line ran
    *  across our lanes - long, where a diagonal avenue crosses at a slant - and our lane lines ran on through the
    *  junction. Now at a real crossing (more than 30 degrees apart) both roads' lines stop at the other's edge, as the

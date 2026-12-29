@@ -14,8 +14,8 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * 2.90.0 (owner, Nov 17: "why can TomTom, Google Maps, Waze and every other map show nice steady lines ... keeping
- * patching it is not going to work, you have to come up with a much greater idea"): the map is the road, the camera
+ * 2.90.0 (Nov 17; steady lines like a map's, which smoothing the camera could not give): the map is the road, the
+ * camera
  * only says where we are on it.
  *
  * Until now the Scene drew two roads and joined them: the camera's own lines near the van and the map's beyond, with
@@ -326,7 +326,7 @@ object LaneAnchor {
     norm(p)
     // 2.90.4: standing still we can't change lanes, and what we see doesn't change either - only what's in the way: at a
     // light the car beside us hid the line on our left, the lane card counted no lane there (99 %) and in 15 s the belief
-    // moved us over into it, the car beside us drawn across the yellow line (owner, Nov 18: "messed up position wise").
+    // moved us over into it, the car beside us drawn across the yellow line (Nov 18).
     // So standing, the belief stays as it was when we stopped (from the start, the GPS place alone).
     val standing = speed.isFinite() && speed < 1.0
     // 2.90.6: with a fix under 2 ft the lane card shows our lane (below), unless the camera has shown the map off here -

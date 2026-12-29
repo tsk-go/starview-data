@@ -13,9 +13,9 @@ import kotlin.math.sqrt
 /**
  * 2.90.7: the route's exit taken from our own lane.
  *
- * Owner, Nov 17 and 18, the same exit both evenings: "it doesn't turn on the blinker for the exit, and it's not slowing
- * down"; then "there is no exit lane from lane 3, there's an opening for the exit ... it's a very short opening window,
- * so it has to be built carefully". Measured on his export: the ramp opens off the edge lane about 150 ft before the
+ * Nov 17 and 18, the same exit both evenings: no blinker and no slowing, because it has no exit lane, only a
+ * short opening beside the last lane. Measured on his export: the ramp opens off the edge lane about 150 ft
+ * before the
  * split (where the map's ramp leaves our road, the gore's tip) - under 3 s at 34 mph; before that, the edge line and a
  * wall. The camera's road edge on that side jumped from 3 ft to 10-20 ft beside our lane at the opening (and also 1000 ft
  * earlier, at the striped area where an on-ramp joins - only the map tells the two apart). The lane card had counted the
@@ -173,7 +173,7 @@ object ExitTake {
    * One step, on the screen's 5 Hz worker right after LaneAnchor: [f] LaneAnchor's fit (null: no place), [rtkGood] a fix
    * under 2 ft. Pure apart from the volatile fields the sender reads (tests call it directly).
    *
-   * 2.90.11 (owner, Nov 19 evening at the same exit: "it didn't work"): [mapSure] false - the camera puts us elsewhere in
+   * 2.90.11 (Nov 19 evening, the same exit missed again): [mapSure] false - the camera puts us elsewhere in
    * our lane than the fix on the map (LaneAnchor's doubt). That evening the fix lay a steady 4 - 5 ft further right than
    * on Nov 18 along the whole approach (same corrections, antenna not moved), the doubt held, and 2.90.7 took that as no
    * fix at all: nothing happened. A sideways shift doesn't move the split along the road, and which lane we're in then

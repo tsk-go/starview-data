@@ -14,7 +14,7 @@ import kotlin.math.sin
 
 /**
  * 2.88.0: the speed limit warning's sounds, made in code (no sound files): each under a second, played once per
- * warning, [times] in a row (owner: "I don't want it to keep beeping, just like a triple or four beeps"). The same
+ * warning, [times] in a row (it must not go on and on). The same
  * formulas as the samples the owner picked from (docs/tools/unit/AlertSoundsTest.kt writes them as WAV files).
  * Played like the spoken directions (AmyVoice: alarm usage, sonification), so it follows that volume.
  */

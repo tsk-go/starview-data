@@ -1,6 +1,6 @@
 # Sound packs for the comma
 
-**Comma-Signature** and **Comma-Signature-Night** (owner, Nov 22: "Come up with something amazing!!!",
+**Comma-Signature** and **Comma-Signature-Night** (Nov 22,
 `docs/tools/sounds/make_signature_pack.py`): the comma's own four-note signature, D5 - A5 - E6 - F#6, that every
 alert is made from - engage plays it in full on FM brass over strings with a harp sweep, a shimmer and a smooth hall;
 disengage plays it falling; refuse is muted brass on a tritone; pre-alert a harp sweep up to its last note; the
@@ -8,14 +8,14 @@ prompts two and three of its notes on an electric piano; "take control" its firs
 faster at each step. Night: the one-shots warmer and softer (less brass edge, more strings, top rolled off), the
 prompts and warnings as by day.
 
-**Comma-Starship, Comma-GrandTourer, Comma-Neon** (owner, Nov 22: "Come up with something better"): layered,
+**Comma-Starship, Comma-GrandTourer, Comma-Neon** (Nov 22): layered,
 designed sounds (`docs/tools/sounds/make_device_packs_v2.py`). Starship (D): a rising whoosh blooming into a bright
 chord for engage, the chord powering down for disengage, holographic FM blips, a red-alert whoop for "take control".
 GrandTourer (F): warm analog plucks and a soft major-ninth swell, resonant pulsing stabs for the warnings. Neon
 (E minor): detuned-saw arpeggios with a riser, gated chords that pump faster for the warnings.
 
-**Comma-Synth, Comma-Pulse, Comma-Retro** (owner, Nov 22: "it has to sound different than the ones on the app, I
-should know it's from the device"): no sine beeps, bells, marimba or chirps like the tablet's speed warning, no
+**Comma-Synth, Comma-Pulse, Comma-Retro** (Nov 22; to be told apart from the tablet's own sounds): no sine beeps, bells,
+marimba or chirps like the tablet's speed warning, no
 A-major bells and echo like its voice alerts - filtered saw stabs in D (Synth), gliding squares in F# with a
 two-tone siren for "take control" (Pulse), 8-bit arpeggios in G (Retro); no echo. Made by
 `docs/tools/sounds/make_device_packs.py`.

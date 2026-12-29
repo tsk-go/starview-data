@@ -14,7 +14,7 @@ import kotlin.math.hypot
 
 /**
  * 2.90.0: LaneRibbon (the road is generated, not traced) on made-up maps of the three places where the map's own lines
- * went wrong (owner, Nov 17: "fix the S-bends and the after-exit moment"): a road that gains and loses a lane, an exit
+ * went wrong (Nov 17, S-bends and the moment after an exit): a road that gains and loses a lane, an exit
  * the map starts at the middle of the road, and a ramp it ends at the middle of the road it joins - and on what is drawn
  * of the road behind us. 2.90.2: a left-turn bay on a city street, and the rounded corners of a cross street. Each is driven at
  * 34 mph with LaneAnchor placing us, and the thread the road is drawn around is checked for bends that aren't there.
@@ -222,8 +222,8 @@ class LaneRibbonTest {
   }
 
   @Test fun aSmallStreetHasItsMiddleLineWhenTheMapCountsItsLanes() {
-    // 2.90.4 (owner, Nov 18, on a two-way residential street with a double yellow line and parking both sides: "No
-    // lines"): a small two-way street had no line down its middle, and since 2.90.2 no edge line beside its parking
+    // 2.90.4 (Nov 18, a two-way residential street with a double yellow line and parking both sides): a small two-way
+    // street had no line down its middle, and since 2.90.2 no edge line beside its parking
     // lanes either. The map counting its lanes (or lane_markings=yes) means they are painted.
     val pts = listOf(0.0 to -400.0, 0.0 to 400.0).joinToString(",") { """{"lat":${lat0 + it.second / ky},"lon":${lon0 + it.first / kx}}""" }
     for ((tags, painted) in listOf(""""lanes":"2",""" to true, "" to false, """"lane_markings":"yes",""" to true,
@@ -257,7 +257,7 @@ class LaneRibbonTest {
   }
 
   @Test fun aCrossStreetsCornersAreRounded() {
-    // 2.90.2 (owner, Nov 18: "the corners are not sharp edges, it's a little bit rounded"): a street crossing ours
+    // 2.90.2 (Nov 18, street corners are rounded): a street crossing ours
     val b = build(street(1, "tertiary", "2", "", 0.0, -400.0, 0.0, 0.0, 0.0, 400.0), street(2, "residential", "2", "", -300.0, 0.0, 0.0, 0.0, 300.0, 0.0))
     drive(b, listOf(doubleArrayOf(1.6, -380.0), doubleArrayOf(1.6, -60.0)))
     val ways = last!!.built.ways
@@ -284,7 +284,7 @@ class LaneRibbonTest {
   }
 
   @Test fun aLongPieceReachingPastTheMapGoesOnOnceTheMapIsBuiltAgain() {
-    // 2.90.10 (owner, Nov 19: "it loses part of the road for a few seconds, maybe a second"): a piece 900 m long whose
+    // 2.90.10 (Nov 19, part of the road went missing for a second): a piece 900 m long whose
     // far end lies past what is built around us (1200 m), so the road after it isn't on that map. Built again every
     // 400 m as LaneMap does. Before: the thread ended there for good - the road ready to draw shrank to nothing at the
     // van and was laid again from scratch past it. Now: it goes on when the map is built again, long before we're near.

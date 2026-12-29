@@ -8,8 +8,8 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
- * 3.1.0: a bookmark by itself whenever the driver steers by hand while openpilot is steering (owner, Dec 28: "the same
- * way bookmark works when I manually take over, any steer I do by hand, it gets bookmarked").
+ * 3.1.0: a bookmark by itself whenever the driver steers by hand while openpilot is steering (Dec
+ * 28).
  *
  * Saved as he takes the wheel (picture, speed, lanes, openpilot's state: everything a tapped bookmark has), silently;
  * the card with "Hold to talk" comes once he lets go, so nothing covers the road while he steers. The bookmark carries

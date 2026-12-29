@@ -1,3 +1,9 @@
+# This repo is public (owner, Dec 29)
+
+Never write the owner's own words here - not in this file, code comments, docs, tests, commit messages or release notes.
+Give the reason instead, in a few plain technical words. No places, road names, addresses, coordinates or people either;
+made-up ones in tests. The same in tsk-go/openpilot. What he said stays in the chat and the private project docs.
+
 # Commits
 
 - Every commit is authored and committed as `tsk-go <cmc686@gmail.com>`.

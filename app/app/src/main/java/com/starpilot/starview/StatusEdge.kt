@@ -18,8 +18,8 @@ import kotlin.math.min
  * starviewd's "edge" in the "i" block, border_cues.py). Settings › Effects › "Status border" (status_border, on; 2.98.0);
  * off, or before Android 13 (no RuntimeShader), the border is drawn as before. 2.92.1 (StarPilot Dec 6 - 7): Boost as
  * the comma four shows it - one breath a second, the breath under way finished, the brighter green with its rim - and
- * the border kept going through personality, drive-mode and bookmark notices. 2.92.2 (Dec 9, owner: "different on the
- * device and the tablet"): the glow as the comma four's software renderer draws it since Dec 7 (alpha, no extra
+ * the border kept going through personality, drive-mode and bookmark notices. 2.92.2 (Dec 9, it differed from the
+ * comma's): the glow as the comma four's software renderer draws it since Dec 7 (alpha, no extra
  * strength); its frame scaled by height was far too thick and round on the tablet, so 2.92.3 keeps the tablet's own.
  *
  * The comma's own fragment shader, in AGSL: the border's rounded rectangle and its 1024 colors around it, and the glow
@@ -94,9 +94,9 @@ half4 main(float2 fc) {
 
   /**
    * OverlayView.drawBorder's first line: true = drawn here (skip the old border, always: 2.84.1's own picked its colour
-   * on the tablet, always orange with End to End on). 2.97.0 had no border at all (owner, Dec 17: "remove the border
-   * around the entire UI"); 2.98.0 brings it back the way the comma four shows it (owner, Dec 18: "make sure it's the
-   * same way that's on the device of course don't use the same pixels"): its colour comes from the comma ("edgeC" in
+   * on the tablet, always orange with End to End on). 2.97.0 had no border at all (Dec 17); 2.98.0 brings it back the
+   * way the comma four shows it (Dec 18; the comma's look at the tablet's own size): its colour comes from the comma
+   * ("edgeC" in
    * the "i" block, starviewd's border_cues.py - onroad.py's displayed_edge_color worked out from the same messages),
    * drawn in the tablet's own 6 dp frame with the comma's gradient, sweeps and curve / Boost pulses. No colour from the
    * comma (one without patch 118, the car off) -> no border, never a colour of the tablet's own.
@@ -166,8 +166,8 @@ half4 main(float2 fc) {
 
   /**
    * The tablet's own frame: StarView's 6 dp border with its 26 dp corners (29 dp at the outer edge). 2.92.2 took the
-   * comma four's proportions by height instead - 23 dp thick, 140 dp corners on this tablet - and the owner: "It looks
-   * horrible what a thick border in the corners are too rounded and eats the [space]" (2.92.3 put this back).
+   * comma four's proportions by height instead - 23 dp thick, 140 dp corners on this tablet - and that was too thick
+   * and round on the tablet (2.92.3 put this back).
    * Returns stroke, outer corner radius (px).
    */
   fun geometry(density: Float): Pair<Float, Float> = 6f * density to 29f * density
