@@ -104,7 +104,7 @@ object RoutePrompt {
   const val TITLE = "Follow StarPilot's prompts"
   const val TEXT = "With a route. When StarPilot asks for a lane change, nudge the wheel that way: the blinker goes on and StarPilot " +
     "moves over. No nudge, nothing happens. Before a turn the blinker goes on by itself, about 100 ft before the corner. " +
-    "Never toward a car in your blind spot.\nLane prompts come only with StarPilot's Experimental Navigation on (Galaxy › Vehicle). " +
+    "Never toward a car in your blind spot.\nLane prompts come only with StarPilot's Experimental Navigation on (Galaxy › Navigation). " +
     "While StarPilot is asking, the tablet's own cards and blinkers below wait."
   const val MISSING = "This needs the comma software with StarPilot's Experimental Navigation."
 
