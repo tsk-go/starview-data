@@ -1,11 +1,11 @@
 {
   "id": "deja-vu",
   "name": "Deja Vu: Boss Fight",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": "tsk-go",
   "experimental": true,
-  "description": "Every place where you had to take over becomes a boss with three hearts. Meet Rim Reaper, Count Leftula and friends. Each drive StarPilot gets past one without your help is a hit. Three hits and it's beaten. After an update you see which bad spots are really fixed.",
-  "notes": "0.2.0: a logo, pictures and hand-drawn bosses. For all vehicles. It only watches: no steering, no pedals, no Konik, no Panda firmware. Places stay on your comma. Taking over is always right, it counts as a save for you. Works while StarPilot is engaged. ZeroG doesn't tell modules about Always On Lateral or the blinkers yet, so those takeovers are missed.",
+  "description": "Every place where you had to take over becomes a boss with three hearts. Meet Rim Reaper, Count Leftula and friends. Each drive StarPilot gets past one without your help is a hit. Three hits and it's beaten. If you ever have to take over there again, it comes back.",
+  "notes": "0.2.1: a calmer page in Galaxy, five cards instead of eleven. For all vehicles. It only watches: no steering, no pedals, no Konik, no Panda firmware. Places stay on your comma. Taking over is always right, it counts as a save for you. Works while StarPilot is engaged. ZeroG doesn't tell modules about Always On Lateral or the blinkers yet, so those takeovers are missed.",
   "settings": [
     {
       "id": "card",
@@ -89,114 +89,72 @@
         "image": "extension/logo.png"
       },
       {
-        "id": "story",
+        "id": "top",
         "surface": "galaxy",
-        "title": "📖 Last drive",
-        "key": "story",
-        "accent": "#AB82FF"
-      },
-      {
-        "id": "boss1",
-        "surface": "galaxy",
-        "title": "👹 Most wanted",
-        "key": "boss1",
+        "title": "Most wanted",
+        "text": "The place where you had to take over the most.",
+        "key": "top",
         "style": "hero",
-        "font": "bold",
-        "accent": "#FF5C5C",
-        "open": "forget"
-      },
-      {
-        "id": "boss2",
-        "surface": "galaxy",
-        "title": "🥈 Second",
-        "key": "boss2",
-        "style": "compact",
+        "open": "list",
         "accent": "#FF8A4C"
-      },
-      {
-        "id": "boss3",
-        "surface": "galaxy",
-        "title": "🥉 Third",
-        "key": "boss3",
-        "style": "compact",
-        "accent": "#FFCF70"
-      },
-      {
-        "id": "boss4",
-        "surface": "galaxy",
-        "title": "🎯 Fourth",
-        "key": "boss4",
-        "style": "compact",
-        "accent": "#4DBEFF"
       },
       {
         "id": "alive",
         "surface": "galaxy",
-        "title": "👾 Bosses left",
+        "title": "Bosses left",
         "key": "alive",
-        "font": "bold",
         "accent": "#FF8A4C"
       },
       {
         "id": "beaten",
         "surface": "galaxy",
-        "title": "🏆 Trophies",
+        "title": "Beaten",
         "key": "beaten",
-        "font": "bold",
-        "accent": "#73E6A4",
-        "open": "trophies"
+        "accent": "#2E9E6B"
       },
       {
-        "id": "score",
+        "id": "you",
         "surface": "galaxy",
-        "title": "⚔ Saves and hits",
-        "text": "Taking over is always right: every save is yours.",
-        "key": "score",
-        "accent": "#AB82FF"
+        "title": "Your saves",
+        "key": "you",
+        "accent": "#7A4DE0"
       },
       {
-        "id": "saves",
+        "id": "pilot",
         "surface": "galaxy",
-        "title": "📈 Takeovers per drive",
-        "key": "last",
-        "unit": " last time",
-        "chart": "saves",
-        "accent": "#AB82FF"
+        "title": "StarPilot hits",
+        "key": "pilot",
+        "accent": "#7A4DE0"
       },
       {
-        "id": "since",
+        "id": "list",
         "surface": "galaxy",
-        "title": "🆕 Since this StarPilot version",
-        "key": "since",
-        "accent": "#4DBEFF"
+        "title": "All bosses",
+        "text": "Not a real one? Forget takes the first one off the list. Open shows the beaten ones.",
+        "key": "list",
+        "page": "list",
+        "action": "forget",
+        "open": "trophies",
+        "accent": "#FF8A4C"
       },
       {
         "id": "trophies",
         "surface": "galaxy",
-        "title": "🏆 Trophy shelf",
+        "title": "Beaten bosses",
+        "text": "Places StarPilot gets past by itself now. Open lets you start over.",
         "key": "trophies",
         "page": "trophies",
-        "accent": "#73E6A4"
-      },
-      {
-        "id": "forget",
-        "surface": "galaxy",
-        "title": "🤔 Not a real boss?",
-        "text": "Takes the most wanted one off the list.",
-        "key": "boss1",
-        "page": "forget",
-        "action": "forget",
         "open": "reset",
-        "accent": "#FF8A4C"
+        "accent": "#2E9E6B"
       },
       {
         "id": "reset",
         "surface": "galaxy",
-        "title": "🔄 Start over",
-        "text": "Forgets every boss, trophy and score.",
+        "title": "Start over",
+        "text": "Forgets every boss, the beaten ones and the score.",
         "page": "reset",
         "action": "reset",
-        "accent": "#FF5C5C"
+        "accent": "#FF8A4C"
       }
     ]
   },

@@ -58,6 +58,17 @@ def hearts(count):
   return "\u2665" * count + "\u2661" * (HEARTS - count)
 
 
+def listed(items):
+  """As many as fit in one value (ZeroG takes 128 letters), and how many more there are."""
+  text = ""
+  for i, item in enumerate(items):
+    longer = f"{text}, {item}" if text else item
+    if len(longer) > 107:        # room for " and 99 more"
+      return f"{text} and {len(items) - i} more"
+    text = longer
+  return text
+
+
 class Game:
   def __init__(self, state, settings, version=""):
     self.s = state
@@ -66,7 +77,8 @@ class Game:
     self.dirty = False
     if state.get("v") != 1:
       state.clear()
-      state.update(v=1, spots=[], drives=[], drive=0, score=[0, 0, 0], ver="", since=[0, 0], story="")
+      state.update(v=1, spots=[], drives=[], drive=0, score=[0, 0, 0], ver="", since=[0, 0])
+    state.pop("story", None)     # from 0.2.0
     if version and state["ver"] != version:
       state.update(ver=version, since=[0, 0])
       self.dirty = True
@@ -130,7 +142,7 @@ class Game:
     s = self.s
     if self.trip is None:
       s["drive"] += 1
-      self.trip = {"m": 0., "saves": 0, "hits": 0, "beaten": [], "new": 0}
+      self.trip = {"m": 0., "saves": 0}
 
   def offroad(self):
     """The end of a drive: what was still waiting was the parking spot."""
@@ -143,17 +155,6 @@ class Game:
       return
     if t["m"] > 800:
       s["drives"] = [*s["drives"], [t["saves"], round(t["m"] / 160.934)]][-40:]
-    bits = []
-    if t["beaten"]:
-      bits.append("StarPilot beat " + " and ".join(t["beaten"][:2]) + "!")
-    elif t["hits"]:
-      bits.append(f"StarPilot landed {t['hits']} hit{'s' * (t['hits'] > 1)}.")
-    if t["new"]:
-      bits.append(f"{t['new']} new boss{'es' * (t['new'] > 1)} found.")
-    if t["saves"]:
-      bits.append(f"You saved the day {t['saves']} time{'s' * (t['saves'] > 1)}.")
-    if bits or t["m"] > 800:
-      s["story"] = " ".join(bits)[:120] or "A quiet drive. Not one boss dared to show up."
     self.dirty = True
 
   def tick(self, now):
@@ -198,7 +199,7 @@ class Game:
     """A takeover we have driven away from: an old boss, or a new one."""
     s = self.s
     lat, lon, heading = p["at"]
-    self.trip = self.trip or {"m": 0., "saves": 0, "hits": 0, "beaten": [], "new": 0}
+    self.trip = self.trip or {"m": 0., "saves": 0}
     self.trip["saves"] += 1
     s["score"][0] += 1
     self.dirty = True
@@ -224,7 +225,6 @@ class Game:
     if len(s["spots"]) >= MAX_SPOTS:           # room: a beaten one first, then the one not seen the longest
       s["spots"].remove(min(s["spots"], key=lambda b: (b[LEFT] > 0, b[TAKEN] > 1, b[SEEN])))
     s["spots"].append(boss)
-    self.trip["new"] += 1
     self.say("new", boss, now)
 
   def battle(self, now):
@@ -269,12 +269,10 @@ class Game:
     boss[HIT_DRIVE] = s["drive"]
     boss[LEFT] -= 1
     s["score"][1] += 1
-    self.trip["hits"] += 1
     self.dirty = True
     if boss[LEFT] == 0:
       s["score"][2] += 1
       s["since"][0] += 1
-      self.trip["beaten"].append(name(boss, self.settings.get("names", True)))
       self.say("beaten", boss, now)
     else:
       self.say("hit", boss, now)
@@ -290,21 +288,12 @@ class Game:
     s, silly = self.s, self.settings.get("names", True)
     alive = sorted((b for b in s["spots"] if b[LEFT]), key=lambda b: (-b[TAKEN], b[LEFT], -b[SEEN]))
     beaten = [b for b in s["spots"] if not b[LEFT]]
-    saves, hits, wins = s["score"]
-    out = {"mood": "", "alive": len(alive), "beaten": len(beaten),
+    every = [f"{name(b, silly)} {hearts(b[LEFT])}" for b in alive]
+    none = "All beaten!" if beaten else "No bosses yet"
+    out = {"mood": "", "alive": len(alive), "beaten": len(beaten), "you": s["score"][0], "pilot": s["score"][1],
            "home": f"{len(alive)} boss{'es' * (len(alive) != 1)} left" if s["spots"] else "No bosses yet",
-           "score": f"You {saves}  \u00b7  StarPilot {hits}", "wins": wins,
-           "story": s["story"] or "Take over somewhere and the first boss is born.",
-           "saves": [d[0] for d in s["drives"]], "last": s["drives"][-1][0] if s["drives"] else 0}
-    if len(out["saves"]) < 2:
-      del out["saves"]
-    if s["ver"]:
-      up, back = s["since"]
-      out["since"] = f"{s['ver']}: {up} beaten" + (f", {back} came back" if back else "")
-    for i, b in enumerate(alive[:4], 1):
-      out[f"boss{i}"] = f"{name(b, silly)}  {hearts(b[LEFT])}  {b[TAKEN]}x"
-    trophies = ", ".join(name(b, silly) for b in sorted(beaten, key=lambda b: -b[SEEN]))
-    out["trophies"] = trophies[:117] + "..." * (len(trophies) > 117) or "None yet"
+           "top": every[0] if every else none, "list": listed(every) or none,
+           "trophies": listed([name(b, silly) for b in sorted(beaten, key=lambda b: -b[SEEN])]) or "None yet"}
     if self.show and self.settings.get("card", True):
       mood, b, _ = self.show
       out.update(mood=mood, boss=name(b, silly), left=b[LEFT], kind=KINDS[b[KIND]], number=b[NAME])

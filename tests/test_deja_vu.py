@@ -86,7 +86,6 @@ def test_a_takeover_in_a_turn_becomes_a_boss_after_it():
   assert S.KINDS[b[S.KIND]] == "left" and b[S.LEFT] == 3 and b[S.TAKEN] == 1
   assert c.moods == ["new"] and c.sounds == ["new"] and c.state["score"] == [1, 0, 0]
   assert c.bad == 0                    # nothing on the screen while the hands are busy
-  assert "new boss" in c.state["story"]
 
 
 def test_three_clean_drives_beat_it_one_hit_a_drive():
@@ -94,7 +93,7 @@ def test_three_clean_drives_beat_it_one_hit_a_drive():
   for left, mood in ((2, "hit"), (1, "hit"), (0, "beaten")):
     c.fresh().drive(LEFT)
     assert c.state["spots"][0][S.LEFT] == left and c.moods == ["near", mood] and c.sounds == ["near", mood]
-  assert c.state["score"] == [1, 3, 1] and "beat" in c.state["story"] and c.state["since"] == [1, 0]
+  assert c.state["score"] == [1, 3, 1] and c.state["since"] == [1, 0]
   c.fresh().drive(LEFT)                # beaten: quiet from now on
   assert c.moods == [] and c.g.output()["beaten"] == 1
 
@@ -112,7 +111,7 @@ def test_taking_over_again_counts_for_you_and_fills_the_hearts():
   c.fresh().drive(LEFT, hands=[(585, 620)])
   b = c.state["spots"][0]
   assert len(c.state["spots"]) == 1 and b[S.TAKEN] == 2 and b[S.LEFT] == 3
-  assert c.moods == ["near", "save"] and c.state["score"][0] == 2 and "saved the day" in c.state["story"]
+  assert c.moods == ["near", "save"] and c.state["score"][0] == 2
 
 
 def test_a_beaten_boss_can_come_back():
@@ -167,9 +166,9 @@ def test_an_update_starts_its_own_count():
   c = boss()
   for _ in range(3):
     c.drive(LEFT)
-  assert c.g.output()["since"] == "1.0.0: 1 beaten"
+  assert c.state["ver"] == "1.0.0" and c.state["since"] == [1, 0]
   c = Car(c.state, "1.1.0").drive(LEFT, hands=[(590, 625)])
-  assert c.g.output()["since"] == "1.1.0: 0 beaten, 1 came back"
+  assert c.state["ver"] == "1.1.0" and c.state["since"] == [0, 1]
 
 
 def test_a_hundred_bosses_fit_and_the_names_differ():
@@ -203,7 +202,35 @@ def test_a_bad_gps_or_none_makes_no_boss():
 
 def test_plain_names_and_no_card():
   c = Car(settings={**SETTINGS, "names": False, "card": False}).drive(LEFT, hands=[(590, 625)])
-  assert c.moods == [] and c.g.output()["boss1"].startswith("Left turn")
+  assert c.moods == [] and c.g.output()["top"].startswith("Left turn")
+
+
+def test_the_page_in_galaxy():
+  views = json.loads((DIR.parents[1] / "module.json").read_text())["extension"]["views"]
+  keys = {v["key"] for v in views if "key" in v}
+  out = Car().g.output()                # before the first boss: no empty card
+  assert keys <= out.keys() and out["top"] == out["list"] == "No bosses yet" and out["trophies"] == "None yet"
+  assert out["alive"] == out["beaten"] == out["you"] == out["pilot"] == 0
+  c = boss()
+  out = c.g.output()
+  assert out["top"] == out["list"] == S.name(c.state["spots"][0]) + " \u2665\u2665\u2665" and (out["you"], out["pilot"]) == (1, 0)
+  for _ in range(3):
+    c.drive(LEFT)
+  out = c.g.output()
+  assert out["top"] == out["list"] == "All beaten!" and out["trophies"] == S.name(c.state["spots"][0]) and (out["you"], out["pilot"]) == (1, 3)
+  for i in range(20):
+    c.drive(LEFT, hands=[(590, 625)], start=(11. + i * .02, 20.))
+  assert " more" in c.g.output()["list"] and len(c.g.output()["list"]) <= 120
+
+
+def test_a_game_saved_by_0_2_0_goes_on():
+  c = boss()
+  c.state["story"] = "1 new boss found."
+  before = json.loads(json.dumps(c.state["spots"]))
+  c = Car(c.state)
+  assert "story" not in c.state and c.state["spots"] == before
+  c.drive(LEFT)
+  assert c.state["spots"][0][S.LEFT] == 2
 
 
 def test_names_are_plain_letters_and_fit():

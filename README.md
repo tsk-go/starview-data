@@ -6,7 +6,7 @@ For [StarPilot](https://github.com/StarPilotHQ/StarPilot) with ZeroG. In Galaxy,
 
 ![Deja Vu: Boss Fight](modules/deja-vu/files/pictures/1-cover.png)
 
-Your comma remembers every place where you had to take over and turns it into a boss with three hearts. Each drive StarPilot gets past one by itself is a hit. Three hits and it's beaten. After an update you see which bad spots are really fixed.
+Your comma remembers every place where you had to take over and turns it into a boss with three hearts. Each drive StarPilot gets past one by itself is a hit. Three hits and it's beaten. If you ever have to take over there again, it comes back.
 
 - It only watches. No steering, no pedals, no Konik, no Panda firmware.
 - Taking over is always right: it counts as a save for you, and nothing shows up while you are busy.
