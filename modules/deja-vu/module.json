@@ -1,0 +1,38 @@
+{
+  "id": "deja-vu",
+  "name": "Deja Vu: Boss Fight",
+  "version": "0.1.0",
+  "author": "tsk-go",
+  "experimental": true,
+  "description": "Your comma remembers every place where you had to take over and turns it into a boss. Rim Reaper, Count Leftula and friends get three hearts each. Every time StarPilot gets past one without your help, it lands a hit. Beat them all, and see after each update which bad spots are really fixed.",
+  "notes": "It only watches: no steering, no pedals. Places stay on your comma and never leave it. Taking over is always right, it scores a save for you. Works while StarPilot is engaged. It can't see Always On Lateral on its own or the blinkers yet.",
+  "settings": [
+    {"id": "card", "type": "toggle", "label": "Boss card while driving", "description": "A small card when a boss is close. It stands still and makes room for alerts.", "default": true},
+    {"id": "side", "type": "select", "label": "Card side", "choices": ["left", "right"], "default": "left"},
+    {"id": "sounds", "type": "toggle", "label": "Sounds", "description": "A short sound when a boss is near, hit or beaten.", "default": true},
+    {"id": "names", "type": "toggle", "label": "Silly names", "description": "Off: Left turn 1, Curve 2 and so on.", "default": true},
+    {"id": "home", "type": "toggle", "label": "Card on the comma's Home screen", "default": true}
+  ],
+  "extension": {
+    "version": 1,
+    "access": ["python", "display", "storage", "audio", "vehicle", "location", "actions"],
+    "service": {"events": ["startup", "tick", "controls", "vehicle", "location", "externalgps", "onroad", "offroad", "action"], "period": 1, "mode": "always"},
+    "bindings": {"road.render": {"handler": "boss", "when": "card"}},
+    "views": [
+      {"id": "home", "surface": "home", "title": "Deja Vu", "key": "home", "animation": "pulse", "accent": "#AB82FF", "font": "bold", "when": "home"},
+      {"id": "story", "surface": "galaxy", "title": "Last drive", "key": "story", "accent": "#AB82FF"},
+      {"id": "boss1", "surface": "galaxy", "title": "Most wanted", "key": "boss1", "style": "hero", "font": "bold", "accent": "#FF5C5C", "open": "forget"},
+      {"id": "boss2", "surface": "galaxy", "title": "Second", "key": "boss2", "style": "compact", "accent": "#FF8A4C"},
+      {"id": "boss3", "surface": "galaxy", "title": "Third", "key": "boss3", "style": "compact", "accent": "#FFCF70"},
+      {"id": "boss4", "surface": "galaxy", "title": "Fourth", "key": "boss4", "style": "compact", "accent": "#4DBEFF"},
+      {"id": "alive", "surface": "galaxy", "title": "Bosses left", "key": "alive", "font": "bold", "accent": "#FF8A4C"},
+      {"id": "beaten", "surface": "galaxy", "title": "Trophies", "key": "beaten", "font": "bold", "accent": "#73E6A4", "open": "trophies"},
+      {"id": "score", "surface": "galaxy", "title": "Saves and hits", "text": "Taking over is always right: every save is yours.", "key": "score", "accent": "#AB82FF"},
+      {"id": "saves", "surface": "galaxy", "title": "Takeovers per drive", "key": "last", "unit": " last time", "chart": "saves", "accent": "#AB82FF"},
+      {"id": "since", "surface": "galaxy", "title": "Since this StarPilot version", "key": "since", "accent": "#4DBEFF"},
+      {"id": "trophies", "surface": "galaxy", "title": "Trophy shelf", "key": "trophies", "page": "trophies", "accent": "#73E6A4"},
+      {"id": "forget", "surface": "galaxy", "title": "Not a real boss?", "text": "Takes the most wanted one off the list.", "key": "boss1", "page": "forget", "action": "forget", "open": "reset", "accent": "#FF8A4C"},
+      {"id": "reset", "surface": "galaxy", "title": "Start over", "text": "Forgets every boss, trophy and score.", "page": "reset", "action": "reset", "accent": "#FF5C5C"}
+    ]
+  }
+}
