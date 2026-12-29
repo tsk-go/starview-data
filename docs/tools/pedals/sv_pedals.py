@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """sv_pedals.py [HOURS]: how gas and brakes really went, for making them smoother (Dec 28).
 
-Reads the drives of the last HOURS (24) still on the comma and keeps, 20 times a second while the van moves: speed, what
+Reads the drives of the last HOURS (24) and, from everything older that is still on the comma, the highway minutes
+(openpilot on the pedals above 50 mph; found with the small qlogs). Keeps, 20 times a second while the van moves: speed, what
 openpilot wanted, what it sent, what the van did, the gas the van gave and its brake pressure, the car ahead, the set
 speed, the slope, and when the driver had the pedals. No positions, no dates, no pictures. An hour is about 2 MB.
 
@@ -26,6 +27,9 @@ TEST = "SV_SRC" in os.environ
 OUT = os.environ.get("SV_OUT", "/data/starview/pedals.zip")
 PARTS = os.path.join(os.path.dirname(OUT), "pedals_parts")
 VERSION, HZ, MAX_MB = 1, 20, 25.
+FAST = 50 / 2.237                         # m/s
+FAST_SHARE = .3                           # of the minute
+HIGHWAY_MIN = 240.                        # enough of it
 # name, value of 1 in the stored whole number (int16)
 COLS = (("ms", None), ("v", .002), ("v_raw", .002), ("a", .001), ("a_device", .001), ("want", .001), ("sent", .001), ("plan", .001),
         ("model", .001), ("source", 1), ("gas", 1), ("gas_foot", 1), ("brake1", 1), ("brake2", 1), ("drive", 1), ("set", .01),
@@ -111,17 +115,38 @@ def read(path):
   return out, start
 
 
+def highway(folder):
+  """By the qlog: openpilot on the pedals above 50 mph for a good part of this minute."""
+  path = next((q for q in (folder + "/qlog.zst", folder + "/qlog") if os.path.exists(q)), None)
+  if path is None:
+    return False
+  fast = n = 0
+  active = False
+  for data in _messages(path):
+    with log.Event.from_bytes(data, traversal_limit_in_words=2 ** 63 - 1) as m:
+      w = m.which()
+      if w == "carControl":
+        active = m.carControl.longActive
+      elif w == "carState":
+        n += 1
+        fast += active and m.carState.vEgo > FAST
+  return n > 0 and fast / n > FAST_SHARE
+
+
 def part(folder):
   return os.path.join(PARTS, os.path.basename(folder.rstrip("/")) + ".v%d.npy" % VERSION)
 
 
-def one(folder):
+def one(job):
   """Worker: a minute's part file, made if it isn't there. -> minutes of driving, None when the car started."""
+  folder, only_highway = job
   if logarchive.onroad() and not TEST:
     return None
   p = part(folder)
   try:
     if not os.path.exists(p):
+      if only_highway and not highway(folder):
+        return 0.
       rows, start = read(rlog(folder))
       head = np.zeros((1, len(COLS)), np.int32)
       head[0, :2] = divmod(int(start), 2 ** 30)
@@ -169,18 +194,28 @@ def main():
   os.makedirs(PARTS, exist_ok=True)
   now = time.time()
   found = sorted(((os.path.getmtime(rlog(d)), d) for d in glob.glob(SRC + "/*--*") if rlog(d)), reverse=True)
-  todo = [d for t, d in found if (90 if not TEST else -1) < now - t < hours * 3600]
-  print("%d minutes of drives in the last %g hours" % (len(todo), hours), flush=True)
-  start, have = time.monotonic(), 0.
-  with multiprocessing.Pool(min(4, os.cpu_count() or 1), maxtasksperchild=50) as pool:
-    for n, minutes in enumerate(pool.imap(one, todo), 1):
-      if minutes is None:
-        pool.terminate()
-        sys.exit("the car is on: stopped. Run it again when parked, it goes on from here.")
-      have += minutes
-      if n % 10 == 0 or n == len(todo):
-        print("%d of %d read, about %.0f min left" % (n, len(todo), (time.monotonic() - start) / n * (len(todo) - n) / 60), flush=True)
-  size, minutes = merge([os.path.basename(part(d)) for d in todo])
+  recent = [(d, False) for t, d in found if (90 if not TEST else -1) < now - t < hours * 3600]
+  older = [(d, True) for t, d in found if now - t >= hours * 3600]
+  print("%d minutes of drives in the last %g hours, %d older ones to look through for highway" % (
+    len(recent), hours, len(older)), flush=True)
+  used = []
+  for name, jobs, enough in (("last %g hours" % hours, recent, 1e9), ("highway", older, HIGHWAY_MIN)):
+    start, have = time.monotonic(), 0.
+    with multiprocessing.Pool(min(4, os.cpu_count() or 1), maxtasksperchild=50) as pool:
+      for n, minutes in enumerate(pool.imap(one, jobs), 1):
+        if minutes is None:
+          pool.terminate()
+          sys.exit("the car is on: stopped. Run it again when parked, it goes on from here.")
+        have += minutes
+        if minutes:
+          used.append(os.path.basename(part(jobs[n - 1][0])))
+        if n % 20 == 0 or n == len(jobs) or have >= enough:
+          print("%s: %d of %d read, %.0f minutes kept, about %.0f min left" % (
+            name, n, len(jobs), have, (time.monotonic() - start) / n * (len(jobs) - n) / 60), flush=True)
+        if have >= enough:
+          pool.terminate()
+          break
+  size, minutes = merge(used)
   if not size:
     sys.exit("no driving found")
   print("\ndone: %.0f minutes of driving, %.1f MB\n%s\nDownload that file in StarView (Files) and send it in the chat." % (minutes, size, OUT))
