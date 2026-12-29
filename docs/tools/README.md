@@ -251,3 +251,11 @@ bus.glb face backwards in their files (`flip=1`).
 Draws each kind of shape the app uses 200 times, a little different each time, with Skia's own GPU renderer (what Android
 draws with) and prints what stays behind per frame: 0 is right, anything else fills the tablet's graphics memory. Setup in
 the file. `render/FreshPicTest.kt` checks that Fresh's drawing looks the same.
+
+## `pedals/sv_pedals.py`: how gas and brakes really went, for making them smoother (Dec 28)
+
+`sv_pedals.py [HOURS]` runs on the comma, parked (nice 19, 4 workers; stops when the car starts, goes on when run again).
+The last HOURS (24) of drives, 20 rows a second while the van moves: speed, what openpilot wanted, sent and planned, the
+model's own wish, which part of the planner decided, the gas the van gave (GAS_PEDAL_ACC), its brake pressure, the car
+ahead, set speed, slope, the driver's pedals. Writes `/data/starview/pedals.zip` (a numpy file, about 1.5 MB an hour, 25 MB
+at most): no positions, no dates, but drive data - never in git. `pedals_parts/` beside it can be deleted afterwards.
