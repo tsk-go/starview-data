@@ -216,3 +216,10 @@ def test_the_cards_words():
   assert h.words({"mood": "near", "far": 90}, False) == "300 ft" and h.words({"mood": "near", "far": 90}, True) == "90 m"
   assert h.words({"mood": "near", "far": 0}, False) == "Here!" and h.words({"mood": ""}, False) is None and h.words({}, False) is None
   assert h.words({"mood": "hit", "left": 2}, False) == "Hit! 2 left"
+
+
+def test_every_boss_has_its_picture():
+  h = load("hooks")
+  assert h.KINDS == S.KINDS and h.cell("left", "near", 0) == (0, 0) and h.cell("lane", "hit", 5) == (14, 1) and h.cell("stop", "save", 1) == (10, 2)
+  raw = (DIR / "bosses.png").read_bytes()
+  assert int.from_bytes(raw[16:20], "big") == 16 * h.CELL and int.from_bytes(raw[20:24], "big") == 3 * h.CELL

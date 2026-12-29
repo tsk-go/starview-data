@@ -1,12 +1,14 @@
 """The boss card on the road view: only while a boss is near or something just happened, in the place ZeroG keeps for module
 cards, under ZeroG's own rules (gone for alerts, blinkers, reversing, prompts and wherever another widget sits). It stands still.
 """
-import math
 from pathlib import Path
 import time
 
 MANIFEST = Path(__file__).parent.name
 CARD = None
+SHEET = None
+CELL = 64
+KINDS = ("left", "right", "bend", "stop", "lane")
 LINES = {"hit": "Hit! {left} left", "beaten": "Beaten!", "save": "Good save!", "back": "It's back!", "new": "New boss"}
 COLORS = {"left": (171, 130, 255), "right": (255, 138, 76), "bend": (77, 190, 255), "stop": (255, 92, 92), "lane": (92, 214, 140)}
 
@@ -23,47 +25,24 @@ def words(data, metric):
   return LINES[mood].format(left=data.get("left", 0)) if mood in LINES else None
 
 
-def face(rl, cx, cy, r, kind, mood, number):
-  """A boss, drawn with a few shapes. Its number changes the horns and the teeth, so they aren't all brothers."""
-  color = (120, 124, 140) if mood == "beaten" else COLORS.get(kind, COLORS["lane"])
-  body, dark, white = rl.Color(*color, 255), rl.Color(20, 18, 32, 255), rl.WHITE
-  v = rl.Vector2
-  if number % 3 == 0:
-    for s in (-1, 1):
-      rl.draw_circle(int(cx + s * r * .72), int(cy - r * .78), r * .3, body)
-  elif number % 3 == 1:
-    for s in (-1, 1):
-      rl.draw_line_ex(v(cx + s * r * .55, cy - r * .7), v(cx + s * r * .95, cy - r * 1.15), r * .28, body)
-  else:
-    rl.draw_line_ex(v(cx, cy - r * .8), v(cx, cy - r * 1.25), r * .16, body)
-    rl.draw_circle(int(cx), int(cy - r * 1.25), r * .2, body)
-  rl.draw_circle(int(cx), int(cy), r, body)
-  thick = max(1.5, r * .16)
-  for s in (-1, 1):
-    x, y = cx + s * r * .38, cy - r * .16
-    if mood in ("hit", "beaten"):
-      a = r * .2
-      rl.draw_line_ex(v(x - a, y - a), v(x + a, y + a), thick, dark)
-      rl.draw_line_ex(v(x - a, y + a), v(x + a, y - a), thick, dark)
-    else:
-      rl.draw_circle(int(x), int(y), r * .25, white)
-      rl.draw_circle(int(x), int(y + r * .05), r * .12, dark)
-      rl.draw_line_ex(v(x - s * r * .3, y - r * .2), v(x + s * r * .28, y - r * .42), thick, dark)
-  my = cy + r * .42
-  if mood in ("hit", "beaten"):
-    rl.draw_circle(int(cx), int(my), r * .18, dark)
-  else:
-    rl.draw_line_ex(v(cx - r * .45, my), v(cx + r * .45, my), r * .26, dark)
-    for i in range(2 + number % 2):
-      x = cx - r * .3 + i * r * (.6 / (1 + number % 2))
-      rl.draw_line_ex(v(x, my - r * .12), v(x, my + r * .06), r * .13, white)
+def cell(kind, mood, number):
+  """Which picture of the sheet: a column per boss (five kinds, two, one or three eyes), a row per mood."""
+  row = 1 if mood in ("hit", "beaten") else 2 if mood == "save" else 0
+  return (KINDS.index(kind) if kind in KINDS else 4) * 3 + number % 3, row
 
 
-def heart(rl, cx, cy, r, full):
-  color = rl.Color(255, 82, 104, 255) if full else rl.Color(74, 72, 94, 255)
-  for s in (-1, 1):
-    rl.draw_circle(int(round(cx + s * r * .5)), int(cy - r * .2), r * .56, color)
-  rl.draw_triangle(rl.Vector2(cx - r * 1.02, cy), rl.Vector2(cx, cy + r * 1.1), rl.Vector2(cx + r * 1.02, cy), color)
+def sprite(rl, column, row, x, y, size, tint):
+  """One picture of bosses.png, its middle at x, y. Without the sheet: a plain dot."""
+  global SHEET
+  if SHEET is None:
+    SHEET = rl.load_texture(str(Path(__file__).parent / "bosses.png"))
+    if SHEET.id:
+      rl.set_texture_filter(SHEET, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
+  if not SHEET.id:
+    rl.draw_circle(int(x), int(y), size * .3, tint)
+    return
+  source = rl.Rectangle(column * CELL, row * CELL, CELL, CELL)
+  rl.draw_texture_pro(SHEET, source, rl.Rectangle(x - size / 2, y - size / 2, size, size), rl.Vector2(0, 0), 0, tint)
 
 
 def card(settings):
@@ -101,8 +80,8 @@ def draw(owner, data, line, bounds, roles):
   fonts, mood, kind = owner.fonts, data["mood"], data.get("kind", "lane")
   color = rl.Color(115, 230, 164, 255) if mood in ("hit", "beaten", "save") else rl.Color(*COLORS.get(kind, COLORS["lane"]), 255)
   rl.draw_rectangle_rounded(rl.Rectangle(x, y, w, h), .36, 8, rl.Color(19, 18, 36, 232))
-  face(rl, x + h * .5, y + h * .55, h * .29, kind, mood, int(data.get("number", 0)))
-  left = x + h * .98
+  sprite(rl, *cell(kind, mood, int(data.get("number", 0))), x + h * .52, y + h * .5, h * .92, rl.Color(165, 165, 185, 255) if mood == "beaten" else rl.WHITE)
+  left = x + h * 1.02
   room = x + w - h * .12 - left
 
   def text(label, size, px, py, limit, tint):
@@ -115,10 +94,10 @@ def draw(owner, data, line, bounds, roles):
   text(data.get("boss", ""), h * .33, left, y + h * .11, room, color)
   px = left
   if mood == "near":
-    r = h * .115
+    r = h * .32
     for i in range(3):
-      heart(rl, left + r * 1.1 + i * r * 2.5, y + h * .70, r, i < int(data.get("left", 0)))
-    px = left + r * 8.1
+      sprite(rl, 15, 0 if i < int(data.get("left", 0)) else 1, left + r * (.5 + i), y + h * .71, r * 1.12, rl.WHITE)
+    px = left + r * 3.2
   text(line, h * .33, px, y + h * .52, x + w - h * .12 - px, rl.WHITE)
 
 

@@ -4,6 +4,8 @@ For [StarPilot](https://github.com/StarPilotHQ/StarPilot) with ZeroG. In Galaxy,
 
 ## Deja Vu: Boss Fight
 
+![Deja Vu: Boss Fight](modules/deja-vu/files/pictures/1-cover.png)
+
 Your comma remembers every place where you had to take over and turns it into a boss with three hearts. Each drive StarPilot gets past one by itself is a hit. Three hits and it's beaten. After an update you see which bad spots are really fixed.
 
 - It only watches. No steering, no pedals, no Konik, no Panda firmware.
@@ -14,8 +16,10 @@ Your comma remembers every place where you had to take over and turns it into a 
 
 It works while StarPilot is engaged. ZeroG doesn't tell modules about Always On Lateral or the blinkers yet, so those takeovers are missed.
 
+![Meet your bosses](modules/deja-vu/files/pictures/3-bosses.png)
+
 Experimental. Tried on recorded drives, not on the road yet.
 
 ## For developers
 
-`sounds.py` makes the sounds. `python3 -m pytest tests` plays the game on made-up drives. `zerog.json` comes from `catalog.py` in the [ZeroG example repo](https://github.com/firestar5683/ZeroG): run it again after every change.
+`sounds.py` makes the sounds, `art/pictures.py` draws the logo, the pictures and the bosses. `python3 -m pytest tests` plays the game on made-up drives. `zerog.json` comes from `catalog.py` in the [ZeroG example repo](https://github.com/firestar5683/ZeroG): run it again after every change.
