@@ -485,6 +485,11 @@ m.replace_line(line, [line.replace(old, "StarPilot\\'s Automatic Turn Initiation
 m.insert_after(".line 1365", ["invoke-static {v11, v13}, Lcom/starpilot/starview/RoutePrompt;->hybRow("
                               "Landroid/app/Activity;Landroid/widget/LinearLayout;)V"])
 
+# 3.2.1: the terminal takes the whole screen on a phone (TermRoom), right after it went into the frame (v0)
+m = M("SettingsActivity", "open(Ljava/lang/String;)V")
+m.insert_after("invoke-virtual {v3}, Landroid/webkit/WebView;->requestFocus()Z",
+               ["invoke-static {v0}, Lcom/starpilot/starview/TermRoom;->opened(Landroid/widget/FrameLayout;)V"])
+
 # ---------------------------------------------------------------- Nov 24 sync: Galaxy's row links (Tesla's add-on cable
 # status row): the buttons go under a readout row, after it is added (p1 = the row; v1 is free after the addView)
 m = M("GalaxySettingsView", "readoutRow(Lcom/starpilot/starview/GalaxyRow;)V")

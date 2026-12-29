@@ -61,6 +61,7 @@ DECISIONS = {
   "SettingsActivity": {
     "areas()Ljava/util/List;": ("patch", "daa27f5f3019"),
     "homeAreas()Landroid/view/View;": ("patch", "fb10e029d54e"),   # 3.0.0: the Routes tab's tile
+    "open(Ljava/lang/String;)V": ("patch", "db75a770b9ae"),   # 3.2.1: the terminal's whole screen on a phone (TermRoom)
     "buildPageUnsafe(Ljava/lang/String;)Landroid/view/View;": ("patch", "9d894baf177d"),
     "catalogPage(Ljava/lang/String;Z)Landroid/view/View;": ("orig", "cc736eb6e3f0"),
     "tabletAboutPage()Landroid/view/View;": ("patch", "10cee18e6a78"),

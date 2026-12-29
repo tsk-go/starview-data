@@ -2649,6 +2649,7 @@ public final class SettingsActivity extends AppCompatActivity implements GxHost 
             TermWeb.INSTANCE.detach();
             holder.addView(w, new FrameLayout.LayoutParams(-1, -1));
             w.requestFocus();
+            TermRoom.opened(holder);   // 3.2.1: the whole screen on a phone
             this.current = w;
         }
     }

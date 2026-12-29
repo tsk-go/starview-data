@@ -65,11 +65,29 @@
   #dl .f .n small { color:#8fa3c7; font:12px ui-monospace, monospace; word-break:break-all; }
   #dl .f button { background:#167f40; border:1px solid #1fa354; color:#fff; border-radius:10px; padding:9px 14px; font:15px system-ui, sans-serif; }
   #dl .none { color:#8fa3c7; padding:6px 4px; }
+  /* 3.2.1 a phone: small buttons, the status beside the tabs, room for the app's arrow (TermRoom.kt: 40 x 32) */
+  body.phone #top { display:flex; align-items:center; background:#0f1218; }
+  body.phone #tabs { flex:1; min-width:0; height:32px; box-sizing:border-box; align-items:stretch; padding:4px 4px 0 40px; }
+  body.phone #tabs .tab { font-size:12px; gap:5px; padding:0 5px 0 10px; border-radius:8px 8px 0 0; }
+  body.phone #tabs .tab .x { font-size:13px; padding:6px 5px; }
+  body.phone #tabs .add { font-size:13px; padding:0 12px; border-radius:8px 8px 0 0; }
+  body.phone #st { font-size:11px; padding:0 10px; max-width:45%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body.phone #bar { gap:3px 4px; padding:4px 6px; }
+  body.phone #bar .sp { display:none; }
+  #bar .brk { display:none; }
+  body.phone:not(.short) #bar .brk { display:block; flex:0 0 100%; height:0; }   /* keys in one row, the rest in the next */
+  body.phone #bar button { flex:1 0 auto; font-size:11.5px; line-height:14px; padding:7px 7px; min-width:27px; border-radius:7px; }
+  /* the keyboard is up in landscape: one row, swipe it sideways */
+  body.phone.short #bar { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+  body.phone.short #bar::-webkit-scrollbar { display:none; }
+  body.phone.short #bar button { flex:0 0 auto; }
+  body.phone #term .pane { bottom:16px; }
+  body.phone.short #term .pane { bottom:2px; }
   #saved .add input, #saved .add select { background:#0b0d12; color:#e6ecf7; border:1px solid #2c3446; border-radius:10px; padding:10px 12px; font:15px system-ui, sans-serif; }
 </style></head>
 <body>
 <div id="wrap">
-  <div id="tabs"></div>
+  <div id="top"><div id="tabs"></div></div>
   <div id="bar">
     <button data-k="esc">ESC</button>
     <button data-k="tab">TAB</button>
@@ -87,6 +105,7 @@
     <button id="paste">PASTE</button>
     <button id="copy">COPY</button>
     <button id="kbd">⌨</button>
+    <span class="brk"></span>
     <button id="pgup">PgUp</button>
     <button id="pgdn">PgDn</button>
     <button id="end">⤓ END</button>
@@ -136,7 +155,11 @@
   const enc = new TextEncoder();
   const MAX_TABS = 8;
   let tabs = [], active = null, ctrl = false;
-  let fsz = 15; try { fsz = parseInt(localStorage.getItem('termFont') || '15') || 15; } catch (e) {}
+  // 3.2.1: on a phone (Android's own line: the screen's short side) everything is smaller and the status sits beside the tabs
+  const phone = Math.min(screen.width, screen.height) < 600;
+  function fitPhone() { document.body.classList.toggle('short', phone && window.innerHeight < 270); }
+  if (phone) { document.body.classList.add('phone'); document.getElementById('top').appendChild(st); fitPhone(); }
+  let fsz = phone ? 13 : 15; try { fsz = parseInt(localStorage.getItem('termFont') || '') || fsz; } catch (e) {}
 
   function newSid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
   function nextName() { for (let n = 1; ; n++) if (!tabs.some((t) => t.name === 'Shell ' + n)) return 'Shell ' + n; }
@@ -289,7 +312,7 @@
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) tabs.forEach((t) => { if (!t.closedByUs && (!t.ws || t.ws.readyState > 1)) { t.retryMs = 1000; connect(t); } });
   });
-  window.addEventListener('resize', () => refit());
+  window.addEventListener('resize', () => { fitPhone(); refit(); });
 
   const KEYS = { esc: '\x1b', tab: '\t', cc: '\x03', up: '\x1b[A', down: '\x1b[B', left: '\x1b[D', right: '\x1b[C', pipe: '|', tilde: '~', dash: '-', slash: '/' };
   document.querySelectorAll('#bar button[data-k]').forEach((b) => {
