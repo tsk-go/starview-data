@@ -47,14 +47,15 @@ object GalaxyCards {
   private fun card(key: String, title: String, icon: String, ids: List<String>, desc: String = "", collapsed: Boolean = false,
                    terse: Boolean = false) = Card("group:$key", title, icon, ids, desc, collapsed, terse)
 
-  /** setting-groups.js CARDS (Dec 22), as it is; the icons are StarView's own glyphs nearest Galaxy's */
+  /** setting-groups.js CARDS (Dec 30), as it is; the icons are StarView's own glyphs nearest Galaxy's */
   val CARDS: Map<String, List<Card>> = mapOf(
     "display" to listOf(
       card("brightness", "Brightness & Timeouts", "brightness", listOf("StarPilotDisplayPreferencesEnabled", "ScreenBrightness",
         "ScreenBrightnessOnroad", "ScreenTimeout", "ScreenTimeoutOnroad")),
       card("sleep", "Screen Sleep", "screenoff", listOf("TurnOffCommaScreen", "OnroadScreenOffMinutes", "KeepScreenOnGpuLoading")),
       card("driving", "Driving Screen & Indicators", "eye", listOf("CameraView", "DriverCamera", "HideLeadMarker", "LeadInfo",
-        "ShowBrakeStatus", "WheelBrakeLights", "RetainCameraSaturation", "DeveloperSidebar", "StockConfidenceBallWidget", "HidePersonalityAlerts")),
+        "ShowBrakeStatus", "WheelBrakeLights", "RetainCameraSaturation", "DeveloperSidebar", "StockConfidenceBallWidget", "HidePersonalityAlerts",
+        "DisablePostDriveStats")),
       card("border", "Border & Motion", "border", listOf("BlindSpotMetrics", "SignalMetrics", "DisableBorderAnimations", "ReduceBorderAnimations"),
         desc = "Colored border signals and how much they animate.", collapsed = true)),
     "slc" to listOf(
