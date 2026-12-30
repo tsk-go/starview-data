@@ -3,6 +3,101 @@
   "name": "tsk-go’s Workshop",
   "modules": [
     {
+      "id": "camera-check",
+      "name": "Camera Check",
+      "version": "0.1.0",
+      "author": "tsk-go",
+      "experimental": true,
+      "description": "A short test, not a feature. Checks if a module can look at the road camera on your comma, and how much CPU, memory and time that takes. Turn the car on and leave it in Park for about three minutes, no driving needed.",
+      "notes": "0.1.0: first version. For all vehicles. Pictures are only looked at in memory, never saved or sent. It keeps a few numbers on your comma. No steering, no pedals, no Konik, no Panda firmware. It stops by itself when it is done.",
+      "port": {
+        "platforms": [],
+        "dashcam": false,
+        "firmware": {},
+        "extension": {
+          "version": 1,
+          "access": [
+            "python",
+            "hardware",
+            "display",
+            "storage",
+            "vehicle",
+            "actions"
+          ],
+          "service": {
+            "events": [
+              "startup",
+              "vehicle",
+              "onroad",
+              "offroad",
+              "action"
+            ],
+            "mode": "always"
+          },
+          "views": [
+            {
+              "id": "result",
+              "surface": "galaxy",
+              "title": "Result",
+              "text": "Turn the car on and leave it in Park for three minutes.",
+              "key": "result",
+              "style": "hero",
+              "open": "steps",
+              "accent": "#7A4DE0"
+            },
+            {
+              "id": "cpu",
+              "surface": "galaxy",
+              "title": "CPU used",
+              "key": "cpu",
+              "unit": "%",
+              "accent": "#7A4DE0"
+            },
+            {
+              "id": "memory",
+              "surface": "galaxy",
+              "title": "Memory",
+              "key": "memory",
+              "unit": "MB",
+              "accent": "#7A4DE0"
+            },
+            {
+              "id": "time",
+              "surface": "galaxy",
+              "title": "One look takes",
+              "key": "time",
+              "unit": "ms",
+              "accent": "#7A4DE0"
+            },
+            {
+              "id": "camera",
+              "surface": "galaxy",
+              "title": "Camera",
+              "key": "camera",
+              "accent": "#7A4DE0"
+            },
+            {
+              "id": "steps",
+              "surface": "galaxy",
+              "title": "Every step",
+              "text": "Send a picture of this. The button starts the test over the next time the car is on.",
+              "key": "steps",
+              "page": "steps",
+              "action": "again",
+              "accent": "#7A4DE0"
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "path": "extension/service.py",
+          "size": 7362,
+          "sha256": "b4c88b20b044d6972a094d50b327317cccfe07e49a267404874f0f7013f46217"
+        }
+      ]
+    },
+    {
       "id": "deja-vu",
       "name": "Deja Vu: Boss Fight",
       "version": "0.2.1",

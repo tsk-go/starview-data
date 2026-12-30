@@ -20,6 +20,16 @@ It works while StarPilot is engaged. ZeroG doesn't tell modules about Always On 
 
 Experimental. Tried on recorded drives, not on the road yet.
 
+## Camera Check
+
+A short test, not a feature. It checks if a module can look at the road camera on your comma, and how much CPU, memory and time that takes. Turn the car on and leave it in Park for about three minutes, then open Camera Check in Galaxy.
+
+- Pictures are only looked at in memory, never saved or sent. It keeps a few numbers on your comma.
+- No steering, no pedals, no Konik, no Panda firmware.
+- It stops by itself when it is done, or before it gets near ZeroG's limits.
+
+Experimental. Tried on a PC with StarPilot's own camera sharing, not on a comma yet.
+
 ## For developers
 
 `sounds.py` makes the sounds, `art/pictures.py` draws the logo, the pictures and the bosses. `python3 -m pytest tests` plays the game on made-up drives. `zerog.json` comes from `catalog.py` in the [ZeroG example repo](https://github.com/firestar5683/ZeroG): run it again after every change.
