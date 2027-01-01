@@ -79,7 +79,7 @@ object GalaxyCards {
         "PromptDistractedVolume", "PromptVolume", "AolEngageVolume", "AccEngageVolume"),
         desc = "Auto starts from a 50% baseline and follows cabin noise."),
       card("alerts", "Optional Alerts", "bell", listOf("GreenLightAlert", "LeadDepartingAlert", "LoudBlindspotAlert",
-        "LoudBlindspotAlertWhenDisengaged", "LoudBlindspotAlertMuteAtStandstill")),
+        "LoudBlindspotAlertWhenDisengaged")),
       card("pack", "Sound Pack", "pack", listOf("SoundPack"))),
     "lane_change" to listOf(
       card("general", "General", "lanechange", listOf("lane_change:enabled", "lane_change:one", "lane_change:speed",
@@ -107,7 +107,6 @@ object GalaxyCards {
     "slc" to listOf(Rule("SpeedLimitController", "Off", listOf("SLCOnEngage", "SLCConfirmation", "SLCOverrideMode", "SLCWheelOverride",
       "SLCAdvanceHigherSeconds", "SLCAdvanceLowerSeconds", "slc:offset:*", "slc_reset"))),
     "profiles" to listOf(Rule("ForceStops", "Off", listOf("AutoResumeStopSigns", "ForceStopDistanceOffset")), Rule("CoastDownhills", "Off", listOf("DownhillSpeedSurplus"))),
-    "sounds" to listOf(Rule("LoudBlindspotAlertWhenDisengaged", "Off", listOf("LoudBlindspotAlertMuteAtStandstill"))),
     "lane_change" to listOf(
       Rule("lane_change:auto", "Off", listOf("lane_change:require_cruise", "lane_change:delay", "lane_change:width")),
       Rule("lane_change:close_gap", "Off", listOf("lane_change:close_gap_seconds"))),
