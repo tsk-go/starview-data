@@ -45,6 +45,9 @@ import java.util.WeakHashMap
  *    Longitudinal out of a select (Galaxy shows them greyed under "Alpha Long Required"), naming them in the text.
  *    Galaxy's "Go to Alpha Longitudinal" button isn't mirrored. A 4th-gen Sienna with openpilot longitudinal never
  *    gets these locks.
+ *
+ *  - confirmOn (Dec 31 sync): a switch Galaxy asks about before it goes on (qlog uploads while StarPort is showing);
+ *    [asksFirst] sends it through the same question as Galaxy's action rows. Off is saved at once.
  */
 object GalaxyMirror {
   private const val PROFILE_DEFAULT = "StarPilot Default"
@@ -53,6 +56,11 @@ object GalaxyMirror {
   private val linksOf = WeakHashMap<GalaxyRow, List<Pair<String, String>>>()
   /** "advanced" / "simple" for a setting, the List of a page link's levels */
   private val levelOf = WeakHashMap<GalaxyRow, Any>()
+  private val asksOf = WeakHashMap<GalaxyRow, Boolean>()
+
+  /** whether Galaxy asks before this switch goes on */
+  @JvmStatic
+  fun asksFirst(r: GalaxyRow): Boolean = synchronized(asksOf) { asksOf[r] == true }
 
   /** the row's JSON as Galaxy presents it (a copy when it changes anything); remembers [r]'s learned value */
   @JvmStatic
@@ -63,6 +71,7 @@ object GalaxyMirror {
       synchronized(learnedOf) { if (learned.isNotEmpty() && learned != "null") learnedOf[r] = learned else learnedOf.remove(r) }
       val links = linksIn(o)
       synchronized(linksOf) { if (links.isNotEmpty()) linksOf[r] = links else linksOf.remove(r) }
+      synchronized(asksOf) { if (o.optBoolean("confirmOn", false)) asksOf[r] = true else asksOf.remove(r) }
       val levels = o.optJSONArray("levels")
       val level: Any? = if (levels != null) (0 until levels.length()).map { levels.optString(it, "") }
         else o.optString("level", "").takeIf { it.isNotEmpty() && it != "null" }

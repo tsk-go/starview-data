@@ -1256,6 +1256,8 @@ public final class GalaxySettingsView extends FrameLayout {
     public static final void switchRow$lambda$43(GalaxyRow $r, GalaxySettingsView this$0, CompoundButton b, boolean on) {
         if (!$r.getEditable() || this$0.busy) {
             b.setChecked(!on);
+        } else if (on && GalaxyMirror.asksFirst($r)) {
+            this$0.review($r);
         } else {
             this$0.saveValue($r, on ? "On" : "Off");
         }
